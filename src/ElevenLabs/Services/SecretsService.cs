@@ -128,12 +128,14 @@ internal class SecretsService : BaseService
     /// <param name="pageSize">How many documents to return at maximum. Can not exceed 100. If not provided, returns all secrets.</param>
     /// <param name="dependencyLimit">Maximum number of dependent resources (tools, agents, phone numbers) to return per secret. Can not exceed 100.</param>
     /// <param name="search">If specified, returns only secrets whose names start with this string.</param>
+    /// <param name="includeDependencies">Whether to return the resources that use each secret. If false, used_by is empty and the list returns much faster for workspaces with many secrets.</param>
     /// <param name="cursor">Used for fetching next page. Cursor is returned in the response.</param>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
     public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetWorkspaceSecretsResponseModel> ListAsync(
         long? pageSize = null,
         long? dependencyLimit = null,
         string? search = null,
+        bool? includeDependencies = true,
         string? cursor = null,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
@@ -146,6 +148,7 @@ internal class SecretsService : BaseService
             .SetOptionalQueryParameter("page_size", pageSize)
             .SetOptionalQueryParameter("dependency_limit", dependencyLimit)
             .SetOptionalQueryParameter("search", search)
+            .SetOptionalQueryParameter("include_dependencies", includeDependencies)
             .SetOptionalQueryParameter("cursor", cursor)
             .SetOptionalHeader("xi-api-key", xiApiKey)
             .Build();

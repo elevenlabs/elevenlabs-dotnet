@@ -82,6 +82,8 @@ public partial interface IAgentsClient
     public ElevenLabs.Agents.IProceduresClient Procedures { get; }
     public IMergeProposalsClient MergeProposals { get; }
     public IOutboundCampaignsClient OutboundCampaigns { get; }
+    public IUserMemoryClient UserMemory { get; }
+    public IAgentsUsersClient AgentsUsers { get; }
     public IRealtimeClient Realtime { get; }
 
     /// <summary>

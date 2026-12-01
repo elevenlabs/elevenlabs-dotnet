@@ -53,6 +53,10 @@ public record ResellerWorkspacesResponse : IJsonOnDeserialized
     public IEnumerable<ResellerWorkspaceSummary> Workspaces { get; set; } =
         new List<ResellerWorkspaceSummary>();
 
+    /// <value>Workspaces matching the search, across every page.</value>
+    [JsonPropertyName("total")]
+    public required int Total { get; set; }
+
     [JsonPropertyName("next_cursor")]
     public string? NextCursor { get; set; }
 
@@ -97,6 +101,7 @@ public record ResellerWorkspacesResponse : IJsonOnDeserialized
         // a valid expression.
         return true
             && ValueEquality.AreEqual(Workspaces, other.Workspaces)
+            && ValueEquality.AreEqual(Total, other.Total)
             && ValueEquality.AreEqual(NextCursor, other.NextCursor)
             && ValueEquality.AreEqual(HasMore, other.HasMore)
             && AdditionalProperties.Equals(other.AdditionalProperties);
@@ -109,6 +114,7 @@ public record ResellerWorkspacesResponse : IJsonOnDeserialized
         {
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Workspaces);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Total);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(NextCursor);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(HasMore);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();

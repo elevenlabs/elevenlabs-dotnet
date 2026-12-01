@@ -21,7 +21,7 @@ public class SpeakerSegmentTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"id\":\"id\",\"start_time\":2.91,\"end_time\":6.49,\"text\":\"text\",\"subtitles\":[{\"start_time\":8.22,\"end_time\":5.44,\"lines\":[\"lines\"]}],\"dubs\":{\"key\":{\"start_time\":8.86,\"end_time\":8.57,\"text\":\"text\",\"subtitles\":[{\"start_time\":8.22,\"end_time\":5.44,\"lines\":[\"lines\"]}],\"audio_stale\":false,\"media_ref\":{\"src\":\"src\",\"content_type\":\"content_type\",\"bucket_name\":\"bucket_name\",\"random_path_slug\":\"random_path_slug\",\"duration_secs\":7.8,\"is_audio\":true,\"url\":\"url\"}}}}";
+            "{\"id\":\"id\",\"start_time\":4.87,\"end_time\":3.38,\"text\":\"text\",\"subtitles\":[{\"start_time\":9.73,\"end_time\":8.18,\"lines\":[\"lines\"]}],\"dubs\":{\"key\":{\"start_time\":2.84,\"end_time\":6.31,\"text\":\"text\",\"subtitles\":[{\"start_time\":9.73,\"end_time\":8.18,\"lines\":[\"lines\"]}],\"audio_stale\":false,\"media_ref\":{\"src\":\"src\",\"content_type\":\"content_type\",\"bucket_name\":\"bucket_name\",\"random_path_slug\":\"random_path_slug\",\"duration_secs\":8.88,\"is_audio\":true,\"url\":\"url\"}}}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SpeakerSegment>(wire);
         var serialized = TestJson.Serialize(instance);

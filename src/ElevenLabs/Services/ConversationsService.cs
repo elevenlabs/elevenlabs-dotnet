@@ -66,6 +66,7 @@ internal class ConversationsService : BaseService
     private RequestConfig? _sendMessageAsyncConfig;
     private RequestConfig? _sendMessageStreamAsyncConfig;
     private RequestConfig? _getTurnAsyncConfig;
+    private RequestConfig? _stopTurnAsyncConfig;
     private RequestConfig? _streamTurnEventsAsyncConfig;
 
     internal ConversationsService(global::ElevenLabs.Http.Client httpClient)
@@ -188,6 +189,16 @@ internal class ConversationsService : BaseService
     public ConversationsService SetGetTurnAsyncConfig(RequestConfig config)
     {
         _getTurnAsyncConfig = config;
+        return this;
+    }
+
+    /// <summary>
+    /// Sets method-level configuration for <c>StopTurnAsync</c>.
+    /// Method-level config overrides service-level config but is overridden by per-request config.
+    /// </summary>
+    public ConversationsService SetStopTurnAsyncConfig(RequestConfig config)
+    {
+        _stopTurnAsyncConfig = config;
         return this;
     }
 
@@ -1032,6 +1043,67 @@ internal class ConversationsService : BaseService
             .SetPathParameter("conversation_id", conversationId)
             .SetPathParameter("turn_id", turnId)
             .SetOptionalHeader("xi-api-key", xiApiKey)
+            .Build();
+
+        var response = await ExecuteAsync(request, resolvedConfig, cancellationToken)
+            .ConfigureAwait(false);
+
+        // Standard deserialization
+        // Read the body first so a decode failure can report the bytes that caused it.
+        var responseBody = await response
+            .Content
+#if NET5_0_OR_GREATER
+            .ReadAsStringAsync(cancellationToken)
+#else
+        .ReadAsStringAsync()
+#endif
+            .ConfigureAwait(false);
+        global::ElevenLabs.ConversationTurn result;
+        try
+        {
+            result =
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.ConversationTurn>(
+                    responseBody,
+                    _jsonSerializerOptions
+                )!;
+        }
+        catch (global::System.Text.Json.JsonException exception)
+        {
+            throw new ElevenLabs.ElevenLabsClientApiException(
+                "Failed to deserialize response",
+                (int)response.StatusCode,
+                responseBody,
+                exception,
+                rawResponse: ElevenLabs.Core.RawResponseFactory.FromHttpResponseMessage(response)
+            );
+        }
+
+        return result;
+    }
+
+    /// <summary>Stop the latest turn of a conversation, and wait until it ends. The turn then has the `interrupted` status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and `in_progress`. This endpoint is in alpha and may change.</summary>
+    /// <param name="conversationId">The Conversation ID</param>
+    /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.ConversationTurn> StopTurnAsync(
+        global::ElevenLabs.Agents.StopConversationTurnRequest? input,
+        string conversationId,
+        string? xiApiKey = null,
+        RequestConfig? requestConfig = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (conversationId is null)
+            throw new ArgumentNullException(nameof(conversationId));
+
+        var resolvedConfig = GetResolvedConfig(_stopTurnAsyncConfig, requestConfig);
+
+        var request = new RequestBuilder(
+            HttpMethod.Post,
+            "v1/convai/conversations/{conversation_id}/stop"
+        )
+            .SetPathParameter("conversation_id", conversationId)
+            .SetOptionalHeader("xi-api-key", xiApiKey)
+            .SetContentAsJson(input, _jsonSerializerOptions)
             .Build();
 
         var response = await ExecuteAsync(request, resolvedConfig, cancellationToken)

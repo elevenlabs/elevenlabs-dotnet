@@ -123,6 +123,8 @@ public partial class WorkspacesClient
                     _service.ListAsync(
                         request.Cursor,
                         request.PageSize,
+                        request.Search,
+                        request.Sort,
                         request.XiApiKey,
                         cancellationToken: cancellationToken
                     )

@@ -18,6 +18,8 @@ public readonly record struct AgentOutputStatus : IStringEnum
 
     public static readonly AgentOutputStatus TimedOut = new(Values.TimedOut);
 
+    public static readonly AgentOutputStatus Interrupted = new(Values.Interrupted);
+
     public AgentOutputStatus(string value)
     {
         Value = value;
@@ -123,5 +125,7 @@ public readonly record struct AgentOutputStatus : IStringEnum
         public const string Failed = "failed";
 
         public const string TimedOut = "timed_out";
+
+        public const string Interrupted = "interrupted";
     }
 }

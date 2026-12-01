@@ -16,7 +16,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>ElevenLabs</RootNamespace>
     <AssemblyName>ElevenLabs.AspNetCore</AssemblyName>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <AssemblyVersion>$(Version)</AssemblyVersion>
     <FileVersion>$(Version)</FileVersion>
     <PackageId>ElevenLabs.AspNetCore</PackageId>

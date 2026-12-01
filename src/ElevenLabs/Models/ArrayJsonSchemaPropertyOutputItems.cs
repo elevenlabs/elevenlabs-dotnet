@@ -388,6 +388,7 @@ public class ArrayJsonSchemaPropertyOutputItems
                             "required",
                             "properties",
                             "required_constraints",
+                            "additional_properties",
                         }
                     ),
                     (

@@ -21,7 +21,7 @@ public class TransferToNumberResultSipSuccessModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"result_type\":\"transfer_to_number_sip_success\",\"status\":\"success\",\"transfer_number\":\"transfer_number\",\"reason\":\"reason\",\"note\":\"note\"}";
+            "{\"result_type\":\"transfer_to_number_sip_success\",\"status\":\"success\",\"transfer_number\":\"transfer_number\",\"reason\":\"reason\",\"note\":\"note\",\"conference_transfer_sip_call_id\":\"conference_transfer_sip_call_id\"}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.TransferToNumberResultSipSuccessModel>(wire);

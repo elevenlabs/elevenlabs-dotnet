@@ -20,7 +20,7 @@ public class AgentResponseCompleteAgentResponseCompleteEventTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"event_id\":2}";
+        const string wire = "{\"event_id\":8}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.AgentResponseCompleteAgentResponseCompleteEvent>(

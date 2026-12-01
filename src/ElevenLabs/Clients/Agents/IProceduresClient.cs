@@ -86,6 +86,14 @@ public partial interface IProceduresClient
     /// </summary>
     IProceduresClient SetRemoveAsyncConfig(global::ElevenLabs.Config.RequestConfig config);
 
+    /// <summary>
+    /// Sets method-level configuration for <c>UpdateVisibilityAsync</c>.
+    /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
+    /// </summary>
+    IProceduresClient SetUpdateVisibilityAsyncConfig(
+        global::ElevenLabs.Config.RequestConfig config
+    );
+
     /// <summary>List the procedures attached to this agent branch. By default, unpublished drafts take precedence over the latest committed version. Pass agent_version_id to list a published snapshot instead. has_draft is true when a procedure has unpublished draft changes on this branch. Procedure content is not included; use Get Procedure to read a procedure's body.</summary>
     WithRawResponseTask<ListProceduresResponseModel> ListAsync(
         string agentId,
@@ -129,6 +137,16 @@ public partial interface IProceduresClient
         string branchId,
         string procedureId,
         RemoveProceduresRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.</summary>
+    WithRawResponseTask<ProcedureDraftResponseModel> UpdateVisibilityAsync(
+        string agentId,
+        string branchId,
+        string procedureId,
+        UpdateVisibilityProceduresRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );

@@ -21,7 +21,7 @@ public class McpConnectionStatusMcpConnectionStatusTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"integrations\":[{\"integration_id\":\"integration_id\",\"integration_type\":\"mcp_server\",\"is_connected\":true,\"tool_count\":6}]}";
+            "{\"integrations\":[{\"integration_id\":\"integration_id\",\"integration_type\":\"mcp_server\",\"is_connected\":true,\"tool_count\":4}]}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.McpConnectionStatusMcpConnectionStatus>(wire);

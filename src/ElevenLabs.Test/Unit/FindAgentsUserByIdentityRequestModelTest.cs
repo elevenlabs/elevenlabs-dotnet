@@ -3,7 +3,7 @@ using NUnit.Framework;
 namespace ElevenLabs.Tests;
 
 /// <summary>
-/// Round-trip coverage for <c>global::ElevenLabs.ProcedureAtVersionResponseModel</c>.
+/// Round-trip coverage for <c>global::ElevenLabs.Agents.FindAgentsUserByIdentityRequestModel</c>.
 /// </summary>
 /// <remarks>
 /// Asserts the wire document the model was built from comes back out of it unchanged — not merely
@@ -15,23 +15,23 @@ namespace ElevenLabs.Tests;
 /// compared an instance to itself.
 /// </remarks>
 [TestFixture]
-public class ProcedureAtVersionResponseModelTest
+public class FindAgentsUserByIdentityRequestModelTest
 {
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire =
-            "{\"procedure_id\":\"procedure_id\",\"version_id\":\"version_id\",\"name\":\"name\",\"content\":\"content\",\"type\":\"free_form\",\"trigger\":\"trigger\",\"folder_parent_id\":\"folder_parent_id\"}";
+        const string wire = "{\"namespace\":\"external\",\"value\":\"value\"}";
 
-        var instance = TestJson.Deserialize<global::ElevenLabs.ProcedureAtVersionResponseModel>(
-            wire
-        );
+        var instance =
+            TestJson.Deserialize<global::ElevenLabs.Agents.FindAgentsUserByIdentityRequestModel>(
+                wire
+            );
         var serialized = TestJson.Serialize(instance);
 
         JsonAssert.AreEquivalent(
             wire,
             serialized,
-            "global::ElevenLabs.ProcedureAtVersionResponseModel did not round-trip."
+            "global::ElevenLabs.Agents.FindAgentsUserByIdentityRequestModel did not round-trip."
         );
     }
 }

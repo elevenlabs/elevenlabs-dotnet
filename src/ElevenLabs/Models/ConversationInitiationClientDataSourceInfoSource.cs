@@ -125,6 +125,10 @@ public readonly record struct ConversationInitiationClientDataSourceInfoSource :
         Values.AgentMessagesApi
     );
 
+    public static readonly ConversationInitiationClientDataSourceInfoSource WebsocketApi = new(
+        Values.WebsocketApi
+    );
+
     public ConversationInitiationClientDataSourceInfoSource(string value)
     {
         Value = value;
@@ -289,5 +293,7 @@ public readonly record struct ConversationInitiationClientDataSourceInfoSource :
         public const string SubagentTool = "subagent_tool";
 
         public const string AgentMessagesApi = "agent_messages_api";
+
+        public const string WebsocketApi = "websocket_api";
     }
 }

@@ -387,6 +387,7 @@ public class ObjectJsonSchemaPropertyOutputProperties
                             "required",
                             "properties",
                             "required_constraints",
+                            "additional_properties",
                         }
                     ),
                     (

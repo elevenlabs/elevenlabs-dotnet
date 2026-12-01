@@ -21,7 +21,7 @@ public class ListOrdersResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"orders\":[{\"order_id\":\"prodorder_jvab26xp96f0zhrcoa9myzi9rc\",\"name\":\"name\",\"state\":\"open\",\"total_amount_usd\":1.31,\"sandbox\":true,\"submitted_at\":\"2023-07-20T21:03:51.582Z\",\"updated_at\":\"2023-07-20T21:03:51.582Z\",\"cancel_reason\":\"cancel_reason\"}]}";
+            "{\"orders\":[{\"order_id\":\"prodorder_4j9zzcgpl3ovy2piv18dray9ev\",\"name\":\"name\",\"state\":\"open\",\"total_amount_usd\":6.86,\"sandbox\":true,\"submitted_at\":\"2023-07-20T21:03:51.582Z\",\"updated_at\":\"2023-07-20T21:03:51.582Z\",\"cancel_reason\":\"cancel_reason\"}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ListOrdersResponse>(wire);
         var serialized = TestJson.Serialize(instance);

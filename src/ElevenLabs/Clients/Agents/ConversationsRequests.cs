@@ -391,6 +391,22 @@ public record GetTurnConversationsRequest
 }
 
 [Serializable]
+public record StopTurnConversationsRequest
+{
+    [JsonIgnore]
+    public string? XiApiKey { get; set; }
+
+    [JsonIgnore]
+    public string? TurnId { get; set; }
+
+    /// <inheritdoc />
+    public override string ToString()
+    {
+        return JsonUtils.Serialize(this);
+    }
+}
+
+[Serializable]
 public record SendMessageStreamConversationsRequest
 {
     [JsonIgnore]

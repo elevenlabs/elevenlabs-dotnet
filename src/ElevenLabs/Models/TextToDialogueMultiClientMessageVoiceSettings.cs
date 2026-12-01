@@ -54,6 +54,14 @@ public record TextToDialogueMultiClientMessageVoiceSettings : IJsonOnDeserialize
     [JsonPropertyName("stability")]
     public double? Stability { get; set; }
 
+    /// <value>Determines how strongly the model is guided while generating. Higher values make the model adhere more closely to the voice, at the cost of variation. Not supported by every model.</value>
+    [JsonPropertyName("similarity")]
+    public double? Similarity { get; set; }
+
+    /// <value>Controls how closely the output matches your professional voice clone samples (0–1). Lower values sound more versatile, while higher values preserve more of the original voice characteristics. We recommend 0 for most use cases, but if you do run into issues 0.5 could be a good fallback. Applies only to professional voice clones fine-tuned for the selected v4 model.</value>
+    [JsonPropertyName("clone_strength")]
+    public double? CloneStrength { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -92,6 +100,8 @@ public record TextToDialogueMultiClientMessageVoiceSettings : IJsonOnDeserialize
         // a valid expression.
         return true
             && ValueEquality.AreEqual(Stability, other.Stability)
+            && ValueEquality.AreEqual(Similarity, other.Similarity)
+            && ValueEquality.AreEqual(CloneStrength, other.CloneStrength)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -102,6 +112,8 @@ public record TextToDialogueMultiClientMessageVoiceSettings : IJsonOnDeserialize
         {
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Stability);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Similarity);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(CloneStrength);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

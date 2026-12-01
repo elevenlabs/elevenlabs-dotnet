@@ -21,7 +21,7 @@ public class AudioResponseAudioEventAlignmentTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"chars\":[\"chars\"],\"char_start_times_ms\":[8],\"char_durations_ms\":[9]}";
+            "{\"chars\":[\"chars\"],\"char_start_times_ms\":[1],\"char_durations_ms\":[4]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AudioResponseAudioEventAlignment>(
             wire

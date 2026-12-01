@@ -49,6 +49,11 @@ public record SipColdConferenceTransferConfigOutput : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
+    /// <value>Custom SIP headers to include when transferring the call. Each header can be either a static value or a dynamic variable reference.</value>
+    [JsonPropertyName("custom_sip_headers")]
+    public IEnumerable<SipColdConferenceTransferConfigOutputCustomSipHeadersItem> CustomSipHeaders { get; set; } =
+        new List<SipColdConferenceTransferConfigOutputCustomSipHeadersItem>();
+
     [JsonPropertyName("transfer_destination")]
     public required SipColdConferenceTransferConfigOutputTransferDestination TransferDestination { get; set; }
 
@@ -92,6 +97,7 @@ public record SipColdConferenceTransferConfigOutput : IJsonOnDeserialized
         // large collections. Anchored on `true` so a model with no declared properties still emits
         // a valid expression.
         return true
+            && ValueEquality.AreEqual(CustomSipHeaders, other.CustomSipHeaders)
             && ValueEquality.AreEqual(TransferDestination, other.TransferDestination)
             && ValueEquality.AreEqual(Type, other.Type)
             && AdditionalProperties.Equals(other.AdditionalProperties);
@@ -103,6 +109,7 @@ public record SipColdConferenceTransferConfigOutput : IJsonOnDeserialized
         unchecked
         {
             var hash = 17;
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(CustomSipHeaders);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(TransferDestination);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Type);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();

@@ -20,7 +20,7 @@ public class GetAgentKnowledgebaseSizeResponseModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"number_of_pages\":7.66}";
+        const string wire = "{\"number_of_pages\":5.21}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.GetAgentKnowledgebaseSizeResponseModel>(wire);

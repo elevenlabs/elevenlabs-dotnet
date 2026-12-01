@@ -21,7 +21,7 @@ public class PatchConvAiSettingsRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"conversation_initiation_client_data_webhook\":{\"url\":\"url\",\"request_headers\":{\"key\":\"ut occaecat\"}},\"webhooks\":{\"post_call_webhook_id\":\"post_call_webhook_id\",\"events\":[\"transcript\"],\"transcript_format\":\"json\",\"exclude_transcript\":false,\"send_audio\":false},\"can_use_mcp_servers\":false,\"rag_retention_period_days\":10,\"conversation_embedding_retention_days\":337,\"default_livekit_stack\":\"standard\"}";
+            "{\"conversation_initiation_client_data_webhook\":{\"url\":\"url\",\"request_headers\":{\"key\":\"Duis e\"}},\"webhooks\":{\"post_call_webhook_id\":\"post_call_webhook_id\",\"events\":[\"transcript\"],\"transcript_format\":\"json\",\"exclude_transcript\":false,\"send_audio\":false},\"can_use_mcp_servers\":false,\"rag_retention_period_days\":10,\"conversation_embedding_retention_days\":291,\"default_livekit_stack\":\"standard\",\"user_memory\":{\"retention_days\":1846}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.Agents.PatchConvAiSettingsRequest>(
             wire

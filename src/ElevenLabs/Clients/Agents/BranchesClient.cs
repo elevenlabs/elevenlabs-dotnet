@@ -167,6 +167,7 @@ public partial class BranchesClient
                         agentId,
                         request.IncludeArchived,
                         request.Limit,
+                        request.Page,
                         request.IncludeCommitStatus,
                         request.XiApiKey,
                         cancellationToken: cancellationToken

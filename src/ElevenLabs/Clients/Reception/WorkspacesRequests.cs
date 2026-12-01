@@ -52,6 +52,12 @@ public record ListWorkspacesRequest
     public int? PageSize { get; set; }
 
     [JsonIgnore]
+    public string? Search { get; set; }
+
+    [JsonIgnore]
+    public ResellerWorkspaceSort? Sort { get; set; }
+
+    [JsonIgnore]
     public string? XiApiKey { get; set; }
 
     /// <inheritdoc />

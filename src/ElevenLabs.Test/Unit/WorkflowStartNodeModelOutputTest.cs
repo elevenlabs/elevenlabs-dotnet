@@ -21,7 +21,7 @@ public class WorkflowStartNodeModelOutputTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"type\":\"start\",\"position\":{\"x\":5.61,\"y\":1.7},\"edge_order\":[\"edge_order\"]}";
+            "{\"type\":\"start\",\"position\":{\"x\":3.66,\"y\":5.94},\"edge_order\":[\"edge_order\"]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.WorkflowStartNodeModelOutput>(wire);
         var serialized = TestJson.Serialize(instance);

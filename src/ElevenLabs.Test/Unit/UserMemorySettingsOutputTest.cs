@@ -3,7 +3,7 @@ using NUnit.Framework;
 namespace ElevenLabs.Tests;
 
 /// <summary>
-/// Round-trip coverage for <c>global::ElevenLabs.ProcedureRefResponseModel</c>.
+/// Round-trip coverage for <c>global::ElevenLabs.UserMemorySettingsOutput</c>.
 /// </summary>
 /// <remarks>
 /// Asserts the wire document the model was built from comes back out of it unchanged — not merely
@@ -15,21 +15,21 @@ namespace ElevenLabs.Tests;
 /// compared an instance to itself.
 /// </remarks>
 [TestFixture]
-public class ProcedureRefResponseModelTest
+public class UserMemorySettingsOutputTest
 {
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"procedure_id\":\"procedure_id\",\"version_id\":\"version_id\",\"name\":\"name\",\"type\":\"free_form\",\"trigger\":\"trigger\",\"referenced_tool_ids\":[\"referenced_tool_ids\"],\"referenced_kb_ids\":[\"referenced_kb_ids\"],\"referenced_procedure_ids\":[\"referenced_procedure_ids\"],\"referenced_dynamic_variables\":[\"referenced_dynamic_variables\"],\"written_dynamic_variables\":[\"written_dynamic_variables\"],\"folder_parent_id\":\"folder_parent_id\"}";
+            "{\"enabled\":false,\"scale\":\"minimal\",\"identity_policy\":{\"rules\":[{\"verification_method\":\"unverified\"}]}}";
 
-        var instance = TestJson.Deserialize<global::ElevenLabs.ProcedureRefResponseModel>(wire);
+        var instance = TestJson.Deserialize<global::ElevenLabs.UserMemorySettingsOutput>(wire);
         var serialized = TestJson.Serialize(instance);
 
         JsonAssert.AreEquivalent(
             wire,
             serialized,
-            "global::ElevenLabs.ProcedureRefResponseModel did not round-trip."
+            "global::ElevenLabs.UserMemorySettingsOutput did not round-trip."
         );
     }
 }

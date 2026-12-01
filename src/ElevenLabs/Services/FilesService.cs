@@ -134,17 +134,17 @@ internal class FilesService : BaseService
     /// <summary>Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.</summary>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
     public async global::System.Threading.Tasks.Task<global::ElevenLabs.ConvAiFileUploadResponseModel> DeleteAsync(
-        string fileId,
         string conversationId,
+        string fileId,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
         CancellationToken cancellationToken = default
     )
     {
-        if (fileId is null)
-            throw new ArgumentNullException(nameof(fileId));
         if (conversationId is null)
             throw new ArgumentNullException(nameof(conversationId));
+        if (fileId is null)
+            throw new ArgumentNullException(nameof(fileId));
 
         var resolvedConfig = GetResolvedConfig(_deleteAsyncConfig, requestConfig);
 
@@ -152,8 +152,8 @@ internal class FilesService : BaseService
             HttpMethod.Delete,
             "v1/convai/conversations/{conversation_id}/files/{file_id}"
         )
-            .SetPathParameter("file_id", fileId)
             .SetPathParameter("conversation_id", conversationId)
+            .SetPathParameter("file_id", fileId)
             .SetOptionalHeader("xi-api-key", xiApiKey)
             .Build();
 

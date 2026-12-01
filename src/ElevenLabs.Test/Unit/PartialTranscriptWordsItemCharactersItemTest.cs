@@ -20,7 +20,7 @@ public class PartialTranscriptWordsItemCharactersItemTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"text\":\"text\",\"start\":5.43,\"end\":3.98}";
+        const string wire = "{\"text\":\"text\",\"start\":5.67,\"end\":8.44}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.PartialTranscriptWordsItemCharactersItem>(wire);

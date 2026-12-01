@@ -91,6 +91,10 @@ public record SpeechToTextChunkResponseModel : IJsonOnDeserialized
     [JsonPropertyName("edited_transcript")]
     public SpeechToTextChunkResponseModelEditedTranscript? EditedTranscript { get; set; }
 
+    /// <value>Names inferred for diarized speakers, keyed by speaker_id. Only set when infer_speaker_names is true. If several speakers get the same name, later ones get a ' (2)', ' (3)', ... suffix.</value>
+    [JsonPropertyName("speaker_names")]
+    public Dictionary<string, string>? SpeakerNames { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -138,6 +142,7 @@ public record SpeechToTextChunkResponseModel : IJsonOnDeserialized
             && ValueEquality.AreEqual(Entities, other.Entities)
             && ValueEquality.AreEqual(AudioDurationSecs, other.AudioDurationSecs)
             && ValueEquality.AreEqual(EditedTranscript, other.EditedTranscript)
+            && ValueEquality.AreEqual(SpeakerNames, other.SpeakerNames)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -157,6 +162,7 @@ public record SpeechToTextChunkResponseModel : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Entities);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AudioDurationSecs);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(EditedTranscript);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(SpeakerNames);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

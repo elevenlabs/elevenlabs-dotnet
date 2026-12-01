@@ -20,7 +20,8 @@ public class GetScheduleParamsTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"smb_tool_type\":\"get_schedule\",\"include_location_filter\":true}";
+        const string wire =
+            "{\"smb_tool_type\":\"get_schedule\",\"include_location_filter\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.GetScheduleParams>(wire);
         var serialized = TestJson.Serialize(instance);

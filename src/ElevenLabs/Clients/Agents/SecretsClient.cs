@@ -144,6 +144,7 @@ public partial class SecretsClient
                         request.PageSize,
                         request.DependencyLimit,
                         request.Search,
+                        request.IncludeDependencies,
                         request.Cursor,
                         request.XiApiKey,
                         cancellationToken: cancellationToken

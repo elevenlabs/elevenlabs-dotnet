@@ -55,6 +55,9 @@ public record ListSecretsRequest
     public string? Search { get; set; }
 
     [JsonIgnore]
+    public bool? IncludeDependencies { get; set; }
+
+    [JsonIgnore]
     public string? Cursor { get; set; }
 
     [JsonIgnore]

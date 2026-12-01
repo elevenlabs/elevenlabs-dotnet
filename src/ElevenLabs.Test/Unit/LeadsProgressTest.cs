@@ -21,7 +21,7 @@ public class LeadsProgressTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"total\":2,\"uncalled\":6,\"leads_needing_attention\":7,\"active\":0,\"finished\":1,\"finished_by_disposition\":{\"key\":10}}";
+            "{\"total\":1,\"uncalled\":5,\"leads_needing_attention\":8,\"active\":0,\"finished\":6,\"finished_by_disposition\":{\"key\":10}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.LeadsProgress>(wire);
         var serialized = TestJson.Serialize(instance);

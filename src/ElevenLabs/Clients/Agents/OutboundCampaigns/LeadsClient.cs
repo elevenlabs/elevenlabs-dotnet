@@ -79,6 +79,16 @@ public partial class LeadsClient
     }
 
     /// <summary>
+    /// Sets method-level configuration for <c>CreateAsync</c>.
+    /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
+    /// </summary>
+    public ILeadsClient SetCreateAsyncConfig(global::ElevenLabs.Config.RequestConfig config)
+    {
+        _service.SetCreateAsyncConfig(config);
+        return this;
+    }
+
+    /// <summary>
     /// Sets method-level configuration for <c>GetAsync</c>.
     /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
     /// </summary>
@@ -116,6 +126,26 @@ public partial class LeadsClient
                         request.Status,
                         request.Disposition?.ToList(),
                         request.Cursor,
+                        request.XiApiKey,
+                        cancellationToken: cancellationToken
+                    )
+            )
+        );
+
+    /// <summary>Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.</summary>
+    public WithRawResponseTask<AddLeadsResponse> CreateAsync(
+        string campaignId,
+        CreateLeadsRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    ) =>
+        new WithRawResponseTask<AddLeadsResponse>(
+            WithRawResponseAdapter.Wrap(
+                options,
+                () =>
+                    _service.CreateAsync(
+                        request.Body,
+                        campaignId,
                         request.XiApiKey,
                         cancellationToken: cancellationToken
                     )

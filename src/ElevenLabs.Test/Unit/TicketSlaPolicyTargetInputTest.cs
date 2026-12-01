@@ -21,7 +21,7 @@ public class TicketSlaPolicyTargetInputTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"metric\":\"first_response\",\"priority\":\"low\",\"duration_secs\":10}";
+            "{\"metric\":\"first_response\",\"priority\":\"low\",\"duration_secs\":1}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TicketSlaPolicyTargetInput>(wire);
         var serialized = TestJson.Serialize(instance);

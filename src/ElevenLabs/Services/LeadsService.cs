@@ -55,6 +55,7 @@ namespace ElevenLabs.Services;
 internal class LeadsService : BaseService
 {
     private RequestConfig? _listAsyncConfig;
+    private RequestConfig? _createAsyncConfig;
     private RequestConfig? _getAsyncConfig;
     private RequestConfig? _deleteAsyncConfig;
 
@@ -68,6 +69,16 @@ internal class LeadsService : BaseService
     public LeadsService SetListAsyncConfig(RequestConfig config)
     {
         _listAsyncConfig = config;
+        return this;
+    }
+
+    /// <summary>
+    /// Sets method-level configuration for <c>CreateAsync</c>.
+    /// Method-level config overrides service-level config but is overridden by per-request config.
+    /// </summary>
+    public LeadsService SetCreateAsyncConfig(RequestConfig config)
+    {
+        _createAsyncConfig = config;
         return this;
     }
 
@@ -146,6 +157,68 @@ internal class LeadsService : BaseService
         {
             result =
                 global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.CampaignLeadsResponse>(
+                    responseBody,
+                    _jsonSerializerOptions
+                )!;
+        }
+        catch (global::System.Text.Json.JsonException exception)
+        {
+            throw new ElevenLabs.ElevenLabsClientApiException(
+                "Failed to deserialize response",
+                (int)response.StatusCode,
+                responseBody,
+                exception,
+                rawResponse: ElevenLabs.Core.RawResponseFactory.FromHttpResponseMessage(response)
+            );
+        }
+
+        return result;
+    }
+
+    /// <summary>Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.</summary>
+    /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.AddLeadsResponse> CreateAsync(
+        global::ElevenLabs.Agents.OutboundCampaigns.AddLeadsRequest input,
+        string campaignId,
+        string? xiApiKey = null,
+        RequestConfig? requestConfig = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (input is null)
+            throw new ArgumentNullException(nameof(input));
+        if (campaignId is null)
+            throw new ArgumentNullException(nameof(campaignId));
+
+        var resolvedConfig = GetResolvedConfig(_createAsyncConfig, requestConfig);
+
+        var request = new RequestBuilder(
+            HttpMethod.Post,
+            "v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads"
+        )
+            .SetPathParameter("campaign_id", campaignId)
+            .SetOptionalHeader("xi-api-key", xiApiKey)
+            .SetContentAsJson(input, _jsonSerializerOptions)
+            .Build();
+
+        var response = await ExecuteAsync(request, resolvedConfig, cancellationToken)
+            .ConfigureAwait(false);
+
+        // Standard deserialization
+        // Read the body first so a decode failure can report the bytes that caused it.
+        var responseBody = await response
+            .Content
+#if NET5_0_OR_GREATER
+            .ReadAsStringAsync(cancellationToken)
+#else
+        .ReadAsStringAsync()
+#endif
+            .ConfigureAwait(false);
+        global::ElevenLabs.AddLeadsResponse result;
+        try
+        {
+            result =
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.AddLeadsResponse>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;

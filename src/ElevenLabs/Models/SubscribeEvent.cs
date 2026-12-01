@@ -50,6 +50,12 @@ public class SubscribeEvent
         new("contextUsage", value);
 
     /// <summary>
+    /// Create a SubscribeEvent from a AgentSpeaker value.
+    /// </summary>
+    public static SubscribeEvent FromAgentSpeaker(global::ElevenLabs.AgentSpeaker value) =>
+        new("agentSpeaker", value);
+
+    /// <summary>
     /// Create a SubscribeEvent from a McpToolCall value.
     /// </summary>
     public static SubscribeEvent FromMcpToolCall(global::ElevenLabs.McpToolCall value) =>
@@ -182,6 +188,11 @@ public class SubscribeEvent
     public bool IsContextUsage() => Type == "contextUsage";
 
     /// <summary>
+    /// Returns true if <see cref="Type"/> is "agentSpeaker".
+    /// </summary>
+    public bool IsAgentSpeaker() => Type == "agentSpeaker";
+
+    /// <summary>
     /// Returns true if <see cref="Type"/> is "mcpToolCall".
     /// </summary>
     public bool IsMcpToolCall() => Type == "mcpToolCall";
@@ -299,6 +310,15 @@ public class SubscribeEvent
         IsContextUsage()
             ? (global::ElevenLabs.ContextUsage)Value!
             : throw new ElevenLabsClientException("Union type is not 'contextUsage'");
+
+    /// <summary>
+    /// Returns the value as a AgentSpeaker if <see cref="Type"/> is "agentSpeaker", otherwise throws.
+    /// </summary>
+    /// <exception cref="ElevenLabsClientException">Thrown when <see cref="Type"/> is not 'agentSpeaker'.</exception>
+    public global::ElevenLabs.AgentSpeaker AsAgentSpeaker() =>
+        IsAgentSpeaker()
+            ? (global::ElevenLabs.AgentSpeaker)Value!
+            : throw new ElevenLabsClientException("Union type is not 'agentSpeaker'");
 
     /// <summary>
     /// Returns the value as a McpToolCall if <see cref="Type"/> is "mcpToolCall", otherwise throws.
@@ -502,6 +522,20 @@ public class SubscribeEvent
         if (Type == "contextUsage")
         {
             value = (global::ElevenLabs.ContextUsage)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a AgentSpeaker and returns true if successful.
+    /// </summary>
+    public bool TryGetAgentSpeaker(out global::ElevenLabs.AgentSpeaker? value)
+    {
+        if (Type == "agentSpeaker")
+        {
+            value = (global::ElevenLabs.AgentSpeaker)Value!;
             return true;
         }
         value = null;
@@ -773,6 +807,7 @@ public class SubscribeEvent
         > onConversationInitiationMetadata,
         global::System.Func<global::ElevenLabs.AgentResponseComplete, T> onAgentResponseComplete,
         global::System.Func<global::ElevenLabs.ContextUsage, T> onContextUsage,
+        global::System.Func<global::ElevenLabs.AgentSpeaker, T> onAgentSpeaker,
         global::System.Func<global::ElevenLabs.McpToolCall, T> onMcpToolCall,
         global::System.Func<global::ElevenLabs.ClientError, T> onClientError,
         global::System.Func<global::ElevenLabs.GuardrailTriggered, T> onGuardrailTriggered,
@@ -812,6 +847,7 @@ public class SubscribeEvent
             ),
             "agentResponseComplete" => onAgentResponseComplete(AsAgentResponseComplete()),
             "contextUsage" => onContextUsage(AsContextUsage()),
+            "agentSpeaker" => onAgentSpeaker(AsAgentSpeaker()),
             "mcpToolCall" => onMcpToolCall(AsMcpToolCall()),
             "clientError" => onClientError(AsClientError()),
             "guardrailTriggered" => onGuardrailTriggered(AsGuardrailTriggered()),
@@ -844,6 +880,7 @@ public class SubscribeEvent
         global::System.Action<global::ElevenLabs.ConversationInitiationMetadata> onConversationInitiationMetadata,
         global::System.Action<global::ElevenLabs.AgentResponseComplete> onAgentResponseComplete,
         global::System.Action<global::ElevenLabs.ContextUsage> onContextUsage,
+        global::System.Action<global::ElevenLabs.AgentSpeaker> onAgentSpeaker,
         global::System.Action<global::ElevenLabs.McpToolCall> onMcpToolCall,
         global::System.Action<global::ElevenLabs.ClientError> onClientError,
         global::System.Action<global::ElevenLabs.GuardrailTriggered> onGuardrailTriggered,
@@ -874,6 +911,9 @@ public class SubscribeEvent
                 break;
             case "contextUsage":
                 onContextUsage(AsContextUsage());
+                break;
+            case "agentSpeaker":
+                onAgentSpeaker(AsAgentSpeaker());
                 break;
             case "mcpToolCall":
                 onMcpToolCall(AsMcpToolCall());
@@ -975,6 +1015,9 @@ public class SubscribeEvent
 
     public static implicit operator SubscribeEvent(global::ElevenLabs.ContextUsage value) =>
         new("contextUsage", value);
+
+    public static implicit operator SubscribeEvent(global::ElevenLabs.AgentSpeaker value) =>
+        new("agentSpeaker", value);
 
     public static implicit operator SubscribeEvent(global::ElevenLabs.McpToolCall value) =>
         new("mcpToolCall", value);
@@ -1109,6 +1152,26 @@ public class SubscribeEvent
                         if (value != null)
                         {
                             return new SubscribeEvent("contextUsage", value);
+                        }
+                    }
+                    catch (JsonException)
+                    {
+                        // Try the next member that pins the same literal.
+                    }
+                }
+
+                if (HasLiteral(document, "type", "agent_speaker"))
+                {
+                    matchedLiteral = true;
+                    try
+                    {
+                        var value = document.Deserialize(
+                            typeof(global::ElevenLabs.AgentSpeaker),
+                            options
+                        );
+                        if (value != null)
+                        {
+                            return new SubscribeEvent("agentSpeaker", value);
                         }
                     }
                     catch (JsonException)
@@ -1492,6 +1555,7 @@ public class SubscribeEvent
                     ),
                     ("agentResponseComplete", typeof(global::ElevenLabs.AgentResponseComplete)),
                     ("contextUsage", typeof(global::ElevenLabs.ContextUsage)),
+                    ("agentSpeaker", typeof(global::ElevenLabs.AgentSpeaker)),
                     ("mcpToolCall", typeof(global::ElevenLabs.McpToolCall)),
                     ("clientError", typeof(global::ElevenLabs.ClientError)),
                     ("guardrailTriggered", typeof(global::ElevenLabs.GuardrailTriggered)),
@@ -1556,6 +1620,7 @@ public class SubscribeEvent
             }
 
             value.Visit(
+                obj => JsonSerializer.Serialize(writer, obj, options),
                 obj => JsonSerializer.Serialize(writer, obj, options),
                 obj => JsonSerializer.Serialize(writer, obj, options),
                 obj => JsonSerializer.Serialize(writer, obj, options),

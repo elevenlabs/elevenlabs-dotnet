@@ -388,6 +388,7 @@ public class QueryArrayJsonSchemaPropertyOutputItems
                             "required",
                             "properties",
                             "required_constraints",
+                            "additional_properties",
                         }
                     ),
                     (

@@ -3,7 +3,7 @@ using NUnit.Framework;
 namespace ElevenLabs.Tests;
 
 /// <summary>
-/// Round-trip coverage for <c>global::ElevenLabs.ProcedureDraftResponseModel</c>.
+/// Round-trip coverage for <c>global::ElevenLabs.IdentityPolicyOutput</c>.
 /// </summary>
 /// <remarks>
 /// Asserts the wire document the model was built from comes back out of it unchanged — not merely
@@ -15,21 +15,20 @@ namespace ElevenLabs.Tests;
 /// compared an instance to itself.
 /// </remarks>
 [TestFixture]
-public class ProcedureDraftResponseModelTest
+public class IdentityPolicyOutputTest
 {
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire =
-            "{\"procedure_id\":\"procedure_id\",\"name\":\"name\",\"content\":\"content\",\"type\":\"free_form\",\"trigger\":\"trigger\",\"folder_parent_id\":\"folder_parent_id\"}";
+        const string wire = "{\"rules\":[{\"verification_method\":\"unverified\"}]}";
 
-        var instance = TestJson.Deserialize<global::ElevenLabs.ProcedureDraftResponseModel>(wire);
+        var instance = TestJson.Deserialize<global::ElevenLabs.IdentityPolicyOutput>(wire);
         var serialized = TestJson.Serialize(instance);
 
         JsonAssert.AreEquivalent(
             wire,
             serialized,
-            "global::ElevenLabs.ProcedureDraftResponseModel did not round-trip."
+            "global::ElevenLabs.IdentityPolicyOutput did not round-trip."
         );
     }
 }

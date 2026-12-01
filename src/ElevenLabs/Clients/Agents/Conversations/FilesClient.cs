@@ -121,8 +121,8 @@ public partial class FilesClient
 
     /// <summary>Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.</summary>
     public WithRawResponseTask<ConvAiFileUploadResponseModel> DeleteAsync(
-        string fileId,
         string conversationId,
+        string fileId,
         DeleteFilesRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
@@ -132,8 +132,8 @@ public partial class FilesClient
                 options,
                 () =>
                     _service.DeleteAsync(
-                        fileId,
                         conversationId,
+                        fileId,
                         request.XiApiKey,
                         cancellationToken: cancellationToken
                     )

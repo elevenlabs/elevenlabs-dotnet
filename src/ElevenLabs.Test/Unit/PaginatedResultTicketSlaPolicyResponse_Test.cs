@@ -21,7 +21,7 @@ public class PaginatedResultTicketSlaPolicyResponse_Test
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"results\":[{\"id\":\"id\",\"name\":\"name\",\"description\":\"description\",\"targets\":[{\"metric\":\"first_response\",\"priority\":\"low\",\"duration_secs\":1}],\"archived\":false,\"created_at_unix_secs\":1,\"updated_at_unix_secs\":5}],\"next_cursor\":\"next_cursor\"}";
+            "{\"results\":[{\"id\":\"id\",\"name\":\"name\",\"description\":\"description\",\"targets\":[{\"metric\":\"first_response\",\"priority\":\"low\",\"duration_secs\":3}],\"archived\":true,\"created_at_unix_secs\":6,\"updated_at_unix_secs\":9}],\"next_cursor\":\"next_cursor\"}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.PaginatedResultTicketSlaPolicyResponse_>(wire);

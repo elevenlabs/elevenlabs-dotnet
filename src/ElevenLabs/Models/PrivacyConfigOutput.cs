@@ -76,6 +76,10 @@ public record PrivacyConfigOutput : IJsonOnDeserialized
     [JsonPropertyName("conversation_history_redaction")]
     public ConversationHistoryRedactionConfig? ConversationHistoryRedaction { get; set; }
 
+    /// <value>Whether an agent remembers its end users, and how much of it it carries.</value>
+    [JsonPropertyName("user_memory")]
+    public UserMemorySettingsOutput? UserMemory { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -126,6 +130,7 @@ public record PrivacyConfigOutput : IJsonOnDeserialized
                 ConversationHistoryRedaction,
                 other.ConversationHistoryRedaction
             )
+            && ValueEquality.AreEqual(UserMemory, other.UserMemory)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -142,6 +147,7 @@ public record PrivacyConfigOutput : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ApplyToExistingConversations);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ZeroRetentionMode);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ConversationHistoryRedaction);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(UserMemory);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

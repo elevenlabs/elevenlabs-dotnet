@@ -124,7 +124,7 @@ public record ReceptionCustomerFacingConfigPatch : IJsonOnDeserialized
     [JsonPropertyName("enable_secure_mode")]
     public bool? EnableSecureMode { get; set; }
 
-    /// <value>When enabled, inbound calls to US numbers are screened before the receptionist answers: calls whose caller ID failed carrier (STIR/SHAKEN) verification are rejected, and unknown callers whose caller ID the carrier could not vouch for must press a key to be connected.</value>
+    /// <value>When enabled, inbound calls to US numbers are screened before the receptionist answers: calls whose caller ID failed carrier (STIR/SHAKEN) verification are rejected, and unknown callers whose caller ID the carrier could not vouch for must press a key to be connected. Forwarded calls often fail verification, so a failed forwarded call is challenged instead of rejected.</value>
     [JsonPropertyName("enable_spam_protection")]
     public bool? EnableSpamProtection { get; set; }
 

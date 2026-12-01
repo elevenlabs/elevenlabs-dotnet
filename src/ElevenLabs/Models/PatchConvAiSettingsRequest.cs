@@ -69,6 +69,10 @@ public record PatchConvAiSettingsRequest : IJsonOnDeserialized
     [JsonPropertyName("default_livekit_stack")]
     public LivekitStackType? DefaultLivekitStack { get; set; }
 
+    /// <value>Workspace-wide user memory policy, applied to the memory of every agent in it.</value>
+    [JsonPropertyName("user_memory")]
+    public WorkspaceUserMemorySettings? UserMemory { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -118,6 +122,7 @@ public record PatchConvAiSettingsRequest : IJsonOnDeserialized
                 other.ConversationEmbeddingRetentionDays
             )
             && ValueEquality.AreEqual(DefaultLivekitStack, other.DefaultLivekitStack)
+            && ValueEquality.AreEqual(UserMemory, other.UserMemory)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -134,6 +139,7 @@ public record PatchConvAiSettingsRequest : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(RagRetentionPeriodDays);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ConversationEmbeddingRetentionDays);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(DefaultLivekitStack);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(UserMemory);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

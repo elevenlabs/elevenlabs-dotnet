@@ -61,6 +61,9 @@ public record TransferToNumberResultErrorModel : IJsonOnDeserialized
     [JsonPropertyName("details")]
     public string? Details { get; set; }
 
+    [JsonPropertyName("conference_transfer_sip_call_id")]
+    public string? ConferenceTransferSipCallId { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -102,6 +105,10 @@ public record TransferToNumberResultErrorModel : IJsonOnDeserialized
             && ValueEquality.AreEqual(Status, other.Status)
             && ValueEquality.AreEqual(Error, other.Error)
             && ValueEquality.AreEqual(Details, other.Details)
+            && ValueEquality.AreEqual(
+                ConferenceTransferSipCallId,
+                other.ConferenceTransferSipCallId
+            )
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -115,6 +122,7 @@ public record TransferToNumberResultErrorModel : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Status);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Error);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Details);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(ConferenceTransferSipCallId);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

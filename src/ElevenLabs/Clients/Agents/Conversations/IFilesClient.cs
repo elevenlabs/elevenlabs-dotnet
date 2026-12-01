@@ -83,8 +83,8 @@ public partial interface IFilesClient
 
     /// <summary>Remove a file upload from a conversation. Only possible if the file hasn't already been used in the conversation.</summary>
     WithRawResponseTask<ConvAiFileUploadResponseModel> DeleteAsync(
-        string fileId,
         string conversationId,
+        string fileId,
         DeleteFilesRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default

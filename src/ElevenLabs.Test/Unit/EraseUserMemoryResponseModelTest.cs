@@ -3,7 +3,7 @@ using NUnit.Framework;
 namespace ElevenLabs.Tests;
 
 /// <summary>
-/// Round-trip coverage for <c>global::ElevenLabs.Agents.CreateProcedureRequestModel</c>.
+/// Round-trip coverage for <c>global::ElevenLabs.EraseUserMemoryResponseModel</c>.
 /// </summary>
 /// <remarks>
 /// Asserts the wire document the model was built from comes back out of it unchanged — not merely
@@ -15,23 +15,20 @@ namespace ElevenLabs.Tests;
 /// compared an instance to itself.
 /// </remarks>
 [TestFixture]
-public class CreateProcedureRequestModelTest
+public class EraseUserMemoryResponseModelTest
 {
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire =
-            "{\"name\":\"name\",\"content\":\"content\",\"type\":\"free_form\",\"trigger\":\"trigger\",\"folder_parent_id\":\"folder_parent_id\"}";
+        const string wire = "{\"erased_at_unix_secs\":5,\"opted_out\":false}";
 
-        var instance = TestJson.Deserialize<global::ElevenLabs.Agents.CreateProcedureRequestModel>(
-            wire
-        );
+        var instance = TestJson.Deserialize<global::ElevenLabs.EraseUserMemoryResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);
 
         JsonAssert.AreEquivalent(
             wire,
             serialized,
-            "global::ElevenLabs.Agents.CreateProcedureRequestModel did not round-trip."
+            "global::ElevenLabs.EraseUserMemoryResponseModel did not round-trip."
         );
     }
 }

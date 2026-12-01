@@ -62,6 +62,8 @@ public readonly record struct ClientEvent : IStringEnum
 
     public static readonly ClientEvent ContextUsage = new(Values.ContextUsage);
 
+    public static readonly ClientEvent AgentSpeaker = new(Values.AgentSpeaker);
+
     public static readonly ClientEvent InternalTurnProbability = new(
         Values.InternalTurnProbability
     );
@@ -211,6 +213,8 @@ public readonly record struct ClientEvent : IStringEnum
         public const string AgentResponseComplete = "agent_response_complete";
 
         public const string ContextUsage = "context_usage";
+
+        public const string AgentSpeaker = "agent_speaker";
 
         public const string InternalTurnProbability = "internal_turn_probability";
 
