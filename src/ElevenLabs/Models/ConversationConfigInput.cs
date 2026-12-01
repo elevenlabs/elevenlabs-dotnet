@@ -57,6 +57,10 @@ public record ConversationConfigInput : IJsonOnDeserialized
     [JsonPropertyName("max_duration_seconds")]
     public int? MaxDurationSeconds { get; set; }
 
+    /// <value>How many seconds before the maximum duration the agent tells the user the conversation is about to end. Must be less than max_duration_seconds. Null disables the warning.</value>
+    [JsonPropertyName("max_duration_warning_seconds")]
+    public int? MaxDurationWarningSeconds { get; set; }
+
     /// <value>The events that will be sent to the client</value>
     [JsonPropertyName("client_events")]
     public IEnumerable<ClientEvent>? ClientEvents { get; set; }
@@ -122,6 +126,7 @@ public record ConversationConfigInput : IJsonOnDeserialized
         return true
             && ValueEquality.AreEqual(TextOnly, other.TextOnly)
             && ValueEquality.AreEqual(MaxDurationSeconds, other.MaxDurationSeconds)
+            && ValueEquality.AreEqual(MaxDurationWarningSeconds, other.MaxDurationWarningSeconds)
             && ValueEquality.AreEqual(ClientEvents, other.ClientEvents)
             && ValueEquality.AreEqual(FileInput, other.FileInput)
             && ValueEquality.AreEqual(MonitoringEnabled, other.MonitoringEnabled)
@@ -140,6 +145,7 @@ public record ConversationConfigInput : IJsonOnDeserialized
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(TextOnly);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(MaxDurationSeconds);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(MaxDurationWarningSeconds);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ClientEvents);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(FileInput);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(MonitoringEnabled);

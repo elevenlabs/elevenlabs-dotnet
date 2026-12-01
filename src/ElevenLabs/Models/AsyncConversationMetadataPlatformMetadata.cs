@@ -30,6 +30,17 @@ public record AsyncConversationMetadataPlatformMetadata
     }
 
     /// <summary>
+    /// Create an instance of AsyncConversationMetadataPlatformMetadata with <see cref="AsyncConversationMetadataPlatformMetadata.SlackIntegration"/>.
+    /// </summary>
+    public AsyncConversationMetadataPlatformMetadata(
+        AsyncConversationMetadataPlatformMetadata.SlackIntegration value
+    )
+    {
+        ConversationInitiationSource = "slack_integration";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Create an instance of AsyncConversationMetadataPlatformMetadata with <see cref="AsyncConversationMetadataPlatformMetadata.ZendeskIntegration"/>.
     /// </summary>
     public AsyncConversationMetadataPlatformMetadata(
@@ -57,6 +68,11 @@ public record AsyncConversationMetadataPlatformMetadata
     public bool IsPlainIntegration => ConversationInitiationSource == "plain_integration";
 
     /// <summary>
+    /// Returns true if <see cref="ConversationInitiationSource"/> is "slack_integration"
+    /// </summary>
+    public bool IsSlackIntegration => ConversationInitiationSource == "slack_integration";
+
+    /// <summary>
     /// Returns true if <see cref="ConversationInitiationSource"/> is "zendesk_integration"
     /// </summary>
     public bool IsZendeskIntegration => ConversationInitiationSource == "zendesk_integration";
@@ -73,6 +89,17 @@ public record AsyncConversationMetadataPlatformMetadata
             );
 
     /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.SlackPlatformMetadata"/> if <see cref="ConversationInitiationSource"/> is 'slack_integration', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="ConversationInitiationSource"/> is not 'slack_integration'.</exception>
+    public global::ElevenLabs.SlackPlatformMetadata AsSlackIntegration() =>
+        IsSlackIntegration
+            ? (global::ElevenLabs.SlackPlatformMetadata)Value!
+            : throw new global::System.Exception(
+                "AsyncConversationMetadataPlatformMetadata.ConversationInitiationSource is not 'slack_integration'"
+            );
+
+    /// <summary>
     /// Returns the value as a <see cref="global::ElevenLabs.ZendeskPlatformMetadata"/> if <see cref="ConversationInitiationSource"/> is 'zendesk_integration', otherwise throws an exception.
     /// </summary>
     /// <exception cref="Exception">Thrown when <see cref="ConversationInitiationSource"/> is not 'zendesk_integration'.</exception>
@@ -85,6 +112,7 @@ public record AsyncConversationMetadataPlatformMetadata
 
     public T Match<T>(
         Func<global::ElevenLabs.PlainPlatformMetadata, T> onPlainIntegration,
+        Func<global::ElevenLabs.SlackPlatformMetadata, T> onSlackIntegration,
         Func<global::ElevenLabs.ZendeskPlatformMetadata, T> onZendeskIntegration,
         Func<string, object?, T> onUnknown_
     )
@@ -92,6 +120,7 @@ public record AsyncConversationMetadataPlatformMetadata
         return ConversationInitiationSource switch
         {
             "plain_integration" => onPlainIntegration(AsPlainIntegration()),
+            "slack_integration" => onSlackIntegration(AsSlackIntegration()),
             "zendesk_integration" => onZendeskIntegration(AsZendeskIntegration()),
             _ => onUnknown_(ConversationInitiationSource, Value),
         };
@@ -99,6 +128,7 @@ public record AsyncConversationMetadataPlatformMetadata
 
     public void Visit(
         Action<global::ElevenLabs.PlainPlatformMetadata> onPlainIntegration,
+        Action<global::ElevenLabs.SlackPlatformMetadata> onSlackIntegration,
         Action<global::ElevenLabs.ZendeskPlatformMetadata> onZendeskIntegration,
         Action<string, object?> onUnknown_
     )
@@ -107,6 +137,9 @@ public record AsyncConversationMetadataPlatformMetadata
         {
             case "plain_integration":
                 onPlainIntegration(AsPlainIntegration());
+                break;
+            case "slack_integration":
+                onSlackIntegration(AsSlackIntegration());
                 break;
             case "zendesk_integration":
                 onZendeskIntegration(AsZendeskIntegration());
@@ -132,6 +165,20 @@ public record AsyncConversationMetadataPlatformMetadata
     }
 
     /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.SlackPlatformMetadata"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsSlackIntegration(out global::ElevenLabs.SlackPlatformMetadata? value)
+    {
+        if (ConversationInitiationSource == "slack_integration")
+        {
+            value = (global::ElevenLabs.SlackPlatformMetadata)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
     /// Attempts to cast the value to a <see cref="global::ElevenLabs.ZendeskPlatformMetadata"/> and returns true if successful.
     /// </summary>
     public bool TryAsZendeskIntegration(out global::ElevenLabs.ZendeskPlatformMetadata? value)
@@ -149,6 +196,10 @@ public record AsyncConversationMetadataPlatformMetadata
 
     public static implicit operator AsyncConversationMetadataPlatformMetadata(
         AsyncConversationMetadataPlatformMetadata.PlainIntegration value
+    ) => new(value);
+
+    public static implicit operator AsyncConversationMetadataPlatformMetadata(
+        AsyncConversationMetadataPlatformMetadata.SlackIntegration value
     ) => new(value);
 
     public static implicit operator AsyncConversationMetadataPlatformMetadata(
@@ -204,6 +255,12 @@ public record AsyncConversationMetadataPlatformMetadata
                     ?? throw new JsonException(
                         "Failed to deserialize global::ElevenLabs.PlainPlatformMetadata"
                     ),
+                "slack_integration" => json.Deserialize<global::ElevenLabs.SlackPlatformMetadata?>(
+                    options
+                )
+                    ?? throw new JsonException(
+                        "Failed to deserialize global::ElevenLabs.SlackPlatformMetadata"
+                    ),
                 "zendesk_integration" =>
                     json.Deserialize<global::ElevenLabs.ZendeskPlatformMetadata?>(options)
                         ?? throw new JsonException(
@@ -224,6 +281,7 @@ public record AsyncConversationMetadataPlatformMetadata
                 value.ConversationInitiationSource switch
                 {
                     "plain_integration" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "slack_integration" => JsonSerializer.SerializeToNode(value.Value, options),
                     "zendesk_integration" => JsonSerializer.SerializeToNode(value.Value, options),
                     _ => JsonSerializer.SerializeToNode(value.Value, options),
                 } ?? new JsonObject();
@@ -270,6 +328,26 @@ public record AsyncConversationMetadataPlatformMetadata
 
         public static implicit operator AsyncConversationMetadataPlatformMetadata.PlainIntegration(
             global::ElevenLabs.PlainPlatformMetadata value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for slack_integration
+    /// </summary>
+    [Serializable]
+    public struct SlackIntegration
+    {
+        public SlackIntegration(global::ElevenLabs.SlackPlatformMetadata value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.SlackPlatformMetadata Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator AsyncConversationMetadataPlatformMetadata.SlackIntegration(
+            global::ElevenLabs.SlackPlatformMetadata value
         ) => new(value);
     }
 

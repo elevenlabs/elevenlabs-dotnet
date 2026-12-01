@@ -21,7 +21,7 @@ public class CreateOrderResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"order_id\":\"prodorder_l5pg5hiy2kygkr6rykg1lupzli\",\"sandbox\":true}";
+            "{\"order_id\":\"prodorder_xs0e75b645t0dopq8w2dbfa16x\",\"sandbox\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.CreateOrderResponse>(wire);
         var serialized = TestJson.Serialize(instance);

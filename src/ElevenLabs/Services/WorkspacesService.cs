@@ -105,10 +105,14 @@ internal class WorkspacesService : BaseService
     /// <summary>List workspaces attributed to the caller's reseller, with cursor-based pagination</summary>
     /// <param name="cursor">Pagination cursor from previous response</param>
     /// <param name="pageSize">Number of workspaces per page</param>
+    /// <param name="search">Case-insensitive substring of the business name</param>
+    /// <param name="sort">Order of the workspaces, newest first by default</param>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
     public async global::System.Threading.Tasks.Task<global::ElevenLabs.ResellerWorkspacesResponse> ListAsync(
         string? cursor = null,
         long? pageSize = 50,
+        string? search = null,
+        global::ElevenLabs.Reception.ResellerWorkspaceSort? sort = null,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
         CancellationToken cancellationToken = default
@@ -119,6 +123,8 @@ internal class WorkspacesService : BaseService
         var request = new RequestBuilder(HttpMethod.Get, "v1/reception/reseller/workspaces")
             .SetOptionalQueryParameter("cursor", cursor)
             .SetOptionalQueryParameter("page_size", pageSize)
+            .SetOptionalQueryParameter("search", search)
+            .SetOptionalQueryParameter("sort", sort?.Value)
             .SetOptionalHeader("xi-api-key", xiApiKey)
             .Build();
 

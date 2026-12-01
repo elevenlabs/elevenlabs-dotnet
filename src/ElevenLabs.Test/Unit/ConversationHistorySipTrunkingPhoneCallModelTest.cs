@@ -21,7 +21,7 @@ public class ConversationHistorySipTrunkingPhoneCallModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"direction\":\"inbound\",\"phone_number_id\":\"phone_number_id\",\"agent_number\":\"agent_number\",\"external_number\":\"external_number\",\"call_result\":\"answered\",\"type\":\"sip_trunking\",\"call_id\":\"call_id\",\"call_sid\":\"call_sid\",\"sip_header_dynamic_variables\":{\"key\":\"sip_header_dynamic_variables\"}}";
+            "{\"direction\":\"inbound\",\"phone_number_id\":\"phone_number_id\",\"agent_number\":\"agent_number\",\"external_number\":\"external_number\",\"call_result\":\"answered\",\"type\":\"sip_trunking\",\"call_id\":\"call_id\",\"call_sid\":\"call_sid\",\"conference_transfer_sip_call_id\":\"conference_transfer_sip_call_id\",\"sip_header_dynamic_variables\":{\"key\":\"sip_header_dynamic_variables\"}}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ConversationHistorySipTrunkingPhoneCallModel>(

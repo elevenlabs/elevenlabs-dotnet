@@ -21,7 +21,7 @@ public class ConversationTtsUsageModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"primary_tts_model\":\"primary_tts_model\",\"total_audio_output_seconds\":3.91,\"total_characters\":2,\"per_voice_usage\":[{\"voice_id\":\"voice_id\",\"audio_output_seconds\":3.7}]}";
+            "{\"primary_tts_model\":\"primary_tts_model\",\"total_audio_output_seconds\":6.11,\"total_characters\":0,\"per_voice_usage\":[{\"voice_id\":\"voice_id\",\"audio_output_seconds\":3.2}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ConversationTtsUsageModel>(wire);
         var serialized = TestJson.Serialize(instance);

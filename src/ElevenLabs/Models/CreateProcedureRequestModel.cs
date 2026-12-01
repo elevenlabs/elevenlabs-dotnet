@@ -68,6 +68,10 @@ public record CreateProcedureRequestModel : IJsonOnDeserialized
     [JsonPropertyName("folder_parent_id")]
     public string? FolderParentId { get; set; }
 
+    /// <value>The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.</value>
+    [JsonPropertyName("visibility")]
+    public ProcedureVisibilityInput? Visibility { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -110,6 +114,7 @@ public record CreateProcedureRequestModel : IJsonOnDeserialized
             && ValueEquality.AreEqual(Type, other.Type)
             && ValueEquality.AreEqual(Trigger, other.Trigger)
             && ValueEquality.AreEqual(FolderParentId, other.FolderParentId)
+            && ValueEquality.AreEqual(Visibility, other.Visibility)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -124,6 +129,7 @@ public record CreateProcedureRequestModel : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Type);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Trigger);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(FolderParentId);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Visibility);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

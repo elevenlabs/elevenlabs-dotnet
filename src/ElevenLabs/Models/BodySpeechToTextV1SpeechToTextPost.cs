@@ -150,6 +150,10 @@ public record BodySpeechToTextV1SpeechToTextPost : IJsonOnDeserialized
     [JsonPropertyName("detect_speaker_roles")]
     public bool? DetectSpeakerRoles { get; set; }
 
+    /// <value>Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.</value>
+    [JsonPropertyName("infer_speaker_names")]
+    public bool? InferSpeakerNames { get; set; }
+
     /// <value>Redact entities from the transcript text. Accepts the same format as entity_detection: 'all', a category ('pii', 'phi'), or specific entity types. Must be a subset of entity_detection. When redaction is enabled, the entities field will not be returned.</value>
     [JsonPropertyName("entity_redaction")]
     public OneOf<string, IEnumerable<string>>? EntityRedaction { get; set; }
@@ -224,6 +228,7 @@ public record BodySpeechToTextV1SpeechToTextPost : IJsonOnDeserialized
             && ValueEquality.AreEqual(NoVerbatim, other.NoVerbatim)
             && ValueEquality.AreEqual(UseSpeakerLibrary, other.UseSpeakerLibrary)
             && ValueEquality.AreEqual(DetectSpeakerRoles, other.DetectSpeakerRoles)
+            && ValueEquality.AreEqual(InferSpeakerNames, other.InferSpeakerNames)
             && ValueEquality.AreEqual(EntityRedaction, other.EntityRedaction)
             && ValueEquality.AreEqual(EntityRedactionMode, other.EntityRedactionMode)
             && ValueEquality.AreEqual(Keyterms, other.Keyterms)
@@ -261,6 +266,7 @@ public record BodySpeechToTextV1SpeechToTextPost : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(NoVerbatim);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(UseSpeakerLibrary);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(DetectSpeakerRoles);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(InferSpeakerNames);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(EntityRedaction);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(EntityRedactionMode);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Keyterms);

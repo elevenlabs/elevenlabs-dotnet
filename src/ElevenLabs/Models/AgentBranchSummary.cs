@@ -92,6 +92,10 @@ public record AgentBranchSummary : IJsonOnDeserialized
     [JsonPropertyName("parent_branch_id")]
     public string? ParentBranchId { get; set; }
 
+    /// <value>ID of the branch `commits_ahead` and `commits_behind` compare against: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Null for main itself.</value>
+    [JsonPropertyName("base_branch_id")]
+    public string? BaseBranchId { get; set; }
+
     /// <value>Whether a draft exists for the branch</value>
     [JsonPropertyName("draft_exists")]
     public bool? DraftExists { get; set; }
@@ -108,11 +112,11 @@ public record AgentBranchSummary : IJsonOnDeserialized
     [JsonPropertyName("calls_7d")]
     public int? Calls7D { get; set; }
 
-    /// <value>Number of commits on this branch not yet on main, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).</value>
+    /// <value>Number of commits on this branch not yet on its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).</value>
     [JsonPropertyName("commits_ahead")]
     public int? CommitsAhead { get; set; }
 
-    /// <value>Number of commits on main not yet incorporated into this branch, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).</value>
+    /// <value>Number of commits on its base branch not yet incorporated into this branch. The base branch is the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).</value>
     [JsonPropertyName("commits_behind")]
     public int? CommitsBehind { get; set; }
 
@@ -170,6 +174,7 @@ public record AgentBranchSummary : IJsonOnDeserialized
             && ValueEquality.AreEqual(AccessInfo, other.AccessInfo)
             && ValueEquality.AreEqual(CurrentLivePercentage, other.CurrentLivePercentage)
             && ValueEquality.AreEqual(ParentBranchId, other.ParentBranchId)
+            && ValueEquality.AreEqual(BaseBranchId, other.BaseBranchId)
             && ValueEquality.AreEqual(DraftExists, other.DraftExists)
             && ValueEquality.AreEqual(DraftCreatedAt, other.DraftCreatedAt)
             && ValueEquality.AreEqual(DraftIsBehindTip, other.DraftIsBehindTip)
@@ -199,6 +204,7 @@ public record AgentBranchSummary : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AccessInfo);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CurrentLivePercentage);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ParentBranchId);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(BaseBranchId);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(DraftExists);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(DraftCreatedAt);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(DraftIsBehindTip);

@@ -20,7 +20,7 @@ public class OpenAiAudioOutputConfigInputTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"format\":{\"type\":\"audio/pcm\"},\"voice\":\"brian\"}";
+        const string wire = "{\"format\":{\"type\":\"audio/pcm\"},\"voice\":\"default\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.OpenAiAudioOutputConfigInput>(wire);
         var serialized = TestJson.Serialize(instance);

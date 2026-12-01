@@ -90,6 +90,8 @@ public partial class AgentsClient
         Procedures = new ElevenLabs.Agents.ProceduresClient(httpClient);
         MergeProposals = new MergeProposalsClient(httpClient);
         OutboundCampaigns = new OutboundCampaignsClient(httpClient);
+        UserMemory = new UserMemoryClient(httpClient);
+        AgentsUsers = new AgentsUsersClient(httpClient);
         Realtime = new RealtimeClient(httpClient);
     }
 
@@ -126,6 +128,8 @@ public partial class AgentsClient
     public ElevenLabs.Agents.IProceduresClient Procedures { get; }
     public IMergeProposalsClient MergeProposals { get; }
     public IOutboundCampaignsClient OutboundCampaigns { get; }
+    public IUserMemoryClient UserMemory { get; }
+    public IAgentsUsersClient AgentsUsers { get; }
     public IRealtimeClient Realtime { get; }
 
     /// <summary>

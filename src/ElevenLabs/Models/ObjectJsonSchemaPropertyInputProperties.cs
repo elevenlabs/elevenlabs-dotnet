@@ -388,6 +388,7 @@ public class ObjectJsonSchemaPropertyInputProperties
                             "required",
                             "properties",
                             "required_constraints",
+                            "additional_properties",
                         }
                     ),
                     (

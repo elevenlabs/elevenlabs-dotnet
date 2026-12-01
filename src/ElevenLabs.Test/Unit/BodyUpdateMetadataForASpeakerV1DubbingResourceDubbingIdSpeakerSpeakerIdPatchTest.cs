@@ -21,7 +21,7 @@ public class BodyUpdateMetadataForASpeakerV1DubbingResourceDubbingIdSpeakerSpeak
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"speaker_name\":\"speaker_name\",\"voice_id\":\"voice_id\",\"voice_stability\":5.67,\"voice_similarity\":2.61,\"voice_style\":0.09,\"languages\":[\"languages\"]}";
+            "{\"speaker_name\":\"speaker_name\",\"voice_id\":\"voice_id\",\"voice_stability\":4.14,\"voice_similarity\":2.48,\"voice_style\":3.45,\"languages\":[\"languages\"]}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.BodyUpdateMetadataForASpeakerV1DubbingResourceDubbingIdSpeakerSpeakerIdPatch>(

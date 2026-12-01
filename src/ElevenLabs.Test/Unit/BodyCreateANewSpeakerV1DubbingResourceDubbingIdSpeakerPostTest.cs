@@ -21,7 +21,7 @@ public class BodyCreateANewSpeakerV1DubbingResourceDubbingIdSpeakerPostTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"speaker_name\":\"speaker_name\",\"voice_id\":\"voice_id\",\"voice_stability\":6.7,\"voice_similarity\":0.65,\"voice_style\":6.78}";
+            "{\"speaker_name\":\"speaker_name\",\"voice_id\":\"voice_id\",\"voice_stability\":0.48,\"voice_similarity\":5.13,\"voice_style\":6.88}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.BodyCreateANewSpeakerV1DubbingResourceDubbingIdSpeakerPost>(

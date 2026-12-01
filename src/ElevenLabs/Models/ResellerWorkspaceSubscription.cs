@@ -59,6 +59,10 @@ public record ResellerWorkspaceSubscription : IJsonOnDeserialized
     [JsonPropertyName("tier_id")]
     public required string TierId { get; set; }
 
+    /// <value>Price frozen at grant for the current billing cadence, not the live catalog price.</value>
+    [JsonPropertyName("subscription_price_usd")]
+    public double? SubscriptionPriceUsd { get; set; }
+
     /// <value>Cadence being billed. None only for a subscription mid-provisioning.</value>
     [JsonPropertyName("billing_period")]
     public ResellerWorkspaceSubscriptionBillingPeriod? BillingPeriod { get; set; }
@@ -117,6 +121,7 @@ public record ResellerWorkspaceSubscription : IJsonOnDeserialized
         // a valid expression.
         return true
             && ValueEquality.AreEqual(TierId, other.TierId)
+            && ValueEquality.AreEqual(SubscriptionPriceUsd, other.SubscriptionPriceUsd)
             && ValueEquality.AreEqual(BillingPeriod, other.BillingPeriod)
             && ValueEquality.AreEqual(BillingPeriodEndUnix, other.BillingPeriodEndUnix)
             && ValueEquality.AreEqual(CancelAtUnix, other.CancelAtUnix)
@@ -132,6 +137,7 @@ public record ResellerWorkspaceSubscription : IJsonOnDeserialized
         {
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(TierId);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(SubscriptionPriceUsd);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(BillingPeriod);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(BillingPeriodEndUnix);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CancelAtUnix);

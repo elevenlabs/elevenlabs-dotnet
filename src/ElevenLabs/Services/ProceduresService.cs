@@ -59,6 +59,7 @@ internal class ProceduresService : BaseService
     private RequestConfig? _compileAsyncConfig;
     private RequestConfig? _getAsyncConfig;
     private RequestConfig? _removeAsyncConfig;
+    private RequestConfig? _updateVisibilityAsyncConfig;
     private RequestConfig? _listAsync1Config;
     private RequestConfig? _createAsync1Config;
     private RequestConfig? _updateAsyncConfig;
@@ -114,6 +115,16 @@ internal class ProceduresService : BaseService
     public ProceduresService SetRemoveAsyncConfig(RequestConfig config)
     {
         _removeAsyncConfig = config;
+        return this;
+    }
+
+    /// <summary>
+    /// Sets method-level configuration for <c>UpdateVisibilityAsync</c>.
+    /// Method-level config overrides service-level config but is overridden by per-request config.
+    /// </summary>
+    public ProceduresService SetUpdateVisibilityAsyncConfig(RequestConfig config)
+    {
+        _updateVisibilityAsyncConfig = config;
         return this;
     }
 
@@ -482,6 +493,79 @@ internal class ProceduresService : BaseService
                 responseBody,
                 _jsonSerializerOptions
             )!;
+        }
+        catch (global::System.Text.Json.JsonException exception)
+        {
+            throw new ElevenLabs.ElevenLabsClientApiException(
+                "Failed to deserialize response",
+                (int)response.StatusCode,
+                responseBody,
+                exception,
+                rawResponse: ElevenLabs.Core.RawResponseFactory.FromHttpResponseMessage(response)
+            );
+        }
+
+        return result;
+    }
+
+    /// <summary>Update or clear the visibility of a procedure draft. This is the condition that controls if a procedure is visible to the agent in its procedure menu.</summary>
+    /// <param name="agentId">Agent ID to get the procedure draft from</param>
+    /// <param name="branchId">Branch ID to get the procedure draft from</param>
+    /// <param name="procedureId">The procedure ID</param>
+    /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.ProcedureDraftResponseModel> UpdateVisibilityAsync(
+        global::ElevenLabs.Agents.UpdateProcedureVisibilityRequestModel input,
+        string agentId,
+        string branchId,
+        string procedureId,
+        string? xiApiKey = null,
+        RequestConfig? requestConfig = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (input is null)
+            throw new ArgumentNullException(nameof(input));
+        if (agentId is null)
+            throw new ArgumentNullException(nameof(agentId));
+        if (branchId is null)
+            throw new ArgumentNullException(nameof(branchId));
+        if (procedureId is null)
+            throw new ArgumentNullException(nameof(procedureId));
+
+        var resolvedConfig = GetResolvedConfig(_updateVisibilityAsyncConfig, requestConfig);
+
+        var request = new RequestBuilder(
+            new HttpMethod("PATCH"),
+            "v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}/visibility"
+        )
+            .SetPathParameter("agent_id", agentId)
+            .SetPathParameter("branch_id", branchId)
+            .SetPathParameter("procedure_id", procedureId)
+            .SetOptionalHeader("xi-api-key", xiApiKey)
+            .SetContentAsJson(input, _jsonSerializerOptions)
+            .Build();
+
+        var response = await ExecuteAsync(request, resolvedConfig, cancellationToken)
+            .ConfigureAwait(false);
+
+        // Standard deserialization
+        // Read the body first so a decode failure can report the bytes that caused it.
+        var responseBody = await response
+            .Content
+#if NET5_0_OR_GREATER
+            .ReadAsStringAsync(cancellationToken)
+#else
+        .ReadAsStringAsync()
+#endif
+            .ConfigureAwait(false);
+        global::ElevenLabs.ProcedureDraftResponseModel result;
+        try
+        {
+            result =
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.ProcedureDraftResponseModel>(
+                    responseBody,
+                    _jsonSerializerOptions
+                )!;
         }
         catch (global::System.Text.Json.JsonException exception)
         {

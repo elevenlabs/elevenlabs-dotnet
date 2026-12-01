@@ -20,7 +20,7 @@ public class AstNumberNodeOutputTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"type\":\"number_literal\",\"value\":2.57}";
+        const string wire = "{\"type\":\"number_literal\",\"value\":7.09}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AstNumberNodeOutput>(wire);
         var serialized = TestJson.Serialize(instance);

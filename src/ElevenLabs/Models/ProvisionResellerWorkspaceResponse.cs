@@ -79,6 +79,10 @@ public record ProvisionResellerWorkspaceResponse : IJsonOnDeserialized
     [JsonPropertyName("has_payment_issue")]
     public bool? HasPaymentIssue { get; set; }
 
+    /// <value>The customer's main contact: the email of the workspace's earliest admin that is a person. None until someone invited as admin joins.</value>
+    [JsonPropertyName("owner_email")]
+    public string? OwnerEmail { get; set; }
+
     /// <value>When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.</value>
     [JsonPropertyName("onboarding_completed_at_unix")]
     public int? OnboardingCompletedAtUnix { get; set; }
@@ -136,6 +140,7 @@ public record ProvisionResellerWorkspaceResponse : IJsonOnDeserialized
             && ValueEquality.AreEqual(Subscription, other.Subscription)
             && ValueEquality.AreEqual(ChargeCustomer, other.ChargeCustomer)
             && ValueEquality.AreEqual(HasPaymentIssue, other.HasPaymentIssue)
+            && ValueEquality.AreEqual(OwnerEmail, other.OwnerEmail)
             && ValueEquality.AreEqual(OnboardingCompletedAtUnix, other.OnboardingCompletedAtUnix)
             && ValueEquality.AreEqual(Metadata, other.Metadata)
             && ValueEquality.AreEqual(MemberResults, other.MemberResults)
@@ -157,6 +162,7 @@ public record ProvisionResellerWorkspaceResponse : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Subscription);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ChargeCustomer);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(HasPaymentIssue);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(OwnerEmail);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(OnboardingCompletedAtUnix);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Metadata);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(MemberResults);

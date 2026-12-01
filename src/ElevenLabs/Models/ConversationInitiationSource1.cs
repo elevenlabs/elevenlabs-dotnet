@@ -91,6 +91,8 @@ public readonly record struct ConversationInitiationSource1 : IStringEnum
         Values.AgentMessagesApi
     );
 
+    public static readonly ConversationInitiationSource1 WebsocketApi = new(Values.WebsocketApi);
+
     public ConversationInitiationSource1(string value)
     {
         Value = value;
@@ -247,5 +249,7 @@ public readonly record struct ConversationInitiationSource1 : IStringEnum
         public const string SubagentTool = "subagent_tool";
 
         public const string AgentMessagesApi = "agent_messages_api";
+
+        public const string WebsocketApi = "websocket_api";
     }
 }

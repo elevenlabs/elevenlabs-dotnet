@@ -72,6 +72,22 @@ public record ListLeadsRequest
 }
 
 [Serializable]
+public record CreateLeadsRequest
+{
+    [JsonIgnore]
+    public string? XiApiKey { get; set; }
+
+    [JsonIgnore]
+    public required global::ElevenLabs.Agents.OutboundCampaigns.AddLeadsRequest Body { get; set; }
+
+    /// <inheritdoc />
+    public override string ToString()
+    {
+        return JsonUtils.Serialize(this);
+    }
+}
+
+[Serializable]
 public record GetLeadsRequest
 {
     [JsonIgnore]

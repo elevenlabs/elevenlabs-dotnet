@@ -20,7 +20,7 @@ public class ForcedAlignmentCharacterResponseModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"text\":\"text\",\"start\":9.63,\"end\":5.6}";
+        const string wire = "{\"text\":\"text\",\"start\":5.6,\"end\":2.55}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ForcedAlignmentCharacterResponseModel>(wire);

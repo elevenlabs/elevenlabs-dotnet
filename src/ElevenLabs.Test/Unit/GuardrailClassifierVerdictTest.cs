@@ -20,7 +20,7 @@ public class GuardrailClassifierVerdictTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"type\":\"classifier\",\"score\":6.16,\"threshold\":4.06}";
+        const string wire = "{\"type\":\"classifier\",\"score\":9.38,\"threshold\":4.34}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.GuardrailClassifierVerdict>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -21,7 +21,7 @@ public class WorkflowFeaturesUsageCommonModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"enabled\":false,\"tool_node\":{\"enabled\":true,\"used\":true},\"standalone_agent_node\":{\"enabled\":true,\"used\":true},\"phone_number_node\":{\"enabled\":true,\"used\":true},\"end_node\":{\"enabled\":true,\"used\":true},\"override_agent_node\":{\"enabled\":true,\"used\":true}}";
+            "{\"enabled\":true,\"tool_node\":{\"enabled\":false,\"used\":true},\"standalone_agent_node\":{\"enabled\":false,\"used\":true},\"phone_number_node\":{\"enabled\":false,\"used\":true},\"end_node\":{\"enabled\":false,\"used\":true},\"override_agent_node\":{\"enabled\":false,\"used\":true}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.WorkflowFeaturesUsageCommonModel>(
             wire

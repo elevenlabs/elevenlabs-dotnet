@@ -64,6 +64,15 @@ public record VideoGenerationRequest
     }
 
     /// <summary>
+    /// Create an instance of VideoGenerationRequest with <see cref="VideoGenerationRequest.CreatifyAurora2"/>.
+    /// </summary>
+    public VideoGenerationRequest(VideoGenerationRequest.CreatifyAurora2 value)
+    {
+        ModelId = "creatify-aurora-2";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Create an instance of VideoGenerationRequest with <see cref="VideoGenerationRequest.Veo3_1FastGenerate001"/>.
     /// </summary>
     public VideoGenerationRequest(VideoGenerationRequest.Veo3_1FastGenerate001 value)
@@ -116,6 +125,11 @@ public record VideoGenerationRequest
     /// Returns true if <see cref="ModelId"/> is "creatify-aurora"
     /// </summary>
     public bool IsCreatifyAurora => ModelId == "creatify-aurora";
+
+    /// <summary>
+    /// Returns true if <see cref="ModelId"/> is "creatify-aurora-2"
+    /// </summary>
+    public bool IsCreatifyAurora2 => ModelId == "creatify-aurora-2";
 
     /// <summary>
     /// Returns true if <see cref="ModelId"/> is "veo-3.1-fast-generate-001"
@@ -183,6 +197,17 @@ public record VideoGenerationRequest
             );
 
     /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.CreatifyAurora2Request"/> if <see cref="ModelId"/> is 'creatify-aurora-2', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="ModelId"/> is not 'creatify-aurora-2'.</exception>
+    public global::ElevenLabs.CreatifyAurora2Request AsCreatifyAurora2() =>
+        IsCreatifyAurora2
+            ? (global::ElevenLabs.CreatifyAurora2Request)Value!
+            : throw new global::System.Exception(
+                "VideoGenerationRequest.ModelId is not 'creatify-aurora-2'"
+            );
+
+    /// <summary>
     /// Returns the value as a <see cref="global::ElevenLabs.Veo31FastRequest"/> if <see cref="ModelId"/> is 'veo-3.1-fast-generate-001', otherwise throws an exception.
     /// </summary>
     /// <exception cref="Exception">Thrown when <see cref="ModelId"/> is not 'veo-3.1-fast-generate-001'.</exception>
@@ -210,6 +235,7 @@ public record VideoGenerationRequest
         Func<global::ElevenLabs.BytedanceSeedance2MiniRequest, T> onBytedanceSeedanceV2Mini,
         Func<global::ElevenLabs.BytedanceSeedance25Request, T> onBytedanceSeedanceV2_5,
         Func<global::ElevenLabs.CreatifyAuroraRequest, T> onCreatifyAurora,
+        Func<global::ElevenLabs.CreatifyAurora2Request, T> onCreatifyAurora2,
         Func<global::ElevenLabs.Veo31FastRequest, T> onVeo3_1FastGenerate001,
         Func<global::ElevenLabs.Veo31Request, T> onVeo3_1Generate001,
         Func<string, object?, T> onUnknown_
@@ -222,6 +248,7 @@ public record VideoGenerationRequest
             "bytedance-seedance-v2-mini" => onBytedanceSeedanceV2Mini(AsBytedanceSeedanceV2Mini()),
             "bytedance-seedance-v2.5" => onBytedanceSeedanceV2_5(AsBytedanceSeedanceV2_5()),
             "creatify-aurora" => onCreatifyAurora(AsCreatifyAurora()),
+            "creatify-aurora-2" => onCreatifyAurora2(AsCreatifyAurora2()),
             "veo-3.1-fast-generate-001" => onVeo3_1FastGenerate001(AsVeo3_1FastGenerate001()),
             "veo-3.1-generate-001" => onVeo3_1Generate001(AsVeo3_1Generate001()),
             _ => onUnknown_(ModelId, Value),
@@ -234,6 +261,7 @@ public record VideoGenerationRequest
         Action<global::ElevenLabs.BytedanceSeedance2MiniRequest> onBytedanceSeedanceV2Mini,
         Action<global::ElevenLabs.BytedanceSeedance25Request> onBytedanceSeedanceV2_5,
         Action<global::ElevenLabs.CreatifyAuroraRequest> onCreatifyAurora,
+        Action<global::ElevenLabs.CreatifyAurora2Request> onCreatifyAurora2,
         Action<global::ElevenLabs.Veo31FastRequest> onVeo3_1FastGenerate001,
         Action<global::ElevenLabs.Veo31Request> onVeo3_1Generate001,
         Action<string, object?> onUnknown_
@@ -255,6 +283,9 @@ public record VideoGenerationRequest
                 break;
             case "creatify-aurora":
                 onCreatifyAurora(AsCreatifyAurora());
+                break;
+            case "creatify-aurora-2":
+                onCreatifyAurora2(AsCreatifyAurora2());
                 break;
             case "veo-3.1-fast-generate-001":
                 onVeo3_1FastGenerate001(AsVeo3_1FastGenerate001());
@@ -343,6 +374,20 @@ public record VideoGenerationRequest
     }
 
     /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.CreatifyAurora2Request"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsCreatifyAurora2(out global::ElevenLabs.CreatifyAurora2Request? value)
+    {
+        if (ModelId == "creatify-aurora-2")
+        {
+            value = (global::ElevenLabs.CreatifyAurora2Request)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
     /// Attempts to cast the value to a <see cref="global::ElevenLabs.Veo31FastRequest"/> and returns true if successful.
     /// </summary>
     public bool TryAsVeo3_1FastGenerate001(out global::ElevenLabs.Veo31FastRequest? value)
@@ -390,6 +435,10 @@ public record VideoGenerationRequest
 
     public static implicit operator VideoGenerationRequest(
         VideoGenerationRequest.CreatifyAurora value
+    ) => new(value);
+
+    public static implicit operator VideoGenerationRequest(
+        VideoGenerationRequest.CreatifyAurora2 value
     ) => new(value);
 
     public static implicit operator VideoGenerationRequest(
@@ -461,6 +510,12 @@ public record VideoGenerationRequest
                     ?? throw new JsonException(
                         "Failed to deserialize global::ElevenLabs.CreatifyAuroraRequest"
                     ),
+                "creatify-aurora-2" => json.Deserialize<global::ElevenLabs.CreatifyAurora2Request?>(
+                    options
+                )
+                    ?? throw new JsonException(
+                        "Failed to deserialize global::ElevenLabs.CreatifyAurora2Request"
+                    ),
                 "veo-3.1-fast-generate-001" =>
                     json.Deserialize<global::ElevenLabs.Veo31FastRequest?>(options)
                         ?? throw new JsonException(
@@ -500,6 +555,7 @@ public record VideoGenerationRequest
                         options
                     ),
                     "creatify-aurora" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "creatify-aurora-2" => JsonSerializer.SerializeToNode(value.Value, options),
                     "veo-3.1-fast-generate-001" => JsonSerializer.SerializeToNode(
                         value.Value,
                         options
@@ -630,6 +686,26 @@ public record VideoGenerationRequest
 
         public static implicit operator VideoGenerationRequest.CreatifyAurora(
             global::ElevenLabs.CreatifyAuroraRequest value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for creatify-aurora-2
+    /// </summary>
+    [Serializable]
+    public struct CreatifyAurora2
+    {
+        public CreatifyAurora2(global::ElevenLabs.CreatifyAurora2Request value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.CreatifyAurora2Request Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator VideoGenerationRequest.CreatifyAurora2(
+            global::ElevenLabs.CreatifyAurora2Request value
         ) => new(value);
     }
 

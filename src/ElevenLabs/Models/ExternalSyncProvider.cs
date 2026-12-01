@@ -10,6 +10,8 @@ public readonly record struct ExternalSyncProvider : IStringEnum
 {
     public static readonly ExternalSyncProvider GoogleDrive = new(Values.GoogleDrive);
 
+    public static readonly ExternalSyncProvider Sharepoint = new(Values.Sharepoint);
+
     public ExternalSyncProvider(string value)
     {
         Value = value;
@@ -107,5 +109,7 @@ public readonly record struct ExternalSyncProvider : IStringEnum
     public static class Values
     {
         public const string GoogleDrive = "google_drive";
+
+        public const string Sharepoint = "sharepoint";
     }
 }

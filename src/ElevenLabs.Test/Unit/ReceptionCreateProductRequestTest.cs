@@ -21,7 +21,7 @@ public class ReceptionCreateProductRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"pricing_mode\":\"fixed\",\"intake_questions\":[{\"id\":\"intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"label\":\"ut nisi\",\"kind\":\"text\",\"options\":[\"nisi o\"],\"required\":false,\"is_active\":true}],\"groups\":[{\"label\":\"voluptate magna\",\"rank\":2}],\"ungrouped_rank\":2,\"name\":\"esse non e\",\"description\":\"sunt co\",\"price\":9.52,\"is_active\":true,\"orderable\":true,\"allowed_fulfillment_types\":[\"pickup\"],\"location_ids\":[\"location_ids\"],\"track_quantity\":false}";
+            "{\"pricing_mode\":\"fixed\",\"intake_questions\":[{\"id\":\"intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"label\":\"in fugiat est r\",\"kind\":\"text\",\"options\":[\"utpariatur o\"],\"required\":true,\"is_active\":true}],\"groups\":[{\"label\":\"culpa\",\"rank\":8}],\"ungrouped_rank\":9,\"name\":\"in dolor\",\"description\":\"addeserunt\",\"price\":1.68,\"is_active\":true,\"orderable\":true,\"allowed_fulfillment_types\":[\"pickup\"],\"location_ids\":[\"location_ids\"],\"track_quantity\":true}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Reception.ReceptionCreateProductRequest>(wire);

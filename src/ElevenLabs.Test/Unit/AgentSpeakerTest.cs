@@ -3,7 +3,7 @@ using NUnit.Framework;
 namespace ElevenLabs.Tests;
 
 /// <summary>
-/// Round-trip coverage for <c>global::ElevenLabs.ListProceduresResponseModel</c>.
+/// Round-trip coverage for <c>global::ElevenLabs.AgentSpeaker</c>.
 /// </summary>
 /// <remarks>
 /// Asserts the wire document the model was built from comes back out of it unchanged — not merely
@@ -15,21 +15,21 @@ namespace ElevenLabs.Tests;
 /// compared an instance to itself.
 /// </remarks>
 [TestFixture]
-public class ListProceduresResponseModelTest
+public class AgentSpeakerTest
 {
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"procedures\":[{\"procedure_id\":\"procedure_id\",\"version_id\":\"version_id\",\"name\":\"name\",\"type\":\"free_form\",\"trigger\":\"trigger\",\"has_draft\":false,\"referenced_tool_ids\":[\"referenced_tool_ids\"],\"referenced_kb_ids\":[\"referenced_kb_ids\"],\"referenced_procedure_ids\":[\"referenced_procedure_ids\"],\"referenced_dynamic_variables\":[\"referenced_dynamic_variables\"],\"written_dynamic_variables\":[\"written_dynamic_variables\"],\"folder_parent_id\":\"folder_parent_id\"}]}";
+            "{\"agent_speaker_event\":{\"voice_id\":\"voice_id\",\"event_id\":1},\"type\":\"agent_speaker\"}";
 
-        var instance = TestJson.Deserialize<global::ElevenLabs.ListProceduresResponseModel>(wire);
+        var instance = TestJson.Deserialize<global::ElevenLabs.AgentSpeaker>(wire);
         var serialized = TestJson.Serialize(instance);
 
         JsonAssert.AreEquivalent(
             wire,
             serialized,
-            "global::ElevenLabs.ListProceduresResponseModel did not round-trip."
+            "global::ElevenLabs.AgentSpeaker did not round-trip."
         );
     }
 }

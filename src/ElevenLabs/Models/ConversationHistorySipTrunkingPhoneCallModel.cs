@@ -73,6 +73,9 @@ public record ConversationHistorySipTrunkingPhoneCallModel : IJsonOnDeserialized
     [JsonPropertyName("call_sid")]
     public required string CallSid { get; set; }
 
+    [JsonPropertyName("conference_transfer_sip_call_id")]
+    public string? ConferenceTransferSipCallId { get; set; }
+
     [JsonPropertyName("sip_header_dynamic_variables")]
     public Dictionary<string, string>? SipHeaderDynamicVariables { get; set; }
 
@@ -121,6 +124,10 @@ public record ConversationHistorySipTrunkingPhoneCallModel : IJsonOnDeserialized
             && ValueEquality.AreEqual(Type, other.Type)
             && ValueEquality.AreEqual(CallId, other.CallId)
             && ValueEquality.AreEqual(CallSid, other.CallSid)
+            && ValueEquality.AreEqual(
+                ConferenceTransferSipCallId,
+                other.ConferenceTransferSipCallId
+            )
             && ValueEquality.AreEqual(SipHeaderDynamicVariables, other.SipHeaderDynamicVariables)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
@@ -139,6 +146,7 @@ public record ConversationHistorySipTrunkingPhoneCallModel : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Type);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CallId);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CallSid);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(ConferenceTransferSipCallId);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SipHeaderDynamicVariables);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;

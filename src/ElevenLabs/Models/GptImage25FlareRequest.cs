@@ -70,10 +70,6 @@ public record GptImage25FlareRequest : IJsonOnDeserialized
     [JsonPropertyName("quality")]
     public GptImage25FlareRequestQuality? Quality { get; set; }
 
-    /// <value>The model to use for the generation.</value>
-    [JsonPropertyName("model_id")]
-    public required GptImage25FlareRequestModelId ModelId { get; set; }
-
     /// <value>The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.</value>
     [JsonPropertyName("aspect_ratio")]
     public GptImage25FlareRequestAspectRatio? AspectRatio { get; set; }
@@ -81,6 +77,14 @@ public record GptImage25FlareRequest : IJsonOnDeserialized
     /// <value>The resolution of the output image.</value>
     [JsonPropertyName("resolution")]
     public GptImage25FlareRequestResolution? Resolution { get; set; }
+
+    /// <value>The background of the output image. With `auto`, the model picks the background that suits the image.</value>
+    [JsonPropertyName("background")]
+    public GptImage25FlareRequestBackground? Background { get; set; }
+
+    /// <value>The model to use for the generation.</value>
+    [JsonPropertyName("model_id")]
+    public required GptImage25FlareRequestModelId ModelId { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
@@ -124,9 +128,10 @@ public record GptImage25FlareRequest : IJsonOnDeserialized
             && ValueEquality.AreEqual(Images, other.Images)
             && ValueEquality.AreEqual(Mask, other.Mask)
             && ValueEquality.AreEqual(Quality, other.Quality)
-            && ValueEquality.AreEqual(ModelId, other.ModelId)
             && ValueEquality.AreEqual(AspectRatio, other.AspectRatio)
             && ValueEquality.AreEqual(Resolution, other.Resolution)
+            && ValueEquality.AreEqual(Background, other.Background)
+            && ValueEquality.AreEqual(ModelId, other.ModelId)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -141,9 +146,10 @@ public record GptImage25FlareRequest : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Images);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Mask);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Quality);
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(ModelId);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AspectRatio);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Resolution);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Background);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(ModelId);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

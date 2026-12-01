@@ -20,7 +20,7 @@ public class AgentResponseMetadataAgentResponseMetadataEventTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"metadata\":{},\"event_id\":1}";
+        const string wire = "{\"metadata\":{},\"event_id\":2}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.AgentResponseMetadataAgentResponseMetadataEvent>(

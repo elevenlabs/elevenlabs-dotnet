@@ -8,6 +8,8 @@ namespace ElevenLabs.Agents;
 [Serializable]
 public readonly record struct CampaignStatus : IStringEnum
 {
+    public static readonly CampaignStatus Draft = new(Values.Draft);
+
     public static readonly CampaignStatus Active = new(Values.Active);
 
     public static readonly CampaignStatus Paused = new(Values.Paused);
@@ -118,6 +120,8 @@ public readonly record struct CampaignStatus : IStringEnum
     [Serializable]
     public static class Values
     {
+        public const string Draft = "draft";
+
         public const string Active = "active";
 
         public const string Paused = "paused";

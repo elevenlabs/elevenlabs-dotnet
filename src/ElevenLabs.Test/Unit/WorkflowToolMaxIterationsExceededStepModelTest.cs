@@ -21,7 +21,7 @@ public class WorkflowToolMaxIterationsExceededStepModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"step_latency_secs\":7.99,\"type\":\"max_iterations_exceeded\",\"max_iterations\":1}";
+            "{\"step_latency_secs\":5.35,\"type\":\"max_iterations_exceeded\",\"max_iterations\":8}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.WorkflowToolMaxIterationsExceededStepModel>(

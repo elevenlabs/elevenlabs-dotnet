@@ -14,6 +14,8 @@ public readonly record struct TranscriptPlatformEvent : IStringEnum
         Values.SkipTurnWaitElapsed
     );
 
+    public static readonly TranscriptPlatformEvent TurnStopped = new(Values.TurnStopped);
+
     public TranscriptPlatformEvent(string value)
     {
         Value = value;
@@ -113,5 +115,7 @@ public readonly record struct TranscriptPlatformEvent : IStringEnum
         public const string UserTurnTimeout = "user_turn_timeout";
 
         public const string SkipTurnWaitElapsed = "skip_turn_wait_elapsed";
+
+        public const string TurnStopped = "turn_stopped";
     }
 }

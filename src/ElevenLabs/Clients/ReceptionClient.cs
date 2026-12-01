@@ -61,6 +61,7 @@ public partial class ReceptionClient
         Services = new ServicesClient(httpClient);
         Products = new ProductsClient(httpClient);
         Staff = new StaffClient(httpClient);
+        PronunciationRules = new PronunciationRulesClient(httpClient);
         Holidays = new HolidaysClient(httpClient);
         Locations = new LocationsClient(httpClient);
         BusinessProfile = new BusinessProfileClient(httpClient);
@@ -78,6 +79,7 @@ public partial class ReceptionClient
     public IServicesClient Services { get; }
     public IProductsClient Products { get; }
     public IStaffClient Staff { get; }
+    public IPronunciationRulesClient PronunciationRules { get; }
     public IHolidaysClient Holidays { get; }
     public ILocationsClient Locations { get; }
     public IBusinessProfileClient BusinessProfile { get; }

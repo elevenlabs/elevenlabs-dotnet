@@ -20,7 +20,7 @@ public class EvaluationCriteriaSummaryResultTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"result\":\"success\",\"score\":8,\"max_score\":2}";
+        const string wire = "{\"result\":\"success\",\"score\":6,\"max_score\":7}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.EvaluationCriteriaSummaryResult>(
             wire

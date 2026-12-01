@@ -20,7 +20,7 @@ public class TimeRangeTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"start_ms\":1,\"end_ms\":1}";
+        const string wire = "{\"start_ms\":5,\"end_ms\":1}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TimeRange>(wire);
         var serialized = TestJson.Serialize(instance);

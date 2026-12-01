@@ -21,7 +21,7 @@ public class BackgroundSoundConfigWorkflowOverrideTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"source_type\":\"preset\",\"source_id\":\"office2\",\"volume\":5.93,\"crossfade_loop\":false}";
+            "{\"source_type\":\"preset\",\"source_id\":\"office2\",\"volume\":5.95,\"crossfade_loop\":false}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.BackgroundSoundConfigWorkflowOverride>(wire);

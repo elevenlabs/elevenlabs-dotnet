@@ -69,7 +69,7 @@ public record BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch : 
     [JsonPropertyName("auto_rebase")]
     public bool? AutoRebase { get; set; }
 
-    /// <value>ID of the branch to keep this branch in sync with: its new versions are pulled in automatically while `auto_rebase` is on. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (`parent_branch_id`). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.</value>
+    /// <value>ID of the branch to keep this branch in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (`parent_branch_id`). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.</value>
     [JsonPropertyName("sync_branch_id")]
     public string? SyncBranchId { get; set; }
 

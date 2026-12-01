@@ -20,7 +20,7 @@ public class FlushContextTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"context_id\":\"context_id\",\"text\":\"text\",\"flush\":true}";
+        const string wire = "{\"context_id\":\"context_id\",\"text\":\"text\",\"flush\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.FlushContext>(wire);
         var serialized = TestJson.Serialize(instance);

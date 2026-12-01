@@ -21,7 +21,7 @@ public class ReceptionCreateAgentRuleRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"title\":\"eu velit in \",\"description\":\"qui et\",\"priority\":\"strict\"}";
+            "{\"title\":\"eiusmod Lore\",\"description\":\"pariatur fugi\",\"priority\":\"strict\"}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Reception.Receptionists.ReceptionCreateAgentRuleRequest>(

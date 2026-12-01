@@ -20,7 +20,7 @@ public class CallingIntervalPolicyTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"start\":\"07:03\",\"end\":\"24:00\"}";
+        const string wire = "{\"start\":\"20:02\",\"end\":\"24:00\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.CallingIntervalPolicy>(wire);
         var serialized = TestJson.Serialize(instance);

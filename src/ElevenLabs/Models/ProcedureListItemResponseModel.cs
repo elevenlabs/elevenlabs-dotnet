@@ -62,15 +62,11 @@ public record ProcedureListItemResponseModel : IJsonOnDeserialized
     public string? Name { get; set; }
 
     [JsonPropertyName("type")]
-    public ProcedureType? Type { get; set; }
+    public required ProcedureType Type { get; set; }
 
     /// <value>When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it.</value>
     [JsonPropertyName("trigger")]
     public string? Trigger { get; set; }
-
-    /// <value>True when the procedure has unpublished draft changes on this branch (a newly created or edited procedure not yet published). When true, the name, type, and trigger reflect that draft.</value>
-    [JsonPropertyName("has_draft")]
-    public required bool HasDraft { get; set; }
 
     /// <value>Tool IDs referenced in the procedure content</value>
     [JsonPropertyName("referenced_tool_ids")]
@@ -95,6 +91,14 @@ public record ProcedureListItemResponseModel : IJsonOnDeserialized
     /// <value>Procedure ID of the folder this procedure is placed in. None means root.</value>
     [JsonPropertyName("folder_parent_id")]
     public string? FolderParentId { get; set; }
+
+    /// <value>The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.</value>
+    [JsonPropertyName("visibility")]
+    public ProcedureVisibilityOutput? Visibility { get; set; }
+
+    /// <value>True when the procedure has unpublished draft changes on this branch (a newly created or edited procedure not yet published). When true, the name, type, and trigger reflect that draft.</value>
+    [JsonPropertyName("has_draft")]
+    public required bool HasDraft { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
@@ -138,13 +142,14 @@ public record ProcedureListItemResponseModel : IJsonOnDeserialized
             && ValueEquality.AreEqual(Name, other.Name)
             && ValueEquality.AreEqual(Type, other.Type)
             && ValueEquality.AreEqual(Trigger, other.Trigger)
-            && ValueEquality.AreEqual(HasDraft, other.HasDraft)
             && ValueEquality.AreEqual(ReferencedToolIds, other.ReferencedToolIds)
             && ValueEquality.AreEqual(ReferencedKbIds, other.ReferencedKbIds)
             && ValueEquality.AreEqual(ReferencedProcedureIds, other.ReferencedProcedureIds)
             && ValueEquality.AreEqual(ReferencedDynamicVariables, other.ReferencedDynamicVariables)
             && ValueEquality.AreEqual(WrittenDynamicVariables, other.WrittenDynamicVariables)
             && ValueEquality.AreEqual(FolderParentId, other.FolderParentId)
+            && ValueEquality.AreEqual(Visibility, other.Visibility)
+            && ValueEquality.AreEqual(HasDraft, other.HasDraft)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -159,13 +164,14 @@ public record ProcedureListItemResponseModel : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Name);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Type);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Trigger);
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(HasDraft);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ReferencedToolIds);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ReferencedKbIds);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ReferencedProcedureIds);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ReferencedDynamicVariables);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(WrittenDynamicVariables);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(FolderParentId);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Visibility);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(HasDraft);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

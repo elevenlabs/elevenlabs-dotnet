@@ -21,7 +21,7 @@ public class TransferToNumberResultErrorModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"result_type\":\"transfer_to_number_error\",\"status\":\"error\",\"error\":\"error\",\"details\":\"details\"}";
+            "{\"result_type\":\"transfer_to_number_error\",\"status\":\"error\",\"error\":\"error\",\"details\":\"details\",\"conference_transfer_sip_call_id\":\"conference_transfer_sip_call_id\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TransferToNumberResultErrorModel>(
             wire

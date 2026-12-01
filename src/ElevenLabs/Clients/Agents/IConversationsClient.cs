@@ -134,6 +134,12 @@ public partial interface IConversationsClient
     IConversationsClient SetGetTurnAsyncConfig(global::ElevenLabs.Config.RequestConfig config);
 
     /// <summary>
+    /// Sets method-level configuration for <c>StopTurnAsync</c>.
+    /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
+    /// </summary>
+    IConversationsClient SetStopTurnAsyncConfig(global::ElevenLabs.Config.RequestConfig config);
+
+    /// <summary>
     /// Sets method-level configuration for <c>SendMessageStreamAsync</c>.
     /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
     /// </summary>
@@ -229,6 +235,14 @@ public partial interface IConversationsClient
         string conversationId,
         string turnId,
         GetTurnConversationsRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Stop the latest turn of a conversation, and wait until it ends. The turn then has the `interrupted` status, or its own status if it ended before the stop. If the turn does not end in time, the endpoint returns 202 and `in_progress`. This endpoint is in alpha and may change.</summary>
+    WithRawResponseTask<ConversationTurn> StopTurnAsync(
+        string conversationId,
+        StopTurnConversationsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );

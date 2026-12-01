@@ -150,12 +150,14 @@ internal class BranchesService : BaseService
     /// <param name="agentId">The id of an agent. This is returned on agent creation.</param>
     /// <param name="includeArchived">Whether archived branches should be included</param>
     /// <param name="limit">How many results at most should be returned</param>
-    /// <param name="includeCommitStatus">Whether to compute how far each branch has diverged from main (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.</param>
+    /// <param name="page">Page number, starting at 1. Each page holds up to `limit` branches, and `meta.total` in the response is the number of branches across all pages.</param>
+    /// <param name="includeCommitStatus">Whether to compute how far each branch has diverged from its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.</param>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
     public async global::System.Threading.Tasks.Task<global::ElevenLabs.ListResponseAgentBranchSummary_> ListAsync(
         string agentId,
         bool? includeArchived = false,
         long? limit = 100,
+        long? page = 1,
         bool? includeCommitStatus = false,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
@@ -171,6 +173,7 @@ internal class BranchesService : BaseService
             .SetPathParameter("agent_id", agentId)
             .SetOptionalQueryParameter("include_archived", includeArchived)
             .SetOptionalQueryParameter("limit", limit)
+            .SetOptionalQueryParameter("page", page)
             .SetOptionalQueryParameter("include_commit_status", includeCommitStatus)
             .SetOptionalHeader("xi-api-key", xiApiKey)
             .Build();

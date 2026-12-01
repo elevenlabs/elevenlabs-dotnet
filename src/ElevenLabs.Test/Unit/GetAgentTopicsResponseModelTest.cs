@@ -21,7 +21,7 @@ public class GetAgentTopicsResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"topics\":[{\"topic_id\":\"topic_id\",\"label\":\"label\",\"description\":\"description\",\"conversation_count\":2,\"parent_topic_id\":\"parent_topic_id\",\"x_2d\":2.5,\"y_2d\":3.56,\"metrics\":{\"conversation_count\":7,\"sentiment\":{\"sentiment\":{\"count\":0,\"sum\":7.83,\"min\":2.07,\"max\":0.43},\"frustration\":{\"count\":0,\"sum\":7.83,\"min\":2.07,\"max\":0.43},\"positive_count\":5,\"neutral_count\":7,\"negative_count\":10},\"evaluation_criteria\":[{\"criteria_id\":\"criteria_id\",\"success_count\":2,\"failure_count\":4,\"unknown_count\":5}]},\"success_rate\":5.33}],\"window_start_unix_secs\":6,\"window_end_unix_secs\":8,\"aggregated_run_count\":3,\"has_more\":true,\"next_cursor\":\"next_cursor\"}";
+            "{\"topics\":[{\"topic_id\":\"topic_id\",\"label\":\"label\",\"description\":\"description\",\"conversation_count\":9,\"parent_topic_id\":\"parent_topic_id\",\"x_2d\":9.79,\"y_2d\":0.96,\"metrics\":{\"conversation_count\":2,\"sentiment\":{\"sentiment\":{\"count\":2,\"sum\":3.56,\"min\":6.47,\"max\":0.37},\"frustration\":{\"count\":2,\"sum\":3.56,\"min\":6.47,\"max\":0.37},\"positive_count\":8,\"neutral_count\":2,\"negative_count\":0},\"evaluation_criteria\":[{\"criteria_id\":\"criteria_id\",\"success_count\":5,\"failure_count\":7,\"unknown_count\":10}]},\"success_rate\":2.27}],\"window_start_unix_secs\":4,\"window_end_unix_secs\":5,\"aggregated_run_count\":5,\"has_more\":true,\"next_cursor\":\"next_cursor\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.GetAgentTopicsResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

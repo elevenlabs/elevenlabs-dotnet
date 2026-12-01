@@ -20,7 +20,7 @@ public class SpeakerUpdatedResponseTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"version\":6}";
+        const string wire = "{\"version\":7}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SpeakerUpdatedResponse>(wire);
         var serialized = TestJson.Serialize(instance);

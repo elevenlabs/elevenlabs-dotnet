@@ -21,7 +21,7 @@ public class ConversationHistoryTranscriptToolCallMcpDetailsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"type\":\"mcp\",\"mcp_server_id\":\"mcp_server_id\",\"mcp_server_name\":\"mcp_server_name\",\"integration_type\":\"integration_type\",\"parameters\":{\"key\":\"parameters\"},\"approval_policy\":\"approval_policy\",\"requires_approval\":false,\"mcp_tool_name\":\"mcp_tool_name\",\"mcp_tool_description\":\"mcp_tool_description\"}";
+            "{\"type\":\"mcp\",\"mcp_server_id\":\"mcp_server_id\",\"mcp_server_name\":\"mcp_server_name\",\"integration_type\":\"integration_type\",\"parameters\":{\"key\":\"parameters\"},\"approval_policy\":\"approval_policy\",\"requires_approval\":true,\"mcp_tool_name\":\"mcp_tool_name\",\"mcp_tool_description\":\"mcp_tool_description\"}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ConversationHistoryTranscriptToolCallMcpDetails>(

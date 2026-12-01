@@ -52,6 +52,9 @@ public record ListBranchesRequest
     public int? Limit { get; set; }
 
     [JsonIgnore]
+    public int? Page { get; set; }
+
+    [JsonIgnore]
     public bool? IncludeCommitStatus { get; set; }
 
     [JsonIgnore]

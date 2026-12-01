@@ -76,11 +76,15 @@ public record ObjectJsonSchemaPropertyOutput : IJsonOnDeserialized
     [JsonPropertyName("required_constraints")]
     public RequiredConstraints? RequiredConstraints { get; set; }
 
+    /// <value>Makes the object a map: the LLM may add keys beyond `properties`, and each of their values follows this schema, which the LLM must fill. Only for an LLM-provided nested object; ignored on a tool's top-level schema.</value>
+    [JsonPropertyName("additional_properties")]
+    public ObjectJsonSchemaPropertyOutputAdditionalProperties? AdditionalProperties { get; set; }
+
     [JsonIgnore]
-    public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
+    public ReadOnlyAdditionalProperties AdditionalData { get; private set; } = new();
 
     void IJsonOnDeserialized.OnDeserialized() =>
-        AdditionalProperties.CopyFromExtensionData(_extensionData);
+        AdditionalData.CopyFromExtensionData(_extensionData);
 
     /// <inheritdoc />
     /// <remarks>
@@ -89,7 +93,7 @@ public record ObjectJsonSchemaPropertyOutput : IJsonOnDeserialized
     /// identical models were never equal — silently defeating ==, Distinct(), HashSet membership,
     /// dictionary keys and test assertions for every model in the SDK. Excluding it loses nothing:
     /// it is a transient deserialization sink whose contents are copied into
-    /// AdditionalProperties, which IS compared here.
+    /// AdditionalData, which IS compared here.
     /// </remarks>
     public virtual bool Equals(ObjectJsonSchemaPropertyOutput? other)
     {
@@ -121,7 +125,8 @@ public record ObjectJsonSchemaPropertyOutput : IJsonOnDeserialized
             && ValueEquality.AreEqual(Required, other.Required)
             && ValueEquality.AreEqual(Properties, other.Properties)
             && ValueEquality.AreEqual(RequiredConstraints, other.RequiredConstraints)
-            && AdditionalProperties.Equals(other.AdditionalProperties);
+            && ValueEquality.AreEqual(AdditionalProperties, other.AdditionalProperties)
+            && AdditionalData.Equals(other.AdditionalData);
     }
 
     /// <inheritdoc />
@@ -138,7 +143,8 @@ public record ObjectJsonSchemaPropertyOutput : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Required);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Properties);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(RequiredConstraints);
-            hash = (hash * 31) + AdditionalProperties.GetHashCode();
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(AdditionalProperties);
+            hash = (hash * 31) + AdditionalData.GetHashCode();
             return hash;
         }
     }

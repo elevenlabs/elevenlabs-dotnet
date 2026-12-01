@@ -56,6 +56,7 @@ public partial interface IReceptionClient
     public IServicesClient Services { get; }
     public IProductsClient Products { get; }
     public IStaffClient Staff { get; }
+    public IPronunciationRulesClient PronunciationRules { get; }
     public IHolidaysClient Holidays { get; }
     public ILocationsClient Locations { get; }
     public IBusinessProfileClient BusinessProfile { get; }

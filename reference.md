@@ -2025,6 +2025,16 @@ Get Conversation Turn
 - `conversationId` (required)
 - `turnId` (required)
 
+### `StopTurnAsync`
+
+`POST /v1/convai/conversations/{conversation_id}/stop`
+
+Stop Conversation Turn
+
+**Parameters:**
+
+- `conversationId` (required)
+
 ### `StreamTurnEventsAsync`
 
 `GET /v1/convai/conversations/{conversation_id}/turns/{turn_id}/events`
@@ -2559,8 +2569,8 @@ Delete File Upload
 
 **Parameters:**
 
-- `fileId` (required)
 - `conversationId` (required)
+- `fileId` (required)
 
 ### `CreateAsync`
 
@@ -3492,6 +3502,7 @@ Get Convai Workspace Secrets
 - `pageSize`
 - `dependencyLimit`
 - `search`
+- `includeDependencies`
 - `cursor`
 
 ### `CreateAsync`
@@ -3791,6 +3802,7 @@ List Agent Branches
 - `agentId` (required)
 - `includeArchived`
 - `limit`
+- `page`
 - `includeCommitStatus`
 
 ### `CreateAsync`
@@ -4183,6 +4195,16 @@ List Outbound Campaign Leads
 - `disposition`
 - `cursor`
 
+### `CreateAsync`
+
+`POST /v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads`
+
+Add Leads To An Outbound Campaign
+
+**Parameters:**
+
+- `campaignId` (required)
+
 ### `GetAsync`
 
 `GET /v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads/{lead_id}`
@@ -4393,6 +4415,18 @@ Remove Procedure
 - `branchId` (required)
 - `procedureId` (required)
 
+### `UpdateVisibilityAsync`
+
+`PATCH /v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}/visibility`
+
+Update Procedure Visibility
+
+**Parameters:**
+
+- `agentId` (required)
+- `branchId` (required)
+- `procedureId` (required)
+
 ### `ListAsync1`
 
 `GET /v1/reception/customer-facing-agents/{agent_id}/procedures`
@@ -4456,6 +4490,62 @@ Run Conversation Evaluation
 **Parameters:**
 
 - `conversationId` (required)
+
+## UserMemoryService
+
+### `EraseAsync`
+
+`POST /v1/convai/agents/{agent_id}/user-memory/erase`
+
+Erase User Memory
+
+**Parameters:**
+
+- `agentId` (required)
+
+### `ExportAsync`
+
+`POST /v1/convai/agents/{agent_id}/user-memory/export`
+
+Export User Memory
+
+**Parameters:**
+
+- `agentId` (required)
+
+## FactsService
+
+### `DeleteAsync`
+
+`DELETE /v1/convai/agents/{agent_id}/user-memory/facts/{fact_id}`
+
+Delete User Memory Fact
+
+**Parameters:**
+
+- `agentId` (required)
+- `factId` (required)
+
+## EntitiesService
+
+### `DeleteAsync`
+
+`DELETE /v1/convai/agents/{agent_id}/user-memory/entities/{entity_id}`
+
+Delete User Memory Entity
+
+**Parameters:**
+
+- `agentId` (required)
+- `entityId` (required)
+
+## AgentsUsersService
+
+### `FindByIdentityAsync`
+
+`POST /v1/convai/users/find-by-identity`
+
+Find Agents User By Identity
 
 ## EnvironmentVariablesService
 
@@ -5492,6 +5582,20 @@ Delete Transfer Rule
 - `agentId` (required)
 - `ruleId` (required)
 
+## PronunciationRulesService
+
+### `GetAsync`
+
+`GET /v1/reception/pronunciation-rules`
+
+Get Pronunciation Rules
+
+### `SetAsync`
+
+`PUT /v1/reception/pronunciation-rules`
+
+Set Pronunciation Rules
+
 ## HolidaysService
 
 ### `ListAsync`
@@ -5654,6 +5758,8 @@ List Reseller Workspaces
 
 - `cursor`
 - `pageSize`
+- `search`
+- `sort`
 
 ### `CreateAsync`
 

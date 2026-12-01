@@ -79,6 +79,9 @@ public record CreateProceduresRequest
     [JsonIgnore]
     public string? FolderParentId { get; set; }
 
+    [JsonIgnore]
+    public ProcedureVisibilityInput? Visibility { get; set; }
+
     /// <inheritdoc />
     public override string ToString()
     {
@@ -123,6 +126,22 @@ public record RemoveProceduresRequest
 {
     [JsonIgnore]
     public string? XiApiKey { get; set; }
+
+    /// <inheritdoc />
+    public override string ToString()
+    {
+        return JsonUtils.Serialize(this);
+    }
+}
+
+[Serializable]
+public record UpdateVisibilityProceduresRequest
+{
+    [JsonIgnore]
+    public string? XiApiKey { get; set; }
+
+    [JsonIgnore]
+    public required global::ElevenLabs.Agents.UpdateProcedureVisibilityRequestModel Body { get; set; }
 
     /// <inheritdoc />
     public override string ToString()
