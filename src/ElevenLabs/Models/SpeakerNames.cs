@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -56,6 +57,10 @@ public record SpeakerNames : IJsonOnDeserialized
 
     [JsonPropertyName("message_type")]
     public SpeakerNamesMessageType? MessageType { get; set; }
+
+    /// <value>Zero-based audio channel index, present on multichannel sessions.</value>
+    [JsonPropertyName("channel_index")]
+    public int? ChannelIndex { get; set; }
 
     [JsonPropertyName("speaker_names")]
     public Dictionary<string, string> SpeakerNames1 { get; set; } =
@@ -99,6 +104,7 @@ public record SpeakerNames : IJsonOnDeserialized
         // a valid expression.
         return true
             && ValueEquality.AreEqual(MessageType, other.MessageType)
+            && ValueEquality.AreEqual(ChannelIndex, other.ChannelIndex)
             && ValueEquality.AreEqual(SpeakerNames1, other.SpeakerNames1)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
@@ -110,6 +116,7 @@ public record SpeakerNames : IJsonOnDeserialized
         {
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(MessageType);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(ChannelIndex);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SpeakerNames1);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;

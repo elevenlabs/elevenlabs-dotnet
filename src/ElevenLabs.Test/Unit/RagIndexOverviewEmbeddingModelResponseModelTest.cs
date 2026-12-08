@@ -20,7 +20,7 @@ public class RagIndexOverviewEmbeddingModelResponseModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"model\":\"e5_mistral_7b_instruct\",\"used_bytes\":6}";
+        const string wire = "{\"model\":\"e5_mistral_7b_instruct\",\"used_bytes\":1}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.RagIndexOverviewEmbeddingModelResponseModel>(

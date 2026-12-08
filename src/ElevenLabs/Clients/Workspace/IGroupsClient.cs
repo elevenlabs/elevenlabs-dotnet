@@ -26,6 +26,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -68,6 +69,12 @@ public partial interface IGroupsClient
     /// </summary>
     IGroupsClient SetSearchAsyncConfig(global::ElevenLabs.Config.RequestConfig config);
 
+    /// <summary>
+    /// Sets method-level configuration for <c>UpdateUsageLimitAsync</c>.
+    /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
+    /// </summary>
+    IGroupsClient SetUpdateUsageLimitAsyncConfig(global::ElevenLabs.Config.RequestConfig config);
+
     /// <summary>Get all groups in the workspace</summary>
     WithRawResponseTask<Dictionary<string, WorkspaceGroupResponseModel>> ListAsync(
         ListGroupsRequest request,
@@ -78,6 +85,14 @@ public partial interface IGroupsClient
     /// <summary>Searches for user groups in the workspace. Multiple or no groups may be returned.</summary>
     WithRawResponseTask<IEnumerable<WorkspaceGroupByNameResponseModel>> SearchAsync(
         SearchGroupsRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.</summary>
+    WithRawResponseTask<UpdateWorkspaceGroupUsageLimitResponseModel> UpdateUsageLimitAsync(
+        string groupId,
+        UpdateUsageLimitGroupsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );

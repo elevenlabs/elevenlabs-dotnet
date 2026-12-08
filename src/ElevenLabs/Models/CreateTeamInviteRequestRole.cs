@@ -2,7 +2,7 @@ using ElevenLabs.Core;
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
 
-namespace ElevenLabs.Reception.Team;
+namespace ElevenLabs;
 
 /// <summary>The role the invitee joins with: 'workspace_admin' or 'workspace_member'.</summary>
 [JsonConverter(typeof(CreateTeamInviteRequestRole.CreateTeamInviteRequestRoleSerializer))]

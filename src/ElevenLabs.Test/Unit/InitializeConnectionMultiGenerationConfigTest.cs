@@ -20,7 +20,7 @@ public class InitializeConnectionMultiGenerationConfigTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"chunk_length_schedule\":[8]}";
+        const string wire = "{\"chunk_length_schedule\":[3]}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.InitializeConnectionMultiGenerationConfig>(

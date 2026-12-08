@@ -32,6 +32,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -684,6 +685,7 @@ internal class TranscriptService : BaseService
     /// <param name="languageId">Identifier of the language target.</param>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
     public async global::System.Threading.Tasks.Task<global::ElevenLabs.DubbingRegenerateResponse> RegenerateAsync(
+        global::ElevenLabs.Dubbing.Project.Language.BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost input,
         string projectId,
         string languageId,
         string? xiApiKey = null,
@@ -691,6 +693,8 @@ internal class TranscriptService : BaseService
         CancellationToken cancellationToken = default
     )
     {
+        if (input is null)
+            throw new ArgumentNullException(nameof(input));
         if (projectId is null)
             throw new ArgumentNullException(nameof(projectId));
         if (languageId is null)
@@ -705,6 +709,7 @@ internal class TranscriptService : BaseService
             .SetPathParameter("project_id", projectId)
             .SetPathParameter("language_id", languageId)
             .SetOptionalHeader("xi-api-key", xiApiKey)
+            .SetContentAsJson(input, _jsonSerializerOptions)
             .Build();
 
         var response = await ExecuteAsync(request, resolvedConfig, cancellationToken)

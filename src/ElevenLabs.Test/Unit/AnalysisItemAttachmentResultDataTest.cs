@@ -21,7 +21,7 @@ public class AnalysisItemAttachmentResultDataTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"agent_id\":\"agent_id\",\"branch_id\":\"branch_id\",\"action\":\"attach\",\"changed\":true}";
+            "{\"agent_id\":\"agent_id\",\"branch_id\":\"branch_id\",\"action\":\"attach\",\"changed\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AnalysisItemAttachmentResultData>(
             wire

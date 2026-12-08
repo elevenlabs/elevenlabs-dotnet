@@ -21,7 +21,7 @@ public class TransferBranchInfoTrafficSplitTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"branch_reason\":\"traffic_split\",\"branch_id\":\"branch_id\",\"traffic_percentage\":1.64}";
+            "{\"branch_reason\":\"traffic_split\",\"branch_id\":\"branch_id\",\"traffic_percentage\":4.67}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TransferBranchInfoTrafficSplit>(
             wire

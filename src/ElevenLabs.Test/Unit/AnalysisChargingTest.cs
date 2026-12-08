@@ -21,7 +21,7 @@ public class AnalysisChargingTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"total\":{\"price\":8.98,\"charge\":10,\"runs\":5,\"price_per_feature\":{\"key\":5.33},\"charge_per_feature\":{\"key\":10}},\"last_run\":{\"price\":0.35,\"charge\":2,\"price_per_feature\":{\"key\":7.64},\"charge_per_feature\":{\"key\":9}}}";
+            "{\"total\":{\"price\":3.45,\"charge\":1,\"runs\":4,\"price_per_feature\":{\"key\":3.57},\"charge_per_feature\":{\"key\":5}},\"last_run\":{\"price\":5.35,\"charge\":7,\"price_per_feature\":{\"key\":4.36},\"charge_per_feature\":{\"key\":7}}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AnalysisCharging>(wire);
         var serialized = TestJson.Serialize(instance);

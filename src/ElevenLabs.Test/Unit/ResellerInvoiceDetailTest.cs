@@ -21,7 +21,7 @@ public class ResellerInvoiceDetailTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"invoice_id\":\"invoice_id\",\"workspace_id\":\"workspace_id\",\"workspace_name\":\"workspace_name\",\"status\":\"paid\",\"amount_cents\":4,\"currency\":\"currency\",\"created_unix\":4,\"paid_unix\":7,\"pay_url\":\"pay_url\",\"pdf_url\":\"pdf_url\",\"lines\":[{\"kind\":\"plan\",\"description\":\"description\",\"quantity\":0,\"amount_cents\":5,\"period_start_unix\":10,\"period_end_unix\":7}]}";
+            "{\"invoice_id\":\"invoice_id\",\"workspace_id\":\"workspace_id\",\"workspace_name\":\"workspace_name\",\"status\":\"paid\",\"amount_cents\":0,\"currency\":\"currency\",\"created_unix\":2,\"paid_unix\":10,\"pay_url\":\"pay_url\",\"pdf_url\":\"pdf_url\",\"lines\":[{\"kind\":\"plan\",\"description\":\"description\",\"quantity\":1,\"amount_cents\":2,\"period_start_unix\":8,\"period_end_unix\":5}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerInvoiceDetail>(wire);
         var serialized = TestJson.Serialize(instance);

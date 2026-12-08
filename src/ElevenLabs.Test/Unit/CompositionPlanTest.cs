@@ -21,7 +21,7 @@ public class CompositionPlanTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"chunks\":[{\"text\":\"text\",\"duration_ms\":83031,\"positive_styles\":[\"positive_styles\"],\"negative_styles\":[\"negative_styles\"],\"context_adherence\":\"low\",\"conditioning_ref\":{\"song_id\":\"song_id\",\"range\":{\"start_ms\":5,\"end_ms\":1}},\"condition_strength\":\"low\"}]}";
+            "{\"chunks\":[{\"text\":\"text\",\"duration_ms\":57604,\"positive_styles\":[\"positive_styles\"],\"negative_styles\":[\"negative_styles\"],\"context_adherence\":\"low\",\"conditioning_ref\":{\"song_id\":\"song_id\",\"range\":{\"start_ms\":5,\"end_ms\":9}},\"condition_strength\":\"low\"}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.CompositionPlan>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -67,6 +68,10 @@ public record ReceptionProcedureResponse : IJsonOnDeserialized
     /// <value>Unix timestamp (seconds since epoch)</value>
     [JsonPropertyName("created_at_unix")]
     public int? CreatedAtUnix { get; set; }
+
+    /// <value>When the procedure was last edited, as a Unix timestamp in seconds; unset until its first edit.</value>
+    [JsonPropertyName("updated_at_unix")]
+    public int? UpdatedAtUnix { get; set; }
 
     /// <value>Set when the procedure was copied from an integration's template; null for procedures you create.</value>
     [JsonPropertyName("source_key")]
@@ -118,6 +123,7 @@ public record ReceptionProcedureResponse : IJsonOnDeserialized
             && ValueEquality.AreEqual(Body, other.Body)
             && ValueEquality.AreEqual(Id, other.Id)
             && ValueEquality.AreEqual(CreatedAtUnix, other.CreatedAtUnix)
+            && ValueEquality.AreEqual(UpdatedAtUnix, other.UpdatedAtUnix)
             && ValueEquality.AreEqual(SourceKey, other.SourceKey)
             && ValueEquality.AreEqual(MissingTools, other.MissingTools)
             && AdditionalProperties.Equals(other.AdditionalProperties);
@@ -134,6 +140,7 @@ public record ReceptionProcedureResponse : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Body);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Id);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CreatedAtUnix);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(UpdatedAtUnix);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SourceKey);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(MissingTools);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();

@@ -21,7 +21,7 @@ public class LlmUsageCalculatorPublicRequestModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"prompt_length\":3,\"number_of_pages\":3,\"rag_enabled\":false,\"service_tier\":\"standard\"}";
+            "{\"prompt_length\":9,\"number_of_pages\":0,\"rag_enabled\":false,\"service_tier\":\"standard\"}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Agents.LlmUsageCalculatorPublicRequestModel>(

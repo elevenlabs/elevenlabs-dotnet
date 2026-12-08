@@ -105,6 +105,20 @@ public class ReceiveTranscription
         new("scribeWarning", value);
 
     /// <summary>
+    /// Create a ReceiveTranscription from a KeytermsUpdated value.
+    /// </summary>
+    public static ReceiveTranscription FromKeytermsUpdated(
+        global::ElevenLabs.KeytermsUpdated value
+    ) => new("keytermsUpdated", value);
+
+    /// <summary>
+    /// Create a ReceiveTranscription from a KeytermsUpdateRejected value.
+    /// </summary>
+    public static ReceiveTranscription FromKeytermsUpdateRejected(
+        global::ElevenLabs.KeytermsUpdateRejected value
+    ) => new("keytermsUpdateRejected", value);
+
+    /// <summary>
     /// Create a ReceiveTranscription from a ScribeError value.
     /// </summary>
     public static ReceiveTranscription FromScribeError(global::ElevenLabs.ScribeError value) =>
@@ -256,6 +270,16 @@ public class ReceiveTranscription
     /// Returns true if <see cref="Type"/> is "scribeWarning".
     /// </summary>
     public bool IsScribeWarning() => Type == "scribeWarning";
+
+    /// <summary>
+    /// Returns true if <see cref="Type"/> is "keytermsUpdated".
+    /// </summary>
+    public bool IsKeytermsUpdated() => Type == "keytermsUpdated";
+
+    /// <summary>
+    /// Returns true if <see cref="Type"/> is "keytermsUpdateRejected".
+    /// </summary>
+    public bool IsKeytermsUpdateRejected() => Type == "keytermsUpdateRejected";
 
     /// <summary>
     /// Returns true if <see cref="Type"/> is "scribeError".
@@ -431,6 +455,24 @@ public class ReceiveTranscription
         IsScribeWarning()
             ? (global::ElevenLabs.ScribeWarning)Value!
             : throw new ElevenLabsClientException("Union type is not 'scribeWarning'");
+
+    /// <summary>
+    /// Returns the value as a KeytermsUpdated if <see cref="Type"/> is "keytermsUpdated", otherwise throws.
+    /// </summary>
+    /// <exception cref="ElevenLabsClientException">Thrown when <see cref="Type"/> is not 'keytermsUpdated'.</exception>
+    public global::ElevenLabs.KeytermsUpdated AsKeytermsUpdated() =>
+        IsKeytermsUpdated()
+            ? (global::ElevenLabs.KeytermsUpdated)Value!
+            : throw new ElevenLabsClientException("Union type is not 'keytermsUpdated'");
+
+    /// <summary>
+    /// Returns the value as a KeytermsUpdateRejected if <see cref="Type"/> is "keytermsUpdateRejected", otherwise throws.
+    /// </summary>
+    /// <exception cref="ElevenLabsClientException">Thrown when <see cref="Type"/> is not 'keytermsUpdateRejected'.</exception>
+    public global::ElevenLabs.KeytermsUpdateRejected AsKeytermsUpdateRejected() =>
+        IsKeytermsUpdateRejected()
+            ? (global::ElevenLabs.KeytermsUpdateRejected)Value!
+            : throw new ElevenLabsClientException("Union type is not 'keytermsUpdateRejected'");
 
     /// <summary>
     /// Returns the value as a ScribeError if <see cref="Type"/> is "scribeError", otherwise throws.
@@ -725,6 +767,34 @@ public class ReceiveTranscription
     }
 
     /// <summary>
+    /// Attempts to cast the value to a KeytermsUpdated and returns true if successful.
+    /// </summary>
+    public bool TryGetKeytermsUpdated(out global::ElevenLabs.KeytermsUpdated? value)
+    {
+        if (Type == "keytermsUpdated")
+        {
+            value = (global::ElevenLabs.KeytermsUpdated)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a KeytermsUpdateRejected and returns true if successful.
+    /// </summary>
+    public bool TryGetKeytermsUpdateRejected(out global::ElevenLabs.KeytermsUpdateRejected? value)
+    {
+        if (Type == "keytermsUpdateRejected")
+        {
+            value = (global::ElevenLabs.KeytermsUpdateRejected)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
     /// Attempts to cast the value to a ScribeError and returns true if successful.
     /// </summary>
     public bool TryGetScribeError(out global::ElevenLabs.ScribeError? value)
@@ -954,6 +1024,8 @@ public class ReceiveTranscription
         global::System.Func<global::ElevenLabs.RedactedTranscript, T> onRedactedTranscript,
         global::System.Func<global::ElevenLabs.EditedTranscript, T> onEditedTranscript,
         global::System.Func<global::ElevenLabs.ScribeWarning, T> onScribeWarning,
+        global::System.Func<global::ElevenLabs.KeytermsUpdated, T> onKeytermsUpdated,
+        global::System.Func<global::ElevenLabs.KeytermsUpdateRejected, T> onKeytermsUpdateRejected,
         global::System.Func<global::ElevenLabs.ScribeError, T> onScribeError,
         global::System.Func<global::ElevenLabs.ScribeAuthError, T> onScribeAuthError,
         global::System.Func<
@@ -1011,6 +1083,8 @@ public class ReceiveTranscription
             "redactedTranscript" => onRedactedTranscript(AsRedactedTranscript()),
             "editedTranscript" => onEditedTranscript(AsEditedTranscript()),
             "scribeWarning" => onScribeWarning(AsScribeWarning()),
+            "keytermsUpdated" => onKeytermsUpdated(AsKeytermsUpdated()),
+            "keytermsUpdateRejected" => onKeytermsUpdateRejected(AsKeytermsUpdateRejected()),
             "scribeError" => onScribeError(AsScribeError()),
             "scribeAuthError" => onScribeAuthError(AsScribeAuthError()),
             "scribeQuotaExceededError" => onScribeQuotaExceededError(AsScribeQuotaExceededError()),
@@ -1053,6 +1127,8 @@ public class ReceiveTranscription
         global::System.Action<global::ElevenLabs.RedactedTranscript> onRedactedTranscript,
         global::System.Action<global::ElevenLabs.EditedTranscript> onEditedTranscript,
         global::System.Action<global::ElevenLabs.ScribeWarning> onScribeWarning,
+        global::System.Action<global::ElevenLabs.KeytermsUpdated> onKeytermsUpdated,
+        global::System.Action<global::ElevenLabs.KeytermsUpdateRejected> onKeytermsUpdateRejected,
         global::System.Action<global::ElevenLabs.ScribeError> onScribeError,
         global::System.Action<global::ElevenLabs.ScribeAuthError> onScribeAuthError,
         global::System.Action<global::ElevenLabs.ScribeQuotaExceededError> onScribeQuotaExceededError,
@@ -1103,6 +1179,12 @@ public class ReceiveTranscription
                 break;
             case "scribeWarning":
                 onScribeWarning(AsScribeWarning());
+                break;
+            case "keytermsUpdated":
+                onKeytermsUpdated(AsKeytermsUpdated());
+                break;
+            case "keytermsUpdateRejected":
+                onKeytermsUpdateRejected(AsKeytermsUpdateRejected());
                 break;
             case "scribeError":
                 onScribeError(AsScribeError());
@@ -1221,6 +1303,14 @@ public class ReceiveTranscription
 
     public static implicit operator ReceiveTranscription(global::ElevenLabs.ScribeWarning value) =>
         new("scribeWarning", value);
+
+    public static implicit operator ReceiveTranscription(
+        global::ElevenLabs.KeytermsUpdated value
+    ) => new("keytermsUpdated", value);
+
+    public static implicit operator ReceiveTranscription(
+        global::ElevenLabs.KeytermsUpdateRejected value
+    ) => new("keytermsUpdateRejected", value);
 
     public static implicit operator ReceiveTranscription(global::ElevenLabs.ScribeError value) =>
         new("scribeError", value);
@@ -1493,6 +1583,46 @@ public class ReceiveTranscription
                         if (value != null)
                         {
                             return new ReceiveTranscription("scribeWarning", value);
+                        }
+                    }
+                    catch (JsonException)
+                    {
+                        // Try the next member that pins the same literal.
+                    }
+                }
+
+                if (HasLiteral(document, "message_type", "keyterms_updated"))
+                {
+                    matchedLiteral = true;
+                    try
+                    {
+                        var value = document.Deserialize(
+                            typeof(global::ElevenLabs.KeytermsUpdated),
+                            options
+                        );
+                        if (value != null)
+                        {
+                            return new ReceiveTranscription("keytermsUpdated", value);
+                        }
+                    }
+                    catch (JsonException)
+                    {
+                        // Try the next member that pins the same literal.
+                    }
+                }
+
+                if (HasLiteral(document, "message_type", "keyterms_update_rejected"))
+                {
+                    matchedLiteral = true;
+                    try
+                    {
+                        var value = document.Deserialize(
+                            typeof(global::ElevenLabs.KeytermsUpdateRejected),
+                            options
+                        );
+                        if (value != null)
+                        {
+                            return new ReceiveTranscription("keytermsUpdateRejected", value);
                         }
                     }
                     catch (JsonException)
@@ -1813,6 +1943,8 @@ public class ReceiveTranscription
                     ("redactedTranscript", typeof(global::ElevenLabs.RedactedTranscript)),
                     ("editedTranscript", typeof(global::ElevenLabs.EditedTranscript)),
                     ("scribeWarning", typeof(global::ElevenLabs.ScribeWarning)),
+                    ("keytermsUpdated", typeof(global::ElevenLabs.KeytermsUpdated)),
+                    ("keytermsUpdateRejected", typeof(global::ElevenLabs.KeytermsUpdateRejected)),
                     ("scribeError", typeof(global::ElevenLabs.ScribeError)),
                     ("scribeAuthError", typeof(global::ElevenLabs.ScribeAuthError)),
                     (
@@ -1888,6 +2020,8 @@ public class ReceiveTranscription
             }
 
             value.Visit(
+                obj => JsonSerializer.Serialize(writer, obj, options),
+                obj => JsonSerializer.Serialize(writer, obj, options),
                 obj => JsonSerializer.Serialize(writer, obj, options),
                 obj => JsonSerializer.Serialize(writer, obj, options),
                 obj => JsonSerializer.Serialize(writer, obj, options),

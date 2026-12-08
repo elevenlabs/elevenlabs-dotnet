@@ -21,7 +21,7 @@ public class ClientToolCallTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"client_tool_call\":{\"tool_name\":\"tool_name\",\"tool_call_id\":\"tool_call_id\",\"parameters\":{},\"event_id\":2,\"expects_response\":false},\"type\":\"client_tool_call\"}";
+            "{\"client_tool_call\":{\"tool_name\":\"tool_name\",\"tool_call_id\":\"tool_call_id\",\"parameters\":{},\"event_id\":10,\"expects_response\":true},\"type\":\"client_tool_call\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ClientToolCall>(wire);
         var serialized = TestJson.Serialize(instance);

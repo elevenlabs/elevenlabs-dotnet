@@ -21,7 +21,7 @@ public class ResellerWorkspaceSummaryTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"workspace_id\":\"workspace_id\",\"business_name\":\"business_name\",\"billing_tier\":\"billing_tier\",\"receptionist_count\":5,\"calls_last_30_days\":7,\"created_at_unix\":10,\"subscription\":{\"tier_id\":\"tier_id\",\"subscription_price_usd\":9.16,\"billing_period\":\"monthly_period\",\"billing_period_end_unix\":2,\"cancel_at_unix\":6,\"pending_downgrade_tier\":\"pending_downgrade_tier\",\"pending_downgrade_at_unix\":2},\"charge_customer\":true,\"has_payment_issue\":true,\"owner_email\":\"owner_email\",\"onboarding_completed_at_unix\":9,\"metadata\":{\"key\":\"metadata\"}}";
+            "{\"workspace_id\":\"workspace_id\",\"business_name\":\"business_name\",\"billing_tier\":\"billing_tier\",\"receptionist_count\":1,\"calls_last_30_days\":7,\"created_at_unix\":10,\"subscription\":{\"tier_id\":\"tier_id\",\"subscription_price_usd\":0.47,\"billing_period\":\"monthly_period\",\"billing_period_end_unix\":2,\"cancel_at_unix\":8,\"pending_downgrade_tier\":\"pending_downgrade_tier\",\"pending_downgrade_at_unix\":9},\"charge_customer\":false,\"can_delete\":true,\"has_payment_issue\":false,\"owner_email\":\"owner_email\",\"onboarding_completed_at_unix\":2,\"metadata\":{\"key\":\"metadata\"}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerWorkspaceSummary>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -35,13 +35,13 @@ public partial class ElevenLabsClient : IElevenLabsClient
     public IServiceAccountsClient ServiceAccounts { get; }
     public IWorkspaceClient Workspace { get; }
     public IWebhooksClient Webhooks { get; }
-    public IMusicClient Music { get; }
     public ITokensClient Tokens { get; }
     public IForcedAlignmentClient ForcedAlignment { get; }
     public ICustomerSupportClient CustomerSupport { get; }
     public ISpeechEngineClient SpeechEngine { get; }
     public IEnvironmentVariablesClient EnvironmentVariables { get; }
     public IEnvironmentsClient Environments { get; }
+    public IMusicClient Music { get; }
     public IProductionsClient Productions { get; }
     public ElevenLabs.IAssetsClient Assets { get; }
 
@@ -107,7 +107,7 @@ public partial class ElevenLabsClient : IElevenLabsClient
             defaultHeaders.Add(
                 new global::System.Collections.Generic.KeyValuePair<string, string?>(
                     "X-Fern-SDK-Version",
-                    "1.1.0"
+                    "1.2.0"
                 )
             );
         }
@@ -170,13 +170,13 @@ public partial class ElevenLabsClient : IElevenLabsClient
         ServiceAccounts = new ServiceAccountsClient(_httpClient);
         Workspace = new WorkspaceClient(_httpClient);
         Webhooks = new WebhooksClient(_httpClient);
-        Music = new MusicClient(_httpClient);
         Tokens = new TokensClient(_httpClient);
         ForcedAlignment = new ForcedAlignmentClient(_httpClient);
         CustomerSupport = new CustomerSupportClient(_httpClient);
         SpeechEngine = new SpeechEngineClient(_httpClient);
         EnvironmentVariables = new EnvironmentVariablesClient(_httpClient);
         Environments = new EnvironmentsClient(_httpClient);
+        Music = new MusicClient(_httpClient);
         Productions = new ProductionsClient(_httpClient);
         Assets = new ElevenLabs.AssetsClient(_httpClient);
     }

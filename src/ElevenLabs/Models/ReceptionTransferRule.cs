@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -71,6 +72,10 @@ public record ReceptionTransferRule : IJsonOnDeserialized
     [JsonPropertyName("created_at_unix")]
     public int? CreatedAtUnix { get; set; }
 
+    /// <value>When the transfer rule was last edited, as a Unix timestamp in seconds; unset until its first edit.</value>
+    [JsonPropertyName("updated_at_unix")]
+    public int? UpdatedAtUnix { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -114,6 +119,7 @@ public record ReceptionTransferRule : IJsonOnDeserialized
             && ValueEquality.AreEqual(PostDialDigits, other.PostDialDigits)
             && ValueEquality.AreEqual(Id, other.Id)
             && ValueEquality.AreEqual(CreatedAtUnix, other.CreatedAtUnix)
+            && ValueEquality.AreEqual(UpdatedAtUnix, other.UpdatedAtUnix)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -129,6 +135,7 @@ public record ReceptionTransferRule : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(PostDialDigits);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Id);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CreatedAtUnix);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(UpdatedAtUnix);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

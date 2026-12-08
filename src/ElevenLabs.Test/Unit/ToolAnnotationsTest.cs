@@ -21,7 +21,7 @@ public class ToolAnnotationsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"title\":\"title\",\"readOnlyHint\":false,\"destructiveHint\":true,\"idempotentHint\":true,\"openWorldHint\":false}";
+            "{\"title\":\"title\",\"readOnlyHint\":true,\"destructiveHint\":false,\"idempotentHint\":false,\"openWorldHint\":true}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ToolAnnotations>(wire);
         var serialized = TestJson.Serialize(instance);

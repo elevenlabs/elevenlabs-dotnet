@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -100,6 +101,46 @@ public record WidgetStyles : IJsonOnDeserialized
     /// <value>The color of primary text against the accent background.</value>
     [JsonPropertyName("accent_primary")]
     public string? AccentPrimary { get; set; }
+
+    /// <value>The launcher background color. Defaults to base.</value>
+    [JsonPropertyName("launcher_base")]
+    public string? LauncherBase { get; set; }
+
+    /// <value>The color of the launcher background when hovered. Defaults to base_hover.</value>
+    [JsonPropertyName("launcher_base_hover")]
+    public string? LauncherBaseHover { get; set; }
+
+    /// <value>The color of the launcher background when active (clicked). Defaults to base_active.</value>
+    [JsonPropertyName("launcher_base_active")]
+    public string? LauncherBaseActive { get; set; }
+
+    /// <value>The color of the border against the launcher background. Defaults to base_border.</value>
+    [JsonPropertyName("launcher_base_border")]
+    public string? LauncherBaseBorder { get; set; }
+
+    /// <value>The color of subtle text against the launcher background. Defaults to base_subtle.</value>
+    [JsonPropertyName("launcher_base_subtle")]
+    public string? LauncherBaseSubtle { get; set; }
+
+    /// <value>The color of primary text against the launcher background. Defaults to base_primary.</value>
+    [JsonPropertyName("launcher_base_primary")]
+    public string? LauncherBasePrimary { get; set; }
+
+    /// <value>The launcher accent background color. Defaults to accent.</value>
+    [JsonPropertyName("launcher_accent")]
+    public string? LauncherAccent { get; set; }
+
+    /// <value>The color of the launcher accent background when hovered. Defaults to accent_hover.</value>
+    [JsonPropertyName("launcher_accent_hover")]
+    public string? LauncherAccentHover { get; set; }
+
+    /// <value>The color of the launcher accent background when active (clicked). Defaults to accent_active.</value>
+    [JsonPropertyName("launcher_accent_active")]
+    public string? LauncherAccentActive { get; set; }
+
+    /// <value>The color of primary text against the launcher accent background. Defaults to accent_primary.</value>
+    [JsonPropertyName("launcher_accent_primary")]
+    public string? LauncherAccentPrimary { get; set; }
 
     /// <value>The padding around the edges of the viewport.</value>
     [JsonPropertyName("overlay_padding")]
@@ -179,6 +220,16 @@ public record WidgetStyles : IJsonOnDeserialized
             && ValueEquality.AreEqual(AccentBorder, other.AccentBorder)
             && ValueEquality.AreEqual(AccentSubtle, other.AccentSubtle)
             && ValueEquality.AreEqual(AccentPrimary, other.AccentPrimary)
+            && ValueEquality.AreEqual(LauncherBase, other.LauncherBase)
+            && ValueEquality.AreEqual(LauncherBaseHover, other.LauncherBaseHover)
+            && ValueEquality.AreEqual(LauncherBaseActive, other.LauncherBaseActive)
+            && ValueEquality.AreEqual(LauncherBaseBorder, other.LauncherBaseBorder)
+            && ValueEquality.AreEqual(LauncherBaseSubtle, other.LauncherBaseSubtle)
+            && ValueEquality.AreEqual(LauncherBasePrimary, other.LauncherBasePrimary)
+            && ValueEquality.AreEqual(LauncherAccent, other.LauncherAccent)
+            && ValueEquality.AreEqual(LauncherAccentHover, other.LauncherAccentHover)
+            && ValueEquality.AreEqual(LauncherAccentActive, other.LauncherAccentActive)
+            && ValueEquality.AreEqual(LauncherAccentPrimary, other.LauncherAccentPrimary)
             && ValueEquality.AreEqual(OverlayPadding, other.OverlayPadding)
             && ValueEquality.AreEqual(ButtonRadius, other.ButtonRadius)
             && ValueEquality.AreEqual(InputRadius, other.InputRadius)
@@ -208,6 +259,16 @@ public record WidgetStyles : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AccentBorder);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AccentSubtle);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AccentPrimary);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LauncherBase);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LauncherBaseHover);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LauncherBaseActive);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LauncherBaseBorder);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LauncherBaseSubtle);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LauncherBasePrimary);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LauncherAccent);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LauncherAccentHover);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LauncherAccentActive);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LauncherAccentPrimary);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(OverlayPadding);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ButtonRadius);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(InputRadius);

@@ -21,7 +21,7 @@ public class TxtExportOptionsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"max_characters_per_line\":3,\"include_speakers\":true,\"include_timestamps\":true,\"format\":\"txt\",\"segment_on_silence_longer_than_s\":6.58,\"max_segment_duration_s\":4.63,\"max_segment_chars\":9}";
+            "{\"max_characters_per_line\":6,\"include_speakers\":true,\"include_timestamps\":true,\"format\":\"txt\",\"segment_on_silence_longer_than_s\":1.65,\"max_segment_duration_s\":3.55,\"max_segment_chars\":7}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TxtExportOptions>(wire);
         var serialized = TestJson.Serialize(instance);

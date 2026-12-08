@@ -20,7 +20,8 @@ public class ScribeQueueOverflowErrorTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"message_type\":\"queue_overflow\",\"error\":\"error\"}";
+        const string wire =
+            "{\"message_type\":\"queue_overflow\",\"error\":\"error\",\"channel_index\":1}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ScribeQueueOverflowError>(wire);
         var serialized = TestJson.Serialize(instance);

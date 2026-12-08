@@ -26,6 +26,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -63,6 +64,19 @@ public record UpdateMembersRequest
 
     [JsonIgnore]
     public required global::ElevenLabs.Workspace.UpdateMemberRequest Body { get; set; }
+
+    /// <inheritdoc />
+    public override string ToString()
+    {
+        return JsonUtils.Serialize(this);
+    }
+}
+
+[Serializable]
+public record GetUsageLimitMembersRequest
+{
+    [JsonIgnore]
+    public string? XiApiKey { get; set; }
 
     /// <inheritdoc />
     public override string ToString()

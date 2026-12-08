@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -58,6 +59,10 @@ public record BuiltInToolsInput : IJsonOnDeserialized
     /// <value>The transfer to agent tool</value>
     [JsonPropertyName("transfer_to_agent")]
     public SystemToolConfigInput? TransferToAgent { get; set; }
+
+    /// <value>The update state tool</value>
+    [JsonPropertyName("update_state")]
+    public SystemToolConfigInput? UpdateState { get; set; }
 
     /// <value>The end call tool</value>
     [JsonPropertyName("end_call")]
@@ -121,6 +126,7 @@ public record BuiltInToolsInput : IJsonOnDeserialized
         // a valid expression.
         return true
             && ValueEquality.AreEqual(TransferToAgent, other.TransferToAgent)
+            && ValueEquality.AreEqual(UpdateState, other.UpdateState)
             && ValueEquality.AreEqual(EndCall, other.EndCall)
             && ValueEquality.AreEqual(LanguageDetection, other.LanguageDetection)
             && ValueEquality.AreEqual(TransferToNumber, other.TransferToNumber)
@@ -137,6 +143,7 @@ public record BuiltInToolsInput : IJsonOnDeserialized
         {
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(TransferToAgent);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(UpdateState);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(EndCall);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(LanguageDetection);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(TransferToNumber);

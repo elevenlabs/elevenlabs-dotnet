@@ -21,7 +21,7 @@ public class UpdateAnalysisItemAttachmentsResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"results\":[{\"status\":\"success\",\"data\":{\"agent_id\":\"agent_id\",\"branch_id\":\"branch_id\",\"action\":\"attach\",\"changed\":true}}]}";
+            "{\"results\":[{\"status\":\"success\",\"data\":{\"agent_id\":\"agent_id\",\"branch_id\":\"branch_id\",\"action\":\"attach\",\"changed\":false}}]}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.UpdateAnalysisItemAttachmentsResponseModel>(

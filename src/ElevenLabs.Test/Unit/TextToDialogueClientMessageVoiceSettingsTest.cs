@@ -20,7 +20,7 @@ public class TextToDialogueClientMessageVoiceSettingsTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"stability\":0.5,\"similarity\":0.75,\"clone_strength\":0.77}";
+        const string wire = "{\"stability\":0.5,\"similarity\":0.75,\"clone_strength\":0.32}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.TextToDialogueClientMessageVoiceSettings>(wire);

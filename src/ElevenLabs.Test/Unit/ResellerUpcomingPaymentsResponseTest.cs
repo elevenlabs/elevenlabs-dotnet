@@ -21,7 +21,7 @@ public class ResellerUpcomingPaymentsResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"payments\":[{\"workspace_id\":\"workspace_id\",\"workspace_name\":\"workspace_name\",\"subscription\":{\"tier_id\":\"tier_id\",\"subscription_price_usd\":9.16,\"billing_period\":\"monthly_period\",\"billing_period_end_unix\":2,\"cancel_at_unix\":6,\"pending_downgrade_tier\":\"pending_downgrade_tier\",\"pending_downgrade_at_unix\":2},\"plan_usd\":4.94,\"overage_so_far_usd\":7.12}]}";
+            "{\"payments\":[{\"workspace_id\":\"workspace_id\",\"workspace_name\":\"workspace_name\",\"subscription\":{\"tier_id\":\"tier_id\",\"subscription_price_usd\":0.47,\"billing_period\":\"monthly_period\",\"billing_period_end_unix\":2,\"cancel_at_unix\":8,\"pending_downgrade_tier\":\"pending_downgrade_tier\",\"pending_downgrade_at_unix\":9},\"plan_usd\":8.62,\"overage_so_far_usd\":2.47}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerUpcomingPaymentsResponse>(
             wire

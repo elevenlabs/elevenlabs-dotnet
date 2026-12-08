@@ -20,7 +20,7 @@ public class ScribeErrorTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"message_type\":\"error\",\"error\":\"error\"}";
+        const string wire = "{\"message_type\":\"error\",\"error\":\"error\",\"channel_index\":3}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ScribeError>(wire);
         var serialized = TestJson.Serialize(instance);

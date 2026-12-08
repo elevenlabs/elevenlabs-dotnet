@@ -26,6 +26,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -53,7 +54,7 @@ public partial interface ISpeechToTextApi : IAsyncDisposable, IDisposable
     public Event<string> RawMessage { get; }
     public ConnectionStatus Status { get; }
     Task ConnectAsync(CancellationToken cancellationToken = default);
-    Task Send(InputAudioChunk message, CancellationToken cancellationToken = default);
+    Task Send(SendAudioChunk message, CancellationToken cancellationToken = default);
     Task Send(string message, CancellationToken cancellationToken = default);
     Task Send(byte[] message, CancellationToken cancellationToken = default);
     Task CloseAsync(CancellationToken cancellationToken = default);

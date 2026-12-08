@@ -20,7 +20,7 @@ public class DubbingRenderResponseModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"version\":7,\"render_id\":\"render_id\"}";
+        const string wire = "{\"version\":8,\"render_id\":\"render_id\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DubbingRenderResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

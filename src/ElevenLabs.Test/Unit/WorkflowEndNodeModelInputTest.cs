@@ -21,7 +21,7 @@ public class WorkflowEndNodeModelInputTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"type\":\"end\",\"position\":{\"x\":6.04,\"y\":5.28},\"edge_order\":[\"edge_order\"],\"outcome\":\"success\"}";
+            "{\"type\":\"end\",\"label\":\"label\",\"position\":{\"x\":6.27,\"y\":1.61},\"edge_order\":[\"edge_order\"],\"outcome\":\"success\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.WorkflowEndNodeModelInput>(wire);
         var serialized = TestJson.Serialize(instance);

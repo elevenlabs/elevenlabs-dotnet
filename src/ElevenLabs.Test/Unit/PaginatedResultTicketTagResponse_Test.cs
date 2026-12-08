@@ -21,7 +21,7 @@ public class PaginatedResultTicketTagResponse_Test
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"results\":[{\"id\":\"id\",\"name\":\"name\",\"archived\":false}],\"next_cursor\":\"next_cursor\"}";
+            "{\"results\":[{\"id\":\"id\",\"name\":\"name\",\"archived\":true}],\"next_cursor\":\"next_cursor\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PaginatedResultTicketTagResponse_>(
             wire

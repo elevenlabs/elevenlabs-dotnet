@@ -32,13 +32,13 @@ public partial interface IElevenLabsClient
     public IServiceAccountsClient ServiceAccounts { get; }
     public IWorkspaceClient Workspace { get; }
     public IWebhooksClient Webhooks { get; }
-    public IMusicClient Music { get; }
     public ITokensClient Tokens { get; }
     public IForcedAlignmentClient ForcedAlignment { get; }
     public ICustomerSupportClient CustomerSupport { get; }
     public ISpeechEngineClient SpeechEngine { get; }
     public IEnvironmentVariablesClient EnvironmentVariables { get; }
     public IEnvironmentsClient Environments { get; }
+    public IMusicClient Music { get; }
     public IProductionsClient Productions { get; }
     public ElevenLabs.IAssetsClient Assets { get; }
     ITextToDialogueApi CreateTextToDialogueApi();

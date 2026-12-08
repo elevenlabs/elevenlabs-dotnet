@@ -32,6 +32,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -349,7 +350,7 @@ internal class InvitesService : BaseService
     /// <param name="xiWorkspaceId">The customer workspace a reseller's API key acts on.</param>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
     public async global::System.Threading.Tasks.Task<Dictionary<string, string>> CreateAsync1(
-        global::ElevenLabs.Reception.Team.CreateTeamInviteRequest input,
+        global::ElevenLabs.CreateTeamInviteRequest input,
         string xiWorkspaceId,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,

@@ -118,6 +118,24 @@ public record ImageGenerationRequest
     }
 
     /// <summary>
+    /// Create an instance of ImageGenerationRequest with <see cref="ImageGenerationRequest.GptImage2_6Flare"/>.
+    /// </summary>
+    public ImageGenerationRequest(ImageGenerationRequest.GptImage2_6Flare value)
+    {
+        ModelId = "gpt-image-2.6-flare";
+        Value = value.Value;
+    }
+
+    /// <summary>
+    /// Create an instance of ImageGenerationRequest with <see cref="ImageGenerationRequest.GptImage2_6Sunburst"/>.
+    /// </summary>
+    public ImageGenerationRequest(ImageGenerationRequest.GptImage2_6Sunburst value)
+    {
+        ModelId = "gpt-image-2.6-sunburst";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Discriminant value
     /// </summary>
     [JsonPropertyName("model_id")]
@@ -182,6 +200,16 @@ public record ImageGenerationRequest
     /// Returns true if <see cref="ModelId"/> is "gpt-image-2.5-sunburst"
     /// </summary>
     public bool IsGptImage2_5Sunburst => ModelId == "gpt-image-2.5-sunburst";
+
+    /// <summary>
+    /// Returns true if <see cref="ModelId"/> is "gpt-image-2.6-flare"
+    /// </summary>
+    public bool IsGptImage2_6Flare => ModelId == "gpt-image-2.6-flare";
+
+    /// <summary>
+    /// Returns true if <see cref="ModelId"/> is "gpt-image-2.6-sunburst"
+    /// </summary>
+    public bool IsGptImage2_6Sunburst => ModelId == "gpt-image-2.6-sunburst";
 
     /// <summary>
     /// Returns the value as a <see cref="global::ElevenLabs.BytedanceSeedream5LiteRequest"/> if <see cref="ModelId"/> is 'bytedance-seedream-5-lite', otherwise throws an exception.
@@ -304,6 +332,28 @@ public record ImageGenerationRequest
                 "ImageGenerationRequest.ModelId is not 'gpt-image-2.5-sunburst'"
             );
 
+    /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.GptImage26FlareRequest"/> if <see cref="ModelId"/> is 'gpt-image-2.6-flare', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="ModelId"/> is not 'gpt-image-2.6-flare'.</exception>
+    public global::ElevenLabs.GptImage26FlareRequest AsGptImage2_6Flare() =>
+        IsGptImage2_6Flare
+            ? (global::ElevenLabs.GptImage26FlareRequest)Value!
+            : throw new global::System.Exception(
+                "ImageGenerationRequest.ModelId is not 'gpt-image-2.6-flare'"
+            );
+
+    /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.GptImage26SunburstRequest"/> if <see cref="ModelId"/> is 'gpt-image-2.6-sunburst', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="ModelId"/> is not 'gpt-image-2.6-sunburst'.</exception>
+    public global::ElevenLabs.GptImage26SunburstRequest AsGptImage2_6Sunburst() =>
+        IsGptImage2_6Sunburst
+            ? (global::ElevenLabs.GptImage26SunburstRequest)Value!
+            : throw new global::System.Exception(
+                "ImageGenerationRequest.ModelId is not 'gpt-image-2.6-sunburst'"
+            );
+
     public T Match<T>(
         Func<global::ElevenLabs.BytedanceSeedream5LiteRequest, T> onBytedanceSeedream5Lite,
         Func<global::ElevenLabs.BytedanceSeedream5ProRequest, T> onBytedanceSeedream5Pro,
@@ -316,6 +366,8 @@ public record ImageGenerationRequest
         Func<global::ElevenLabs.GptImage2Request, T> onGptImage2,
         Func<global::ElevenLabs.GptImage25FlareRequest, T> onGptImage2_5Flare,
         Func<global::ElevenLabs.GptImage25SunburstRequest, T> onGptImage2_5Sunburst,
+        Func<global::ElevenLabs.GptImage26FlareRequest, T> onGptImage2_6Flare,
+        Func<global::ElevenLabs.GptImage26SunburstRequest, T> onGptImage2_6Sunburst,
         Func<string, object?, T> onUnknown_
     )
     {
@@ -332,6 +384,8 @@ public record ImageGenerationRequest
             "gpt-image-2" => onGptImage2(AsGptImage2()),
             "gpt-image-2.5-flare" => onGptImage2_5Flare(AsGptImage2_5Flare()),
             "gpt-image-2.5-sunburst" => onGptImage2_5Sunburst(AsGptImage2_5Sunburst()),
+            "gpt-image-2.6-flare" => onGptImage2_6Flare(AsGptImage2_6Flare()),
+            "gpt-image-2.6-sunburst" => onGptImage2_6Sunburst(AsGptImage2_6Sunburst()),
             _ => onUnknown_(ModelId, Value),
         };
     }
@@ -348,6 +402,8 @@ public record ImageGenerationRequest
         Action<global::ElevenLabs.GptImage2Request> onGptImage2,
         Action<global::ElevenLabs.GptImage25FlareRequest> onGptImage2_5Flare,
         Action<global::ElevenLabs.GptImage25SunburstRequest> onGptImage2_5Sunburst,
+        Action<global::ElevenLabs.GptImage26FlareRequest> onGptImage2_6Flare,
+        Action<global::ElevenLabs.GptImage26SunburstRequest> onGptImage2_6Sunburst,
         Action<string, object?> onUnknown_
     )
     {
@@ -385,6 +441,12 @@ public record ImageGenerationRequest
                 break;
             case "gpt-image-2.5-sunburst":
                 onGptImage2_5Sunburst(AsGptImage2_5Sunburst());
+                break;
+            case "gpt-image-2.6-flare":
+                onGptImage2_6Flare(AsGptImage2_6Flare());
+                break;
+            case "gpt-image-2.6-sunburst":
+                onGptImage2_6Sunburst(AsGptImage2_6Sunburst());
                 break;
             default:
                 onUnknown_(ModelId, Value);
@@ -552,6 +614,34 @@ public record ImageGenerationRequest
         return false;
     }
 
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.GptImage26FlareRequest"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsGptImage2_6Flare(out global::ElevenLabs.GptImage26FlareRequest? value)
+    {
+        if (ModelId == "gpt-image-2.6-flare")
+        {
+            value = (global::ElevenLabs.GptImage26FlareRequest)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.GptImage26SunburstRequest"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsGptImage2_6Sunburst(out global::ElevenLabs.GptImage26SunburstRequest? value)
+    {
+        if (ModelId == "gpt-image-2.6-sunburst")
+        {
+            value = (global::ElevenLabs.GptImage26SunburstRequest)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
     public override string ToString() => JsonUtils.Serialize(this);
 
     public static implicit operator ImageGenerationRequest(
@@ -596,6 +686,14 @@ public record ImageGenerationRequest
 
     public static implicit operator ImageGenerationRequest(
         ImageGenerationRequest.GptImage2_5Sunburst value
+    ) => new(value);
+
+    public static implicit operator ImageGenerationRequest(
+        ImageGenerationRequest.GptImage2_6Flare value
+    ) => new(value);
+
+    public static implicit operator ImageGenerationRequest(
+        ImageGenerationRequest.GptImage2_6Sunburst value
     ) => new(value);
 
     [Serializable]
@@ -685,6 +783,16 @@ public record ImageGenerationRequest
                         ?? throw new JsonException(
                             "Failed to deserialize global::ElevenLabs.GptImage25SunburstRequest"
                         ),
+                "gpt-image-2.6-flare" =>
+                    json.Deserialize<global::ElevenLabs.GptImage26FlareRequest?>(options)
+                        ?? throw new JsonException(
+                            "Failed to deserialize global::ElevenLabs.GptImage26FlareRequest"
+                        ),
+                "gpt-image-2.6-sunburst" =>
+                    json.Deserialize<global::ElevenLabs.GptImage26SunburstRequest?>(options)
+                        ?? throw new JsonException(
+                            "Failed to deserialize global::ElevenLabs.GptImage26SunburstRequest"
+                        ),
                 _ => json.Deserialize<object?>(options),
             };
             return new ImageGenerationRequest(discriminator, value);
@@ -725,6 +833,11 @@ public record ImageGenerationRequest
                     "gpt-image-2" => JsonSerializer.SerializeToNode(value.Value, options),
                     "gpt-image-2.5-flare" => JsonSerializer.SerializeToNode(value.Value, options),
                     "gpt-image-2.5-sunburst" => JsonSerializer.SerializeToNode(
+                        value.Value,
+                        options
+                    ),
+                    "gpt-image-2.6-flare" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "gpt-image-2.6-sunburst" => JsonSerializer.SerializeToNode(
                         value.Value,
                         options
                     ),
@@ -973,6 +1086,46 @@ public record ImageGenerationRequest
 
         public static implicit operator ImageGenerationRequest.GptImage2_5Sunburst(
             global::ElevenLabs.GptImage25SunburstRequest value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for gpt-image-2.6-flare
+    /// </summary>
+    [Serializable]
+    public struct GptImage2_6Flare
+    {
+        public GptImage2_6Flare(global::ElevenLabs.GptImage26FlareRequest value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.GptImage26FlareRequest Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator ImageGenerationRequest.GptImage2_6Flare(
+            global::ElevenLabs.GptImage26FlareRequest value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for gpt-image-2.6-sunburst
+    /// </summary>
+    [Serializable]
+    public struct GptImage2_6Sunburst
+    {
+        public GptImage2_6Sunburst(global::ElevenLabs.GptImage26SunburstRequest value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.GptImage26SunburstRequest Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator ImageGenerationRequest.GptImage2_6Sunburst(
+            global::ElevenLabs.GptImage26SunburstRequest value
         ) => new(value);
     }
 }

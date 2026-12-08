@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -52,18 +53,17 @@ public record ListTriageTicketsRequest
     public string? ConversationId { get; set; }
 
     [JsonIgnore]
-    public AgentConversationTicketStatus? Status { get; set; }
+    public AgentIssueStatus? Status { get; set; }
 
     [JsonIgnore]
-    public IEnumerable<AgentConversationTicketSource> Sources { get; set; } =
-        new List<AgentConversationTicketSource>();
+    public IEnumerable<AgentIssueSource> Sources { get; set; } = new List<AgentIssueSource>();
 
     [JsonIgnore]
-    public IEnumerable<AgentConversationTicketPriority> Priorities { get; set; } =
-        new List<AgentConversationTicketPriority>();
+    public IEnumerable<AgentIssuePriority> Priorities { get; set; } =
+        new List<AgentIssuePriority>();
 
     [JsonIgnore]
-    public AgentConversationTicketSortBy? SortBy { get; set; }
+    public AgentIssueSortBy? SortBy { get; set; }
 
     [JsonIgnore]
     public string? OwnerUserId { get; set; }
@@ -73,6 +73,9 @@ public record ListTriageTicketsRequest
 
     [JsonIgnore]
     public string? Label { get; set; }
+
+    [JsonIgnore]
+    public string? MergedIntoIssueId { get; set; }
 
     [JsonIgnore]
     public string? MergedIntoTicketId { get; set; }
@@ -100,7 +103,7 @@ public record CreateManualTriageTicketsRequest
     public string? XiApiKey { get; set; }
 
     [JsonIgnore]
-    public required global::ElevenLabs.Agents.CreateManualTicketRequestModel Body { get; set; }
+    public required global::ElevenLabs.CreateManualIssueRequestModel Body { get; set; }
 
     /// <inheritdoc />
     public override string ToString()
@@ -119,18 +122,20 @@ public record ListForWorkspaceTriageTicketsRequest
     public string? AgentId { get; set; }
 
     [JsonIgnore]
-    public AgentConversationTicketStatus? Status { get; set; }
+    public string? ConversationId { get; set; }
 
     [JsonIgnore]
-    public IEnumerable<AgentConversationTicketSource> Sources { get; set; } =
-        new List<AgentConversationTicketSource>();
+    public AgentIssueStatus? Status { get; set; }
 
     [JsonIgnore]
-    public IEnumerable<AgentConversationTicketPriority> Priorities { get; set; } =
-        new List<AgentConversationTicketPriority>();
+    public IEnumerable<AgentIssueSource> Sources { get; set; } = new List<AgentIssueSource>();
 
     [JsonIgnore]
-    public AgentConversationTicketSortBy? SortBy { get; set; }
+    public IEnumerable<AgentIssuePriority> Priorities { get; set; } =
+        new List<AgentIssuePriority>();
+
+    [JsonIgnore]
+    public AgentIssueSortBy? SortBy { get; set; }
 
     [JsonIgnore]
     public string? OwnerUserId { get; set; }
@@ -140,6 +145,9 @@ public record ListForWorkspaceTriageTicketsRequest
 
     [JsonIgnore]
     public string? Label { get; set; }
+
+    [JsonIgnore]
+    public string? MergedIntoIssueId { get; set; }
 
     [JsonIgnore]
     public string? MergedIntoTicketId { get; set; }
@@ -167,7 +175,7 @@ public record CreateTriageTicketsRequest
     public string? XiApiKey { get; set; }
 
     [JsonIgnore]
-    public required global::ElevenLabs.Agents.CreateAgentConversationTicketRequestModel Body { get; set; }
+    public required global::ElevenLabs.CreateAgentIssueRequestModel Body { get; set; }
 
     /// <inheritdoc />
     public override string ToString()
@@ -209,7 +217,7 @@ public record UpdateTriageTicketsRequest
     public string? XiApiKey { get; set; }
 
     [JsonIgnore]
-    public required global::ElevenLabs.Agents.PatchAgentConversationTicketRequestModel Body { get; set; }
+    public required global::ElevenLabs.PatchAgentIssueRequestModel Body { get; set; }
 
     /// <inheritdoc />
     public override string ToString()
@@ -238,7 +246,7 @@ public record AddCommentTriageTicketsRequest
     public string? XiApiKey { get; set; }
 
     [JsonIgnore]
-    public required global::ElevenLabs.Agents.AddTicketCommentRequestModel Body { get; set; }
+    public required global::ElevenLabs.AddIssueCommentRequestModel Body { get; set; }
 
     /// <inheritdoc />
     public override string ToString()
@@ -254,7 +262,7 @@ public record MergeTriageTicketsRequest
     public string? XiApiKey { get; set; }
 
     [JsonIgnore]
-    public required global::ElevenLabs.Agents.MergeAgentConversationTicketsRequestModel Body { get; set; }
+    public required global::ElevenLabs.MergeAgentIssuesRequestModel Body { get; set; }
 
     /// <inheritdoc />
     public override string ToString()
@@ -270,7 +278,7 @@ public record AddTurnCommentTriageTicketsRequest
     public string? XiApiKey { get; set; }
 
     [JsonIgnore]
-    public required global::ElevenLabs.Agents.AddTurnCommentRequestModel Body { get; set; }
+    public required global::ElevenLabs.AddTurnCommentRequestModel Body { get; set; }
 
     /// <inheritdoc />
     public override string ToString()

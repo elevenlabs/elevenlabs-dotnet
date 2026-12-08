@@ -21,7 +21,7 @@ public class ReceptionAssetResourceTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"groups\":[{\"label\":\"culpa\",\"rank\":8}],\"ungrouped_rank\":5,\"name\":\"sint labore \",\"description\":\"magna in \",\"is_active\":true,\"available_hours\":{\"hours\":{\"key\":[{\"start_hour\":9,\"start_minute\":4,\"end_hour\":17,\"end_minute\":30}]},\"timezone\":\"timezone\"},\"photo_url\":\"https://male-coal.com/\",\"location_id\":\"location_id\",\"customer_facing_name\":\"ad amet\",\"id\":\"asset_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"created_at_unix\":4,\"updated_at_unix\":8}";
+            "{\"groups\":[{\"label\":\"estirure\",\"rank\":4}],\"ungrouped_rank\":6,\"name\":\"venia\",\"description\":\"velit do\",\"is_active\":true,\"available_hours\":{\"hours\":{\"key\":[{\"start_hour\":9,\"start_minute\":7,\"end_hour\":17,\"end_minute\":30}]},\"timezone\":\"timezone\"},\"photo_url\":\"https://male-coal.com/\",\"location_id\":\"location_id\",\"customer_facing_name\":\"eiusmod e\",\"id\":\"asset_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"created_at_unix\":5,\"updated_at_unix\":3}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ReceptionAssetResource>(wire);
         var serialized = TestJson.Serialize(instance);

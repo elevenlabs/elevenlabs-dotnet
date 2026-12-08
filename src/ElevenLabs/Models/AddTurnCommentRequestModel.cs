@@ -1,4 +1,4 @@
-using ElevenLabs;
+using ElevenLabs.Agents;
 using ElevenLabs.Agents.Conversations;
 using ElevenLabs.Agents.Dashboard;
 using ElevenLabs.Agents.KnowledgeBase;
@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -40,7 +41,7 @@ using ElevenLabs.Workspace.Groups;
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
 
-namespace ElevenLabs.Agents;
+namespace ElevenLabs;
 
 [Serializable]
 public record AddTurnCommentRequestModel : IJsonOnDeserialized

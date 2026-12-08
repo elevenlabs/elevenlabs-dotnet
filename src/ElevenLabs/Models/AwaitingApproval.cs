@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -68,7 +69,7 @@ public record AwaitingApproval : IJsonOnDeserialized
     public string? Timestamp { get; set; }
 
     [JsonPropertyName("state")]
-    public required AwaitingApprovalState State { get; set; }
+    public required McpToolCallClientEventAwaitingApprovalDataState State { get; set; }
 
     /// <value>Timeout in seconds for user approval</value>
     [JsonPropertyName("approval_timeout_secs")]

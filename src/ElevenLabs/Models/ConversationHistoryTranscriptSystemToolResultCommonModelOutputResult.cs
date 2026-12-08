@@ -244,6 +244,28 @@ public record ConversationHistoryTranscriptSystemToolResultCommonModelOutputResu
     }
 
     /// <summary>
+    /// Create an instance of ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult with <see cref="ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult.UpdateStateError"/>.
+    /// </summary>
+    public ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(
+        ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult.UpdateStateError value
+    )
+    {
+        ResultType = "update_state_error";
+        Value = value.Value;
+    }
+
+    /// <summary>
+    /// Create an instance of ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult with <see cref="ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult.UpdateStateSuccess"/>.
+    /// </summary>
+    public ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(
+        ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult.UpdateStateSuccess value
+    )
+    {
+        ResultType = "update_state_success";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Create an instance of ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult with <see cref="ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult.VoicemailDetectionSuccess"/>.
     /// </summary>
     public ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(
@@ -367,6 +389,16 @@ public record ConversationHistoryTranscriptSystemToolResultCommonModelOutputResu
     /// </summary>
     public bool IsTransferToNumberTwilioSuccess =>
         ResultType == "transfer_to_number_twilio_success";
+
+    /// <summary>
+    /// Returns true if <see cref="ResultType"/> is "update_state_error"
+    /// </summary>
+    public bool IsUpdateStateError => ResultType == "update_state_error";
+
+    /// <summary>
+    /// Returns true if <see cref="ResultType"/> is "update_state_success"
+    /// </summary>
+    public bool IsUpdateStateSuccess => ResultType == "update_state_success";
 
     /// <summary>
     /// Returns true if <see cref="ResultType"/> is "voicemail_detection_success"
@@ -594,6 +626,28 @@ public record ConversationHistoryTranscriptSystemToolResultCommonModelOutputResu
             );
 
     /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.UpdateStateToolErrorModelOutput"/> if <see cref="ResultType"/> is 'update_state_error', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="ResultType"/> is not 'update_state_error'.</exception>
+    public global::ElevenLabs.UpdateStateToolErrorModelOutput AsUpdateStateError() =>
+        IsUpdateStateError
+            ? (global::ElevenLabs.UpdateStateToolErrorModelOutput)Value!
+            : throw new global::System.Exception(
+                "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult.ResultType is not 'update_state_error'"
+            );
+
+    /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.UpdateStateToolSuccessModelOutput"/> if <see cref="ResultType"/> is 'update_state_success', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="ResultType"/> is not 'update_state_success'.</exception>
+    public global::ElevenLabs.UpdateStateToolSuccessModelOutput AsUpdateStateSuccess() =>
+        IsUpdateStateSuccess
+            ? (global::ElevenLabs.UpdateStateToolSuccessModelOutput)Value!
+            : throw new global::System.Exception(
+                "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult.ResultType is not 'update_state_success'"
+            );
+
+    /// <summary>
     /// Returns the value as a <see cref="global::ElevenLabs.VoiceMailDetectionResultSuccessModel"/> if <see cref="ResultType"/> is 'voicemail_detection_success', otherwise throws an exception.
     /// </summary>
     /// <exception cref="Exception">Thrown when <see cref="ResultType"/> is not 'voicemail_detection_success'.</exception>
@@ -640,6 +694,8 @@ public record ConversationHistoryTranscriptSystemToolResultCommonModelOutputResu
             global::ElevenLabs.TransferToNumberResultTwilioSuccessModel,
             T
         > onTransferToNumberTwilioSuccess,
+        Func<global::ElevenLabs.UpdateStateToolErrorModelOutput, T> onUpdateStateError,
+        Func<global::ElevenLabs.UpdateStateToolSuccessModelOutput, T> onUpdateStateSuccess,
         Func<
             global::ElevenLabs.VoiceMailDetectionResultSuccessModel,
             T
@@ -679,6 +735,8 @@ public record ConversationHistoryTranscriptSystemToolResultCommonModelOutputResu
             "transfer_to_number_twilio_success" => onTransferToNumberTwilioSuccess(
                 AsTransferToNumberTwilioSuccess()
             ),
+            "update_state_error" => onUpdateStateError(AsUpdateStateError()),
+            "update_state_success" => onUpdateStateSuccess(AsUpdateStateSuccess()),
             "voicemail_detection_success" => onVoicemailDetectionSuccess(
                 AsVoicemailDetectionSuccess()
             ),
@@ -707,6 +765,8 @@ public record ConversationHistoryTranscriptSystemToolResultCommonModelOutputResu
         Action<global::ElevenLabs.TransferToNumberResultExotelSuccessModel> onTransferToNumberExotelSuccess,
         Action<global::ElevenLabs.TransferToNumberResultSipSuccessModel> onTransferToNumberSipSuccess,
         Action<global::ElevenLabs.TransferToNumberResultTwilioSuccessModel> onTransferToNumberTwilioSuccess,
+        Action<global::ElevenLabs.UpdateStateToolErrorModelOutput> onUpdateStateError,
+        Action<global::ElevenLabs.UpdateStateToolSuccessModelOutput> onUpdateStateSuccess,
         Action<global::ElevenLabs.VoiceMailDetectionResultSuccessModel> onVoicemailDetectionSuccess,
         Action<string, object?> onUnknown_
     )
@@ -772,6 +832,12 @@ public record ConversationHistoryTranscriptSystemToolResultCommonModelOutputResu
                 break;
             case "transfer_to_number_twilio_success":
                 onTransferToNumberTwilioSuccess(AsTransferToNumberTwilioSuccess());
+                break;
+            case "update_state_error":
+                onUpdateStateError(AsUpdateStateError());
+                break;
+            case "update_state_success":
+                onUpdateStateSuccess(AsUpdateStateSuccess());
                 break;
             case "voicemail_detection_success":
                 onVoicemailDetectionSuccess(AsVoicemailDetectionSuccess());
@@ -1091,6 +1157,36 @@ public record ConversationHistoryTranscriptSystemToolResultCommonModelOutputResu
     }
 
     /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.UpdateStateToolErrorModelOutput"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsUpdateStateError(out global::ElevenLabs.UpdateStateToolErrorModelOutput? value)
+    {
+        if (ResultType == "update_state_error")
+        {
+            value = (global::ElevenLabs.UpdateStateToolErrorModelOutput)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.UpdateStateToolSuccessModelOutput"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsUpdateStateSuccess(
+        out global::ElevenLabs.UpdateStateToolSuccessModelOutput? value
+    )
+    {
+        if (ResultType == "update_state_success")
+        {
+            value = (global::ElevenLabs.UpdateStateToolSuccessModelOutput)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
     /// Attempts to cast the value to a <see cref="global::ElevenLabs.VoiceMailDetectionResultSuccessModel"/> and returns true if successful.
     /// </summary>
     public bool TryAsVoicemailDetectionSuccess(
@@ -1186,6 +1282,14 @@ public record ConversationHistoryTranscriptSystemToolResultCommonModelOutputResu
 
     public static implicit operator ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(
         ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult.TransferToNumberTwilioSuccess value
+    ) => new(value);
+
+    public static implicit operator ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(
+        ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult.UpdateStateError value
+    ) => new(value);
+
+    public static implicit operator ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(
+        ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult.UpdateStateSuccess value
     ) => new(value);
 
     public static implicit operator ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult(
@@ -1350,6 +1454,16 @@ public record ConversationHistoryTranscriptSystemToolResultCommonModelOutputResu
                         ?? throw new JsonException(
                             "Failed to deserialize global::ElevenLabs.TransferToNumberResultTwilioSuccessModel"
                         ),
+                "update_state_error" =>
+                    json.Deserialize<global::ElevenLabs.UpdateStateToolErrorModelOutput?>(options)
+                        ?? throw new JsonException(
+                            "Failed to deserialize global::ElevenLabs.UpdateStateToolErrorModelOutput"
+                        ),
+                "update_state_success" =>
+                    json.Deserialize<global::ElevenLabs.UpdateStateToolSuccessModelOutput?>(options)
+                        ?? throw new JsonException(
+                            "Failed to deserialize global::ElevenLabs.UpdateStateToolSuccessModelOutput"
+                        ),
                 "voicemail_detection_success" =>
                     json.Deserialize<global::ElevenLabs.VoiceMailDetectionResultSuccessModel?>(
                         options
@@ -1427,6 +1541,8 @@ public record ConversationHistoryTranscriptSystemToolResultCommonModelOutputResu
                         value.Value,
                         options
                     ),
+                    "update_state_error" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "update_state_success" => JsonSerializer.SerializeToNode(value.Value, options),
                     "voicemail_detection_success" => JsonSerializer.SerializeToNode(
                         value.Value,
                         options
@@ -1869,6 +1985,46 @@ public record ConversationHistoryTranscriptSystemToolResultCommonModelOutputResu
 
         public static implicit operator ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult.TransferToNumberTwilioSuccess(
             global::ElevenLabs.TransferToNumberResultTwilioSuccessModel value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for update_state_error
+    /// </summary>
+    [Serializable]
+    public struct UpdateStateError
+    {
+        public UpdateStateError(global::ElevenLabs.UpdateStateToolErrorModelOutput value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.UpdateStateToolErrorModelOutput Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult.UpdateStateError(
+            global::ElevenLabs.UpdateStateToolErrorModelOutput value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for update_state_success
+    /// </summary>
+    [Serializable]
+    public struct UpdateStateSuccess
+    {
+        public UpdateStateSuccess(global::ElevenLabs.UpdateStateToolSuccessModelOutput value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.UpdateStateToolSuccessModelOutput Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator ConversationHistoryTranscriptSystemToolResultCommonModelOutputResult.UpdateStateSuccess(
+            global::ElevenLabs.UpdateStateToolSuccessModelOutput value
         ) => new(value);
     }
 

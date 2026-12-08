@@ -39,6 +39,30 @@ public readonly record struct ConversationInitiationClientDataSourceInfoSource :
         Values.PythonSdk
     );
 
+    public static readonly ConversationInitiationClientDataSourceInfoSource DotnetSdk = new(
+        Values.DotnetSdk
+    );
+
+    public static readonly ConversationInitiationClientDataSourceInfoSource GoSdk = new(
+        Values.GoSdk
+    );
+
+    public static readonly ConversationInitiationClientDataSourceInfoSource JavaSdk = new(
+        Values.JavaSdk
+    );
+
+    public static readonly ConversationInitiationClientDataSourceInfoSource PhpSdk = new(
+        Values.PhpSdk
+    );
+
+    public static readonly ConversationInitiationClientDataSourceInfoSource RubySdk = new(
+        Values.RubySdk
+    );
+
+    public static readonly ConversationInitiationClientDataSourceInfoSource RustSdk = new(
+        Values.RustSdk
+    );
+
     public static readonly ConversationInitiationClientDataSourceInfoSource Widget = new(
         Values.Widget
     );
@@ -247,6 +271,18 @@ public readonly record struct ConversationInitiationClientDataSourceInfoSource :
         public const string JsSdk = "js_sdk";
 
         public const string PythonSdk = "python_sdk";
+
+        public const string DotnetSdk = "dotnet_sdk";
+
+        public const string GoSdk = "go_sdk";
+
+        public const string JavaSdk = "java_sdk";
+
+        public const string PhpSdk = "php_sdk";
+
+        public const string RubySdk = "ruby_sdk";
+
+        public const string RustSdk = "rust_sdk";
 
         public const string Widget = "widget";
 

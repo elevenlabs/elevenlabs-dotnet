@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -51,6 +52,9 @@ public record SessionStartedConfig : IJsonOnDeserialized
 
     [JsonPropertyName("sample_rate")]
     public required int SampleRate { get; set; }
+
+    [JsonPropertyName("num_channels")]
+    public int? NumChannels { get; set; }
 
     [JsonPropertyName("audio_format")]
     public required SessionStartedConfigAudioFormat AudioFormat { get; set; }
@@ -153,6 +157,7 @@ public record SessionStartedConfig : IJsonOnDeserialized
         // a valid expression.
         return true
             && ValueEquality.AreEqual(SampleRate, other.SampleRate)
+            && ValueEquality.AreEqual(NumChannels, other.NumChannels)
             && ValueEquality.AreEqual(AudioFormat, other.AudioFormat)
             && ValueEquality.AreEqual(LanguageCode, other.LanguageCode)
             && ValueEquality.AreEqual(SecondaryLanguages, other.SecondaryLanguages)
@@ -184,6 +189,7 @@ public record SessionStartedConfig : IJsonOnDeserialized
         {
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SampleRate);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(NumChannels);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AudioFormat);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(LanguageCode);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SecondaryLanguages);

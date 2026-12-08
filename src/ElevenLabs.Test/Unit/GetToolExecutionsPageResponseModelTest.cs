@@ -21,7 +21,7 @@ public class GetToolExecutionsPageResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"executions\":[{\"tool_id\":\"tool_id\",\"tool_request_id\":\"tool_request_id\",\"conversation_id\":\"conversation_id\",\"agent_id\":\"agent_id\",\"branch_id\":\"branch_id\",\"timestamp\":1.39,\"latency_secs\":0.88,\"is_error\":false,\"request_payload\":\"request_payload\",\"response_payload\":\"response_payload\",\"error_message\":\"error_message\",\"error_type\":\"error_type\",\"id\":\"id\",\"tool_call_details\":{\"type\":\"webhook\",\"method\":\"method\",\"url\":\"url\",\"headers\":{\"key\":\"headers\"},\"path_params\":{\"key\":\"path_params\"},\"query_params\":{\"key\":\"query_params\"},\"body\":\"body\"}}],\"next_cursor\":\"next_cursor\",\"has_more\":true}";
+            "{\"executions\":[{\"tool_id\":\"tool_id\",\"tool_request_id\":\"tool_request_id\",\"conversation_id\":\"conversation_id\",\"agent_id\":\"agent_id\",\"branch_id\":\"branch_id\",\"timestamp\":9.73,\"latency_secs\":2.13,\"is_error\":false,\"request_payload\":\"request_payload\",\"response_payload\":\"response_payload\",\"error_message\":\"error_message\",\"error_type\":\"error_type\",\"id\":\"id\",\"tool_call_details\":{\"type\":\"webhook\",\"method\":\"method\",\"url\":\"url\",\"headers\":{\"key\":\"headers\"},\"path_params\":{\"key\":\"path_params\"},\"query_params\":{\"key\":\"query_params\"},\"body\":\"body\"}}],\"next_cursor\":\"next_cursor\",\"has_more\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.GetToolExecutionsPageResponseModel>(
             wire

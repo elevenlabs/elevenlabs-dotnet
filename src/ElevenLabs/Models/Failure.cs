@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -68,7 +69,7 @@ public record Failure : IJsonOnDeserialized
     public string? Timestamp { get; set; }
 
     [JsonPropertyName("state")]
-    public required FailureState State { get; set; }
+    public required McpToolCallClientEventFailureDataState State { get; set; }
 
     [JsonPropertyName("error_message")]
     public required string ErrorMessage { get; set; }

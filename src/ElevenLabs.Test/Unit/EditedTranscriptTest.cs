@@ -21,7 +21,7 @@ public class EditedTranscriptTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"edited_transcript\",\"text\":\"text\",\"edited_text\":\"edited_text\"}";
+            "{\"message_type\":\"edited_transcript\",\"channel_index\":8,\"text\":\"text\",\"edited_text\":\"edited_text\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.EditedTranscript>(wire);
         var serialized = TestJson.Serialize(instance);

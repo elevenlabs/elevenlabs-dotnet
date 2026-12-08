@@ -20,7 +20,7 @@ public class StopConversationTurnRequestTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"turn_id\":\"597\"}";
+        const string wire = "{\"turn_id\":\"6\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.Agents.StopConversationTurnRequest>(
             wire

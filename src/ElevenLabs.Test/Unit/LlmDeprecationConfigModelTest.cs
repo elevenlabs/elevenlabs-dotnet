@@ -21,7 +21,7 @@ public class LlmDeprecationConfigModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"warning_start_days\":3,\"fallback_start_days\":10,\"fallback_complete_days\":2,\"fallback_start_percentage\":4,\"fallback_complete_percentage\":1}";
+            "{\"warning_start_days\":9,\"fallback_start_days\":10,\"fallback_complete_days\":8,\"fallback_start_percentage\":8,\"fallback_complete_percentage\":7}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.LlmDeprecationConfigModel>(wire);
         var serialized = TestJson.Serialize(instance);

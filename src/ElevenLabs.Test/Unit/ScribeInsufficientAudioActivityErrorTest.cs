@@ -21,7 +21,7 @@ public class ScribeInsufficientAudioActivityErrorTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"insufficient_audio_activity\",\"error\":\"error\"}";
+            "{\"message_type\":\"insufficient_audio_activity\",\"error\":\"error\",\"channel_index\":9}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ScribeInsufficientAudioActivityError>(wire);

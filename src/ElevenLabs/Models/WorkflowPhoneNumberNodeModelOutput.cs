@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -74,6 +75,10 @@ public record WorkflowPhoneNumberNodeModelOutput : IJsonOnDeserialized
 
     [JsonPropertyName("type")]
     public required WorkflowPhoneNumberNodeModelOutputType Type { get; set; }
+
+    /// <value>Human-readable label for the node used throughout the UI.</value>
+    [JsonPropertyName("label")]
+    public string? Label { get; set; }
 
     [JsonPropertyName("position")]
     public required PositionOutput Position { get; set; }
@@ -131,6 +136,7 @@ public record WorkflowPhoneNumberNodeModelOutput : IJsonOnDeserialized
             && ValueEquality.AreEqual(Uui, other.Uui)
             && ValueEquality.AreEqual(PostDialDigits, other.PostDialDigits)
             && ValueEquality.AreEqual(Type, other.Type)
+            && ValueEquality.AreEqual(Label, other.Label)
             && ValueEquality.AreEqual(Position, other.Position)
             && ValueEquality.AreEqual(EdgeOrder, other.EdgeOrder)
             && ValueEquality.AreEqual(ProviderConfigs, other.ProviderConfigs)
@@ -150,6 +156,7 @@ public record WorkflowPhoneNumberNodeModelOutput : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Uui);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(PostDialDigits);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Type);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Label);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Position);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(EdgeOrder);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ProviderConfigs);

@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -51,6 +52,10 @@ public record EditedTranscript : IJsonOnDeserialized
 
     [JsonPropertyName("message_type")]
     public string? MessageType { get; set; }
+
+    /// <value>Zero-based audio channel index, present on multichannel sessions.</value>
+    [JsonPropertyName("channel_index")]
+    public int? ChannelIndex { get; set; }
 
     /// <value>The committed transcript text the edit instruction was applied to.</value>
     [JsonPropertyName("text")]
@@ -98,6 +103,7 @@ public record EditedTranscript : IJsonOnDeserialized
         // a valid expression.
         return true
             && ValueEquality.AreEqual(MessageType, other.MessageType)
+            && ValueEquality.AreEqual(ChannelIndex, other.ChannelIndex)
             && ValueEquality.AreEqual(Text, other.Text)
             && ValueEquality.AreEqual(EditedText, other.EditedText)
             && AdditionalProperties.Equals(other.AdditionalProperties);
@@ -110,6 +116,7 @@ public record EditedTranscript : IJsonOnDeserialized
         {
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(MessageType);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(ChannelIndex);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Text);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(EditedText);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();

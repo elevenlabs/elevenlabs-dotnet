@@ -21,7 +21,7 @@ public class ClientToolResultItemTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"type\":\"client_tool_result\",\"tool_call_id\":\"tool_call_id\",\"result\":\"result\",\"is_error\":false,\"error_type\":\"user_rejected\"}";
+            "{\"type\":\"client_tool_result\",\"tool_call_id\":\"tool_call_id\",\"result\":\"result\",\"is_error\":false,\"error_type\":\"user_rejected\",\"files\":[{\"type\":\"file\",\"source\":{\"type\":\"base64\",\"filename\":\"filename\",\"media_type\":\"image/png\",\"data\":\"data\"}}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ClientToolResultItem>(wire);
         var serialized = TestJson.Serialize(instance);

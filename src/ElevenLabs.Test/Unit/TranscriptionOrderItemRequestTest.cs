@@ -21,7 +21,7 @@ public class TranscriptionOrderItemRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"kind\":\"transcription\",\"media_ids\":[\"prodmedia_7qbr3gamncisgk6c1dtw8bnuc4\"],\"source_language\":\"source_language\",\"verbatim\":true,\"instructions\":\"instructions\"}";
+            "{\"kind\":\"transcription\",\"media_ids\":[\"prodmedia_l3ovy2piv18dray9evy1eixs0e\"],\"source_language\":\"source_language\",\"verbatim\":true,\"instructions\":\"instructions\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TranscriptionOrderItemRequest>(wire);
         var serialized = TestJson.Serialize(instance);

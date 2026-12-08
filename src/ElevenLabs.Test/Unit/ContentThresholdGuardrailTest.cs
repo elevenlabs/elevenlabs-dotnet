@@ -20,7 +20,7 @@ public class ContentThresholdGuardrailTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"is_enabled\":true,\"threshold\":8.3}";
+        const string wire = "{\"is_enabled\":true,\"threshold\":9.67}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ContentThresholdGuardrail>(wire);
         var serialized = TestJson.Serialize(instance);

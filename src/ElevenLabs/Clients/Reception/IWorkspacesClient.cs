@@ -25,6 +25,7 @@ using ElevenLabs.PronunciationDictionaries;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -48,6 +49,8 @@ namespace ElevenLabs.Reception;
 /// </summary>
 public partial interface IWorkspacesClient
 {
+    public ElevenLabs.Reception.Workspaces.ITeamClient Team { get; }
+
     /// <summary>
     /// Sets service-level configuration for every method on this client.
     /// Overridden by method-level config and by per-call <c>RequestOptions</c>.

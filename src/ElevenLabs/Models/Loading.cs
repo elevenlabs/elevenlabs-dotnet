@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -68,7 +69,7 @@ public record Loading : IJsonOnDeserialized
     public string? Timestamp { get; set; }
 
     [JsonPropertyName("state")]
-    public required LoadingState State { get; set; }
+    public required McpToolCallClientEventLoadingDataState State { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

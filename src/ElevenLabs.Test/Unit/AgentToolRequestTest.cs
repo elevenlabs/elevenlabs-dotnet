@@ -21,7 +21,7 @@ public class AgentToolRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"agent_tool_request\":{\"tool_name\":\"tool_name\",\"tool_call_id\":\"tool_call_id\",\"tool_type\":\"tool_type\",\"event_id\":7,\"expects_response\":true,\"disable_interruptions\":true,\"response_timeout_secs\":0,\"execution_mode\":\"execution_mode\"},\"type\":\"agent_tool_request\"}";
+            "{\"agent_tool_request\":{\"tool_name\":\"tool_name\",\"tool_call_id\":\"tool_call_id\",\"tool_type\":\"tool_type\",\"event_id\":6,\"expects_response\":true,\"disable_interruptions\":false,\"response_timeout_secs\":6,\"execution_mode\":\"execution_mode\"},\"type\":\"agent_tool_request\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AgentToolRequest>(wire);
         var serialized = TestJson.Serialize(instance);

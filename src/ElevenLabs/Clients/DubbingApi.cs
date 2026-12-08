@@ -26,6 +26,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -75,7 +76,12 @@ public partial class DubbingApi : IDubbingApi, IAsyncDisposable, IDisposable, IN
     public DubbingApi(DubbingApi.Options options)
         : this(
             options,
-            new List<KeyValuePair<string, string?>>(),
+            new List<KeyValuePair<string, string?>>
+            {
+                new KeyValuePair<string, string?>("X-Fern-Language", "C#"),
+                new KeyValuePair<string, string?>("X-Fern-SDK-Name", "ElevenLabs"),
+                new KeyValuePair<string, string?>("X-Fern-SDK-Version", "1.2.0"),
+            },
             (_, _, _) =>
                 Task.FromResult<IReadOnlyDictionary<string, string>>(
                     new Dictionary<string, string>()

@@ -118,6 +118,10 @@ public readonly record struct WorkspaceGroupPermission : IStringEnum
         Values.ConversationPrivacyManage
     );
 
+    public static readonly WorkspaceGroupPermission UsageLimitsManage = new(
+        Values.UsageLimitsManage
+    );
+
     public static readonly WorkspaceGroupPermission AllResourcesAccess = new(
         Values.AllResourcesAccess
     );
@@ -299,6 +303,8 @@ public readonly record struct WorkspaceGroupPermission : IStringEnum
         public const string AuditLogRead = "audit_log_read";
 
         public const string ConversationPrivacyManage = "conversation_privacy_manage";
+
+        public const string UsageLimitsManage = "usage_limits_manage";
 
         public const string AllResourcesAccess = "all_resources_access";
 

@@ -20,7 +20,7 @@ public class RegisterMediaResponseTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"media_id\":\"prodmedia_cd1yjnvg5xlm727mbbxwjo9h42\"}";
+        const string wire = "{\"media_id\":\"prodmedia_0takk14ey46ea22h7agqqmq0py\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.RegisterMediaResponse>(wire);
         var serialized = TestJson.Serialize(instance);

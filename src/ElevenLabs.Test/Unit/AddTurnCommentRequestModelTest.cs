@@ -3,7 +3,7 @@ using NUnit.Framework;
 namespace ElevenLabs.Tests;
 
 /// <summary>
-/// Round-trip coverage for <c>global::ElevenLabs.Agents.AddTurnCommentRequestModel</c>.
+/// Round-trip coverage for <c>global::ElevenLabs.AddTurnCommentRequestModel</c>.
 /// </summary>
 /// <remarks>
 /// Asserts the wire document the model was built from comes back out of it unchanged — not merely
@@ -20,17 +20,15 @@ public class AddTurnCommentRequestModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"turn_index\":5,\"comment\":\"comment\"}";
+        const string wire = "{\"turn_index\":9,\"comment\":\"comment\"}";
 
-        var instance = TestJson.Deserialize<global::ElevenLabs.Agents.AddTurnCommentRequestModel>(
-            wire
-        );
+        var instance = TestJson.Deserialize<global::ElevenLabs.AddTurnCommentRequestModel>(wire);
         var serialized = TestJson.Serialize(instance);
 
         JsonAssert.AreEquivalent(
             wire,
             serialized,
-            "global::ElevenLabs.Agents.AddTurnCommentRequestModel did not round-trip."
+            "global::ElevenLabs.AddTurnCommentRequestModel did not round-trip."
         );
     }
 }

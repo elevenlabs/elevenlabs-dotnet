@@ -20,7 +20,7 @@ public class ReceptionSetPronunciationRulesRequestTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"rules\":[{\"word\":\"dolore moll\",\"pronunciation\":\"Ut do\"}]}";
+        const string wire = "{\"rules\":[{\"word\":\"Excep\",\"pronunciation\":\"conse\"}]}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Reception.ReceptionSetPronunciationRulesRequest>(

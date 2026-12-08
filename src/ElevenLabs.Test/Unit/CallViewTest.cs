@@ -21,7 +21,7 @@ public class CallViewTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"intent_id\":\"intent_id\",\"lead_id\":\"lead_id\",\"intent_type\":\"initial\",\"cold_attempt\":10,\"status\":\"queued\",\"phone_number\":\"phone_number\",\"scheduled_time_unix\":8,\"conversation_id\":\"conversation_id\",\"outcome\":\"pending\",\"call_result\":\"answered\",\"outcome_at_unix\":8,\"decision_disposition\":\"completed\",\"collected_dynamic_variables\":{\"key\":{}},\"delivery\":{\"status\":\"pending\",\"stage\":\"queued\",\"sent_at_unix\":8,\"delivered_at_unix\":9,\"read_at_unix\":3,\"replied_at_unix\":5,\"failed_at_unix\":6,\"error_message\":\"error_message\"}}";
+            "{\"intent_id\":\"intent_id\",\"lead_id\":\"lead_id\",\"intent_type\":\"initial\",\"cold_attempt\":0,\"status\":\"queued\",\"phone_number\":\"phone_number\",\"scheduled_time_unix\":8,\"conversation_id\":\"conversation_id\",\"outcome\":\"pending\",\"call_result\":\"answered\",\"outcome_at_unix\":1,\"decision_disposition\":\"completed\",\"collected_dynamic_variables\":{\"key\":{}},\"delivery\":{\"status\":\"pending\",\"stage\":\"queued\",\"sent_at_unix\":1,\"delivered_at_unix\":2,\"read_at_unix\":9,\"replied_at_unix\":1,\"failed_at_unix\":5,\"error_message\":\"error_message\"}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.CallView>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -21,7 +21,7 @@ public class PostAgentHoldAudioResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"agent_id\":\"agent_id\",\"hold_audio\":{\"audio_path\":\"audio_path\",\"audio_url\":\"audio_url\",\"original_filename\":\"original_filename\",\"duration_secs\":7.58,\"size_bytes\":7}}";
+            "{\"agent_id\":\"agent_id\",\"hold_audio\":{\"audio_path\":\"audio_path\",\"audio_url\":\"audio_url\",\"original_filename\":\"original_filename\",\"duration_secs\":7,\"size_bytes\":7}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PostAgentHoldAudioResponseModel>(
             wire

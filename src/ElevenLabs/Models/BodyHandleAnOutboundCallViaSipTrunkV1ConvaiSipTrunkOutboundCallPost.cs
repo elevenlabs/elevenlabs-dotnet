@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -64,6 +65,10 @@ public record BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPos
 
     [JsonPropertyName("telephony_call_config")]
     public TelephonyCallConfigInput? TelephonyCallConfig { get; set; }
+
+    /// <value>Return as soon as the call is dispatched, without waiting for it to be answered. The response then carries the `conversation_id` and `sip_call_id`; busy, no-answer and errors are reported on the conversation and through the `call_initiation_failure` webhook.</value>
+    [JsonPropertyName("async")]
+    public bool? Async { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
@@ -112,6 +117,7 @@ public record BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPos
                 other.ConversationInitiationClientData
             )
             && ValueEquality.AreEqual(TelephonyCallConfig, other.TelephonyCallConfig)
+            && ValueEquality.AreEqual(Async, other.Async)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -126,6 +132,7 @@ public record BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPos
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ToNumber);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ConversationInitiationClientData);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(TelephonyCallConfig);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Async);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

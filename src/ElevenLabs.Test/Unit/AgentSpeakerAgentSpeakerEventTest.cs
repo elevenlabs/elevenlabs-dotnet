@@ -20,7 +20,7 @@ public class AgentSpeakerAgentSpeakerEventTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"voice_id\":\"voice_id\",\"event_id\":1}";
+        const string wire = "{\"voice_id\":\"voice_id\",\"event_id\":8}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AgentSpeakerAgentSpeakerEvent>(wire);
         var serialized = TestJson.Serialize(instance);

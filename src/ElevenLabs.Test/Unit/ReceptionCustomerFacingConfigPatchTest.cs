@@ -21,7 +21,7 @@ public class ReceptionCustomerFacingConfigPatchTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"additional_instructions\":\"adminim nostr\",\"tone_traits\":[\"incididunt \"],\"details_to_collect\":[\"anim est qui n\"],\"llm\":\"gpt-4o-mini\",\"reasoning_effort\":\"none\",\"disable_rag\":false,\"background_voice_detection\":true,\"turn_eagerness\":\"patient\",\"voice_id\":\"21m00Tcm4TlvDq8ikWAM\",\"language\":\"do culpa non\",\"additional_languages\":[\"consequat\"],\"first_message\":\"Hi, thanks for calling Bloom Salon! How can I help you today?\",\"first_message_mode\":\"interruptible\",\"enable_end_call_tool\":false,\"enable_skip_turn_tool\":false,\"enable_play_keypad_touch_tone_tool\":false,\"hide_caller_number_on_transfers\":false,\"record_after_transfers\":true,\"enable_secure_mode\":false,\"enable_spam_protection\":false}";
+            "{\"additional_instructions\":\"culpa\",\"tone_traits\":[\"dolor e\"],\"details_to_collect\":[\"do sunt occae\"],\"llm\":\"gpt-4o-mini\",\"reasoning_effort\":\"none\",\"disable_rag\":false,\"background_voice_detection\":true,\"turn_eagerness\":\"patient\",\"voice_id\":\"21m00Tcm4TlvDq8ikWAM\",\"language\":\"enim \",\"additional_languages\":[\"do reprehende\"],\"first_message\":\"Hi, thanks for calling Bloom Salon! How can I help you today?\",\"first_message_mode\":\"interruptible\",\"enable_end_call_tool\":false,\"enable_skip_turn_tool\":true,\"enable_play_keypad_touch_tone_tool\":false,\"hide_caller_number_on_transfers\":true,\"record_after_transfers\":false,\"enable_secure_mode\":false,\"enable_spam_protection\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ReceptionCustomerFacingConfigPatch>(
             wire

@@ -20,7 +20,7 @@ public class ReceptionGroupMembershipTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"label\":\"culpa\",\"rank\":8}";
+        const string wire = "{\"label\":\"estirure\",\"rank\":4}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ReceptionGroupMembership>(wire);
         var serialized = TestJson.Serialize(instance);

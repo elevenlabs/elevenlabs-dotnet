@@ -21,7 +21,7 @@ public class NumericUniformScoringTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"mode\":\"numeric_uniform\",\"max_score\":8,\"instructions\":\"instructions\"}";
+            "{\"mode\":\"numeric_uniform\",\"max_score\":9,\"instructions\":\"instructions\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.NumericUniformScoring>(wire);
         var serialized = TestJson.Serialize(instance);

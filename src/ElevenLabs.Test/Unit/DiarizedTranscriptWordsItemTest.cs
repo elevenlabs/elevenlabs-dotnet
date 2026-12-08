@@ -21,7 +21,7 @@ public class DiarizedTranscriptWordsItemTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"text\":\"text\",\"start\":7.64,\"end\":0.84,\"type\":\"word\",\"speaker_id\":\"speaker_id\",\"logprob\":2.82,\"characters\":[{\"text\":\"text\",\"start\":6.48,\"end\":5.39}],\"channel_index\":8}";
+            "{\"text\":\"text\",\"start\":9.72,\"end\":6.09,\"type\":\"word\",\"speaker_id\":\"speaker_id\",\"logprob\":1.39,\"characters\":[{\"text\":\"text\",\"start\":3.43,\"end\":7.38}],\"channel_index\":4}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DiarizedTranscriptWordsItem>(wire);
         var serialized = TestJson.Serialize(instance);

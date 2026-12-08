@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -51,6 +52,10 @@ public record WorkflowStartNodeModelOutput : IJsonOnDeserialized
 
     [JsonPropertyName("type")]
     public required WorkflowStartNodeModelOutputType Type { get; set; }
+
+    /// <value>Human-readable label for the node used throughout the UI.</value>
+    [JsonPropertyName("label")]
+    public string? Label { get; set; }
 
     [JsonPropertyName("position")]
     public required PositionOutput Position { get; set; }
@@ -97,6 +102,7 @@ public record WorkflowStartNodeModelOutput : IJsonOnDeserialized
         // a valid expression.
         return true
             && ValueEquality.AreEqual(Type, other.Type)
+            && ValueEquality.AreEqual(Label, other.Label)
             && ValueEquality.AreEqual(Position, other.Position)
             && ValueEquality.AreEqual(EdgeOrder, other.EdgeOrder)
             && AdditionalProperties.Equals(other.AdditionalProperties);
@@ -109,6 +115,7 @@ public record WorkflowStartNodeModelOutput : IJsonOnDeserialized
         {
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Type);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Label);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Position);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(EdgeOrder);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();

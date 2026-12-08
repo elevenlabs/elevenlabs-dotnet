@@ -21,7 +21,7 @@ public class AgentSummaryResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"agent_id\":\"agent_id\",\"name\":\"name\",\"voice_id\":\"voice_id\",\"tags\":[\"tags\"],\"created_at_unix_secs\":8,\"updated_at_unix_secs\":5,\"access_info\":{\"is_creator\":false,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"},\"last_call_time_unix_secs\":2,\"archived\":false}";
+            "{\"agent_id\":\"agent_id\",\"name\":\"name\",\"voice_id\":\"voice_id\",\"tags\":[\"tags\"],\"created_at_unix_secs\":4,\"updated_at_unix_secs\":10,\"access_info\":{\"is_creator\":true,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"},\"last_call_time_unix_secs\":6,\"archived\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AgentSummaryResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -25,6 +25,7 @@ using ElevenLabs.PronunciationDictionaries;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.Services;
 using ElevenLabs.SpeechEngine;
@@ -56,7 +57,10 @@ public partial class WorkspacesClient
     internal WorkspacesClient(global::ElevenLabs.Http.Client httpClient)
     {
         _service = new WorkspacesService(httpClient);
+        Team = new ElevenLabs.Reception.Workspaces.TeamClient(httpClient);
     }
+
+    public ElevenLabs.Reception.Workspaces.ITeamClient Team { get; }
 
     /// <summary>
     /// Sets service-level configuration for every method on this client.

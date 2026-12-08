@@ -20,7 +20,8 @@ public class ScribeRateLimitedErrorTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"message_type\":\"rate_limited\",\"error\":\"error\"}";
+        const string wire =
+            "{\"message_type\":\"rate_limited\",\"error\":\"error\",\"channel_index\":8}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ScribeRateLimitedError>(wire);
         var serialized = TestJson.Serialize(instance);

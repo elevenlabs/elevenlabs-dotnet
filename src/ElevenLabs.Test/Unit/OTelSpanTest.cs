@@ -21,7 +21,7 @@ public class OTelSpanTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"traceId\":\"traceId\",\"spanId\":\"spanId\",\"parentSpanId\":\"parentSpanId\",\"name\":\"name\",\"kind\":1,\"startTimeUnixNano\":\"startTimeUnixNano\",\"endTimeUnixNano\":\"endTimeUnixNano\",\"attributes\":[{\"key\":\"key\",\"value\":{\"key\":\"proiden\"}}],\"status\":{\"code\":4,\"message\":\"message\"}}";
+            "{\"traceId\":\"traceId\",\"spanId\":\"spanId\",\"parentSpanId\":\"parentSpanId\",\"name\":\"name\",\"kind\":9,\"startTimeUnixNano\":\"startTimeUnixNano\",\"endTimeUnixNano\":\"endTimeUnixNano\",\"attributes\":[{\"key\":\"key\",\"value\":{\"key\":\"culpa ex\"}}],\"status\":{\"code\":9,\"message\":\"message\"}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.OTelSpan>(wire);
         var serialized = TestJson.Serialize(instance);

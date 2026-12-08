@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -54,6 +55,10 @@ public record ScribeInsufficientAudioActivityError : IJsonOnDeserialized
 
     [JsonPropertyName("error")]
     public required string Error { get; set; }
+
+    /// <value>Zero-based audio channel index, present on multichannel sessions.</value>
+    [JsonPropertyName("channel_index")]
+    public int? ChannelIndex { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
@@ -94,6 +99,7 @@ public record ScribeInsufficientAudioActivityError : IJsonOnDeserialized
         return true
             && ValueEquality.AreEqual(MessageType, other.MessageType)
             && ValueEquality.AreEqual(Error, other.Error)
+            && ValueEquality.AreEqual(ChannelIndex, other.ChannelIndex)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -105,6 +111,7 @@ public record ScribeInsufficientAudioActivityError : IJsonOnDeserialized
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(MessageType);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Error);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(ChannelIndex);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

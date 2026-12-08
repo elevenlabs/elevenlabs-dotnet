@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -66,6 +67,10 @@ public record ClientToolResultItem : IJsonOnDeserialized
     /// <value>Optional category for the failure reason. When set, `is_error` is treated as true. `user_rejected` is special-cased to mark the tool as not having been called.</value>
     [JsonPropertyName("error_type")]
     public ClientToolResultItemErrorType? ErrorType { get; set; }
+
+    /// <value>Files that the tool returned, such as images, up to 5. The agent sees them with the tool result. They do not count toward the input size limit.</value>
+    [JsonPropertyName("files")]
+    public IEnumerable<FileContentPart>? Files { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
@@ -109,6 +114,7 @@ public record ClientToolResultItem : IJsonOnDeserialized
             && ValueEquality.AreEqual(Result, other.Result)
             && ValueEquality.AreEqual(IsError, other.IsError)
             && ValueEquality.AreEqual(ErrorType, other.ErrorType)
+            && ValueEquality.AreEqual(Files, other.Files)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -123,6 +129,7 @@ public record ClientToolResultItem : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Result);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(IsError);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ErrorType);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Files);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }
