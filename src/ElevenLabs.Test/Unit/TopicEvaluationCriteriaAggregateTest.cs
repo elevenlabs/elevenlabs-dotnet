@@ -21,7 +21,7 @@ public class TopicEvaluationCriteriaAggregateTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"criteria_id\":\"criteria_id\",\"success_count\":5,\"failure_count\":7,\"unknown_count\":10}";
+            "{\"criteria_id\":\"criteria_id\",\"success_count\":1,\"failure_count\":2,\"unknown_count\":6}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TopicEvaluationCriteriaAggregate>(
             wire

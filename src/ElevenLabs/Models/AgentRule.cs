@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -68,6 +69,10 @@ public record AgentRule : IJsonOnDeserialized
     [JsonPropertyName("created_at_unix")]
     public int? CreatedAtUnix { get; set; }
 
+    /// <value>When the rule was last edited, as a Unix timestamp in seconds; unset until its first edit.</value>
+    [JsonPropertyName("updated_at_unix")]
+    public int? UpdatedAtUnix { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -110,6 +115,7 @@ public record AgentRule : IJsonOnDeserialized
             && ValueEquality.AreEqual(Priority, other.Priority)
             && ValueEquality.AreEqual(Id, other.Id)
             && ValueEquality.AreEqual(CreatedAtUnix, other.CreatedAtUnix)
+            && ValueEquality.AreEqual(UpdatedAtUnix, other.UpdatedAtUnix)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -124,6 +130,7 @@ public record AgentRule : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Priority);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Id);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CreatedAtUnix);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(UpdatedAtUnix);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

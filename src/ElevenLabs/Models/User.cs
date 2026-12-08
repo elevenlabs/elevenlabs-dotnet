@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -83,6 +84,14 @@ public record User : IJsonOnDeserialized
     /// <value>First name of the user.</value>
     [JsonPropertyName("first_name")]
     public string? FirstName { get; set; }
+
+    /// <value>Email address of the user.</value>
+    [JsonPropertyName("email")]
+    public required string Email { get; set; }
+
+    /// <value>URL of the photo from the user's sign-in provider, such as Google. Null unless requested with `include_picture`, and when there is none or it can't be read.</value>
+    [JsonPropertyName("picture")]
+    public string? Picture { get; set; }
 
     /// <value>Whether the user's API key is hashed.</value>
     [JsonPropertyName("is_api_key_hashed")]
@@ -160,6 +169,8 @@ public record User : IJsonOnDeserialized
             )
             && ValueEquality.AreEqual(ShowComplianceTerms, other.ShowComplianceTerms)
             && ValueEquality.AreEqual(FirstName, other.FirstName)
+            && ValueEquality.AreEqual(Email, other.Email)
+            && ValueEquality.AreEqual(Picture, other.Picture)
             && ValueEquality.AreEqual(IsApiKeyHashed, other.IsApiKeyHashed)
             && ValueEquality.AreEqual(XiApiKeyPreview, other.XiApiKeyPreview)
             && ValueEquality.AreEqual(ReferralLinkCode, other.ReferralLinkCode)
@@ -187,6 +198,8 @@ public record User : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(IsOnboardingChecklistCompleted);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ShowComplianceTerms);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(FirstName);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Email);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Picture);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(IsApiKeyHashed);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(XiApiKeyPreview);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ReferralLinkCode);

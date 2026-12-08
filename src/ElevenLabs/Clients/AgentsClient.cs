@@ -26,6 +26,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.Services;
 using ElevenLabs.SpeechEngine;
@@ -72,6 +73,7 @@ public partial class AgentsClient
         LlmUsage = new LlmUsageClient(httpClient);
         Tests = new TestsClient(httpClient);
         Users = new UsersClient(httpClient);
+        Issues = new IssuesClient(httpClient);
         TriageTickets = new TriageTicketsClient(httpClient);
         PhoneNumbers = new ElevenLabs.Agents.PhoneNumbersClient(httpClient);
         Llm = new LlmClient(httpClient);
@@ -110,6 +112,7 @@ public partial class AgentsClient
     public ILlmUsageClient LlmUsage { get; }
     public ITestsClient Tests { get; }
     public IUsersClient Users { get; }
+    public IIssuesClient Issues { get; }
     public ITriageTicketsClient TriageTickets { get; }
     public ElevenLabs.Agents.IPhoneNumbersClient PhoneNumbers { get; }
     public ILlmClient Llm { get; }

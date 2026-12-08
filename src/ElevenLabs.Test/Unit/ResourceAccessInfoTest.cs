@@ -21,7 +21,7 @@ public class ResourceAccessInfoTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"is_creator\":false,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"}";
+            "{\"is_creator\":true,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResourceAccessInfo>(wire);
         var serialized = TestJson.Serialize(instance);

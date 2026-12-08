@@ -21,7 +21,7 @@ public class BatchSuccessResponseModelAnalysisItemAttachmentResultData_Test
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"status\":\"success\",\"data\":{\"agent_id\":\"agent_id\",\"branch_id\":\"branch_id\",\"action\":\"attach\",\"changed\":true}}";
+            "{\"status\":\"success\",\"data\":{\"agent_id\":\"agent_id\",\"branch_id\":\"branch_id\",\"action\":\"attach\",\"changed\":false}}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.BatchSuccessResponseModelAnalysisItemAttachmentResultData_>(

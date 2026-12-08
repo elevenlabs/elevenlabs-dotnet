@@ -21,7 +21,7 @@ public class AudioResponseAudioEventTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"audio_base_64\":\"audio_base_64\",\"event_id\":9,\"alignment\":{\"chars\":[\"chars\"],\"char_start_times_ms\":[1],\"char_durations_ms\":[4]},\"is_final\":true}";
+            "{\"audio_base_64\":\"audio_base_64\",\"event_id\":6,\"alignment\":{\"chars\":[\"chars\"],\"char_start_times_ms\":[2],\"char_durations_ms\":[8]},\"is_final\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AudioResponseAudioEvent>(wire);
         var serialized = TestJson.Serialize(instance);

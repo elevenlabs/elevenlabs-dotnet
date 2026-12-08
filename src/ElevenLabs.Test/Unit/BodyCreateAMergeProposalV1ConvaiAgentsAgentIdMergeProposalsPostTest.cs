@@ -21,7 +21,7 @@ public class BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPostTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"source_branch_id\":\"source_branch_id\",\"target_branch_id\":\"target_branch_id\",\"title\":\"title\",\"description\":\"description\",\"requested_reviewer_user_ids\":[\"requested_reviewer_user_ids\"],\"triage_ticket_id\":\"triage_ticket_id\"}";
+            "{\"source_branch_id\":\"source_branch_id\",\"target_branch_id\":\"target_branch_id\",\"title\":\"title\",\"description\":\"description\",\"requested_reviewer_user_ids\":[\"requested_reviewer_user_ids\"],\"issue_id\":\"issue_id\",\"triage_ticket_id\":\"triage_ticket_id\"}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Agents.BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost>(

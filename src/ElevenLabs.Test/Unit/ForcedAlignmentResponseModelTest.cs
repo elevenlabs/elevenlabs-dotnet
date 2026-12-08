@@ -21,7 +21,7 @@ public class ForcedAlignmentResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"characters\":[{\"text\":\"text\",\"start\":5.6,\"end\":2.55}],\"words\":[{\"text\":\"text\",\"start\":0.43,\"end\":3.01,\"loss\":4.99}],\"loss\":7.29}";
+            "{\"characters\":[{\"text\":\"text\",\"start\":2.97,\"end\":9.63}],\"words\":[{\"text\":\"text\",\"start\":6.19,\"end\":6.64,\"loss\":5.1}],\"loss\":5.19}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ForcedAlignmentResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

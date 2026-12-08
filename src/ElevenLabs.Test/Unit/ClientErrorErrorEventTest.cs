@@ -20,7 +20,7 @@ public class ClientErrorErrorEventTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"code\":10,\"error_name\":\"error_name\",\"message\":\"message\"}";
+        const string wire = "{\"code\":7,\"error_name\":\"error_name\",\"message\":\"message\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ClientErrorErrorEvent>(wire);
         var serialized = TestJson.Serialize(instance);

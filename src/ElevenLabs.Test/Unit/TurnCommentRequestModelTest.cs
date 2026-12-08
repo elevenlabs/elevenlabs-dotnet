@@ -20,7 +20,7 @@ public class TurnCommentRequestModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"turn_index\":2,\"comment\":\"comment\"}";
+        const string wire = "{\"turn_index\":7,\"comment\":\"comment\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TurnCommentRequestModel>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -423,6 +423,10 @@ Text To Voice Preview Streaming
 
 Get user
 
+**Parameters:**
+
+- `includePicture`
+
 ## SubscriptionService
 
 ### `GetAsync`
@@ -1536,6 +1540,16 @@ Search user group
 
 - `name` (required)
 
+### `UpdateUsageLimitAsync`
+
+`PUT /v1/workspace/groups/{group_id}/usage-limit`
+
+Update Billing Group Usage Limit
+
+**Parameters:**
+
+- `groupId` (required)
+
 ## MembersService
 
 ### `RemoveAsync`
@@ -1569,6 +1583,16 @@ Get Workspace Members
 `POST /v1/workspace/members`
 
 Update member
+
+### `GetUsageLimitAsync`
+
+`GET /v1/workspace/members/{user_id}/usage-limit`
+
+Get Member Usage Limit
+
+**Parameters:**
+
+- `userId` (required)
 
 ### `UpdateUsageLimitAsync`
 
@@ -1735,80 +1759,6 @@ Redeliver Webhook Delivery
 
 - `webhookId` (required)
 - `deliveryId` (required)
-
-## MusicService
-
-### `VideoToMusicAsync`
-
-`POST /v1/music/video-to-music`
-
-Video To Music
-
-**Parameters:**
-
-- `outputFormat`
-- `enableLogging`
-
-### `ComposeAsync`
-
-`POST /v1/music`
-
-Compose Music
-
-**Parameters:**
-
-- `outputFormat`
-- `enableLogging`
-
-### `ComposeDetailedAsync`
-
-`POST /v1/music/detailed`
-
-Compose Music With A Detailed Response
-
-**Parameters:**
-
-- `outputFormat`
-- `enableLogging`
-
-### `ComposeDetailedStreamAsync`
-
-`POST /v1/music/detailed/stream`
-
-Stream Composed Music With A Detailed Response
-
-**Parameters:**
-
-- `outputFormat`
-- `enableLogging`
-
-### `StreamAsync`
-
-`POST /v1/music/stream`
-
-Stream Composed Music
-
-**Parameters:**
-
-- `outputFormat`
-- `enableLogging`
-
-### `UploadAsync`
-
-`POST /v1/music/upload`
-
-Upload Music
-
-### `SeparateStemsAsync`
-
-`POST /v1/music/stem-separation`
-
-Stem Separation
-
-**Parameters:**
-
-- `outputFormat`
-- `enableLogging`
 
 ## SpeechToTextService
 
@@ -2757,13 +2707,13 @@ Update Ticket Tag
 
 - `tagId` (required)
 
-## TriageTicketsService
+## IssuesService
 
 ### `ListAsync`
 
-`GET /v1/convai/agents/{agent_id}/triage-tickets`
+`GET /v1/convai/agents/{agent_id}/issues`
 
-List Agent Conversation Tickets
+List Agent Issues
 
 **Parameters:**
 
@@ -2777,6 +2727,141 @@ List Agent Conversation Tickets
 - `ownerUserId`
 - `assigneeUserId`
 - `label`
+- `mergedIntoIssueId`
+- `mergedIntoTicketId`
+- `search`
+- `cursor`
+
+### `CreateManualAsync`
+
+`POST /v1/convai/agents/{agent_id}/issues`
+
+Create Manual Agent Issue
+
+**Parameters:**
+
+- `agentId` (required)
+
+### `ListForWorkspaceAsync`
+
+`GET /v1/convai/issues`
+
+List Workspace Agent Issues
+
+**Parameters:**
+
+- `pageSize`
+- `agentId`
+- `conversationId`
+- `status`
+- `sources`
+- `priorities`
+- `sortBy`
+- `ownerUserId`
+- `assigneeUserId`
+- `label`
+- `mergedIntoIssueId`
+- `mergedIntoTicketId`
+- `search`
+- `cursor`
+
+### `CreateAsync`
+
+`POST /v1/convai/issues`
+
+Create Agent Issue
+
+### `ListAssignableUsersAsync`
+
+`GET /v1/convai/agents/{agent_id}/issues/assignable-users`
+
+Get Agent Issue Assignable Users
+
+**Parameters:**
+
+- `agentId` (required)
+
+### `GetAsync`
+
+`GET /v1/convai/issues/{issue_id}`
+
+Get Agent Issue
+
+**Parameters:**
+
+- `issueId` (required)
+
+### `UpdateAsync`
+
+`PATCH /v1/convai/issues/{issue_id}`
+
+Update Agent Issue
+
+**Parameters:**
+
+- `issueId` (required)
+
+### `DeleteAsync`
+
+`DELETE /v1/convai/issues/{issue_id}`
+
+Delete Agent Issue
+
+**Parameters:**
+
+- `issueId` (required)
+
+### `AddCommentAsync`
+
+`POST /v1/convai/issues/{issue_id}/comments`
+
+Add Comment To Agent Issue
+
+**Parameters:**
+
+- `issueId` (required)
+
+### `MergeAsync`
+
+`POST /v1/convai/issues/{issue_id}/merge`
+
+Merge Agent Issues
+
+**Parameters:**
+
+- `issueId` (required)
+
+### `AddTurnCommentAsync`
+
+`POST /v1/convai/issues/{issue_id}/turn-comments`
+
+Add Turn Comment To Agent Issue
+
+**Parameters:**
+
+- `issueId` (required)
+
+## TriageTicketsService
+
+### `ListAsync`
+
+`GET /v1/convai/agents/{agent_id}/triage-tickets`
+
+List Agent Issues (Deprecated)
+
+**Parameters:**
+
+- `agentId` (required)
+- `pageSize`
+- `conversationId`
+- `status`
+- `sources`
+- `priorities`
+- `sortBy`
+- `ownerUserId`
+- `assigneeUserId`
+- `label`
+- `mergedIntoIssueId`
 - `mergedIntoTicketId`
 - `search`
 - `cursor`
@@ -2785,7 +2870,7 @@ List Agent Conversation Tickets
 
 `POST /v1/convai/agents/{agent_id}/triage-tickets`
 
-Create Manual Agent Ticket
+Create Manual Agent Issue (Deprecated)
 
 **Parameters:**
 
@@ -2795,12 +2880,13 @@ Create Manual Agent Ticket
 
 `GET /v1/convai/triage-tickets`
 
-List Workspace Conversation Tickets
+List Workspace Agent Issues (Deprecated)
 
 **Parameters:**
 
 - `pageSize`
 - `agentId`
+- `conversationId`
 - `status`
 - `sources`
 - `priorities`
@@ -2808,6 +2894,7 @@ List Workspace Conversation Tickets
 - `ownerUserId`
 - `assigneeUserId`
 - `label`
+- `mergedIntoIssueId`
 - `mergedIntoTicketId`
 - `search`
 - `cursor`
@@ -2816,13 +2903,13 @@ List Workspace Conversation Tickets
 
 `POST /v1/convai/triage-tickets`
 
-Create Agent Conversation Ticket
+Create Agent Issue (Deprecated)
 
 ### `ListAssignableUsersAsync`
 
 `GET /v1/convai/agents/{agent_id}/triage-tickets/assignable-users`
 
-Get Agent Conversation Ticket Assignable Users
+Get Agent Issue Assignable Users (Deprecated)
 
 **Parameters:**
 
@@ -2832,7 +2919,7 @@ Get Agent Conversation Ticket Assignable Users
 
 `GET /v1/convai/triage-tickets/{agentqa_ticket_id}`
 
-Get Agent Conversation Ticket
+Get Agent Issue (Deprecated)
 
 **Parameters:**
 
@@ -2842,7 +2929,7 @@ Get Agent Conversation Ticket
 
 `PATCH /v1/convai/triage-tickets/{agentqa_ticket_id}`
 
-Update Agent Conversation Ticket
+Update Agent Issue (Deprecated)
 
 **Parameters:**
 
@@ -2852,7 +2939,7 @@ Update Agent Conversation Ticket
 
 `DELETE /v1/convai/triage-tickets/{agentqa_ticket_id}`
 
-Delete Agent Conversation Ticket
+Delete Agent Issue (Deprecated)
 
 **Parameters:**
 
@@ -2862,7 +2949,7 @@ Delete Agent Conversation Ticket
 
 `POST /v1/convai/triage-tickets/{agentqa_ticket_id}/comments`
 
-Add Comment To Agent Conversation Ticket
+Add Comment To Agent Issue (Deprecated)
 
 **Parameters:**
 
@@ -2872,7 +2959,7 @@ Add Comment To Agent Conversation Ticket
 
 `POST /v1/convai/triage-tickets/{agentqa_ticket_id}/merge`
 
-Merge Agent Conversation Tickets
+Merge Agent Issues (Deprecated)
 
 **Parameters:**
 
@@ -2882,7 +2969,7 @@ Merge Agent Conversation Tickets
 
 `POST /v1/convai/triage-tickets/{agentqa_ticket_id}/turn-comments`
 
-Add Turn Comment To Agent Conversation Ticket
+Add Turn Comment To Agent Issue (Deprecated)
 
 **Parameters:**
 
@@ -4829,6 +4916,80 @@ Clear Realtime Conversation Group
 
 Create Realtime Client Secret
 
+## MusicService
+
+### `VideoToMusicAsync`
+
+`POST /v1/music/video-to-music`
+
+Video To Music
+
+**Parameters:**
+
+- `outputFormat`
+- `enableLogging`
+
+### `ComposeAsync`
+
+`POST /v1/music`
+
+Compose Music
+
+**Parameters:**
+
+- `outputFormat`
+- `enableLogging`
+
+### `ComposeDetailedAsync`
+
+`POST /v1/music/detailed`
+
+Compose Music With A Detailed Response
+
+**Parameters:**
+
+- `outputFormat`
+- `enableLogging`
+
+### `ComposeDetailedStreamAsync`
+
+`POST /v1/music/detailed/stream`
+
+Stream Composed Music With A Detailed Response
+
+**Parameters:**
+
+- `outputFormat`
+- `enableLogging`
+
+### `StreamAsync`
+
+`POST /v1/music/stream`
+
+Stream Composed Music
+
+**Parameters:**
+
+- `outputFormat`
+- `enableLogging`
+
+### `UploadAsync`
+
+`POST /v1/music/upload`
+
+Upload Music
+
+### `SeparateStemsAsync`
+
+`POST /v1/music/stem-separation`
+
+Stem Separation
+
+**Parameters:**
+
+- `outputFormat`
+- `enableLogging`
+
 ## CompositionPlanService
 
 ### `CreateAsync`
@@ -5787,6 +5948,59 @@ Complete Reseller Workspace Onboarding
 
 - `workspaceId` (required)
 
+## TeamService
+
+### `GetAsync`
+
+`GET /v1/reception/reseller/workspaces/{workspace_id}/team`
+
+Get Reseller Workspace Team
+
+**Parameters:**
+
+- `workspaceId` (required)
+
+### `InviteAsync`
+
+`POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites`
+
+Invite Reseller Workspace Member
+
+**Parameters:**
+
+- `workspaceId` (required)
+
+### `ResendInviteAsync`
+
+`POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/resend`
+
+Resend Reseller Workspace Invite
+
+**Parameters:**
+
+- `workspaceId` (required)
+
+### `RevokeInviteAsync`
+
+`POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/revoke`
+
+Revoke Reseller Workspace Invite
+
+**Parameters:**
+
+- `workspaceId` (required)
+
+### `RemoveMemberAsync`
+
+`DELETE /v1/reception/reseller/workspaces/{workspace_id}/team/members/{user_id}`
+
+Remove Reseller Workspace Member
+
+**Parameters:**
+
+- `workspaceId` (required)
+- `userId` (required)
+
 ## SubscriptionsService
 
 ### `AssignAsync`
@@ -5847,6 +6061,52 @@ Cancel Reseller Pending Downgrade
 
 List Reseller Tiers
 
+## EmailBrandingService
+
+### `GetAsync`
+
+`GET /v1/reception/reseller/email-branding`
+
+Get Reseller Email Branding
+
+### `UpdateAsync`
+
+`PUT /v1/reception/reseller/email-branding`
+
+Update Reseller Email Branding
+
+## WelcomeEmailService
+
+### `GetAsync`
+
+`GET /v1/reception/reseller/welcome-email`
+
+Get Reseller Welcome Email
+
+**Parameters:**
+
+- `language`
+
+### `UpdateAsync`
+
+`PUT /v1/reception/reseller/welcome-email`
+
+Update Reseller Welcome Email
+
+**Parameters:**
+
+- `language`
+
+### `ResetAsync`
+
+`POST /v1/reception/reseller/welcome-email/reset`
+
+Reset Reseller Welcome Email
+
+**Parameters:**
+
+- `language`
+
 ## BillingService
 
 ### `ListInvoicesAsync`
@@ -5875,3 +6135,32 @@ Get Reseller Invoice
 `GET /v1/reception/reseller/billing/upcoming`
 
 List Reseller Upcoming Payments
+
+## BulkOperationsService
+
+### `ListAsync`
+
+`GET /v1/reception/reseller/bulk-operations`
+
+List Reseller Bulk Operations
+
+**Parameters:**
+
+- `cursor`
+- `pageSize`
+
+### `CreateAsync`
+
+`POST /v1/reception/reseller/bulk-operations`
+
+Create Reseller Bulk Operation
+
+### `GetAsync`
+
+`GET /v1/reception/reseller/bulk-operations/{batch_id}`
+
+Get Reseller Bulk Operation
+
+**Parameters:**
+
+- `batchId` (required)

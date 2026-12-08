@@ -21,7 +21,7 @@ public class ReceptionUpdateAssetRequestPatchTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"groups\":[{\"label\":\"culpa\",\"rank\":8}],\"ungrouped_rank\":2,\"name\":\"nulla s\",\"description\":\"ipsum cillum\",\"is_active\":true,\"available_hours\":{\"hours\":{\"key\":[{\"start_hour\":9,\"start_minute\":4,\"end_hour\":17,\"end_minute\":30}]},\"timezone\":\"timezone\"},\"photo_url\":\"https://male-coal.com/\",\"location_id\":\"location_id\",\"customer_facing_name\":\"officia\"}";
+            "{\"groups\":[{\"label\":\"estirure\",\"rank\":4}],\"ungrouped_rank\":0,\"name\":\"veniam ea\",\"description\":\"ullam\",\"is_active\":false,\"available_hours\":{\"hours\":{\"key\":[{\"start_hour\":9,\"start_minute\":7,\"end_hour\":17,\"end_minute\":30}]},\"timezone\":\"timezone\"},\"photo_url\":\"https://male-coal.com/\",\"location_id\":\"location_id\",\"customer_facing_name\":\"consequa\"}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Reception.ReceptionUpdateAssetRequestPatch>(

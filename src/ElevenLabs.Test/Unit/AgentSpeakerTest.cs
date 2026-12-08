@@ -21,7 +21,7 @@ public class AgentSpeakerTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"agent_speaker_event\":{\"voice_id\":\"voice_id\",\"event_id\":1},\"type\":\"agent_speaker\"}";
+            "{\"agent_speaker_event\":{\"voice_id\":\"voice_id\",\"event_id\":8},\"type\":\"agent_speaker\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AgentSpeaker>(wire);
         var serialized = TestJson.Serialize(instance);

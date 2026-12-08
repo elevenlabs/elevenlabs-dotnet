@@ -20,7 +20,7 @@ public class MetricRecordTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"elapsed_time\":9.52}";
+        const string wire = "{\"elapsed_time\":1.58}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.MetricRecord>(wire);
         var serialized = TestJson.Serialize(instance);

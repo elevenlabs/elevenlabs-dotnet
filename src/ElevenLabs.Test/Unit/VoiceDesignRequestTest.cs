@@ -21,7 +21,7 @@ public class VoiceDesignRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"voice_description\":\"A sassy squeaky mouse\",\"text\":\"sunt ea quismagna commodo incididunt cupidatat veliteu ea nisiUt in tempor pariatur consequatUt dolore voluptate\",\"auto_generate_text\":true,\"loudness\":0.5,\"quality\":0.9,\"seed\":233651207,\"guidance_scale\":5,\"should_enhance\":true}";
+            "{\"voice_description\":\"A sassy squeaky mouse\",\"text\":\"suntDuis anim ea velit eiusmodpariatur adenim anim Excepteur Utdolore do Lorem mollit veniampariatur consequat qui est aute\",\"auto_generate_text\":true,\"loudness\":0.5,\"quality\":0.9,\"seed\":2087624531,\"guidance_scale\":5,\"should_enhance\":true}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.VoiceDesignRequest>(wire);
         var serialized = TestJson.Serialize(instance);

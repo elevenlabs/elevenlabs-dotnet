@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -58,6 +59,10 @@ public record ConvAiWebhooks : IJsonOnDeserialized
 
     [JsonPropertyName("transcript_format")]
     public WebhookTranscriptFormat? TranscriptFormat { get; set; }
+
+    /// <value>When the transcript format is OpenTelemetry, send the webhook envelope around the OTLP export. Set false to POST the export itself. Stored as true for every other transcript format.</value>
+    [JsonPropertyName("include_envelope")]
+    public bool? IncludeEnvelope { get; set; }
 
     /// <value>When true, JSON post-call transcription webhooks omit the turn-by-turn transcript. Analysis, metadata, and other conversation fields are still sent. Ignored for OpenTelemetry transcript format.</value>
     [JsonPropertyName("exclude_transcript")]
@@ -107,6 +112,7 @@ public record ConvAiWebhooks : IJsonOnDeserialized
             && ValueEquality.AreEqual(PostCallWebhookId, other.PostCallWebhookId)
             && ValueEquality.AreEqual(Events, other.Events)
             && ValueEquality.AreEqual(TranscriptFormat, other.TranscriptFormat)
+            && ValueEquality.AreEqual(IncludeEnvelope, other.IncludeEnvelope)
             && ValueEquality.AreEqual(ExcludeTranscript, other.ExcludeTranscript)
             && ValueEquality.AreEqual(SendAudio, other.SendAudio)
             && AdditionalProperties.Equals(other.AdditionalProperties);
@@ -121,6 +127,7 @@ public record ConvAiWebhooks : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(PostCallWebhookId);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Events);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(TranscriptFormat);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(IncludeEnvelope);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ExcludeTranscript);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SendAudio);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();

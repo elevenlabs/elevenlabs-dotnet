@@ -19,6 +19,15 @@ public record SmbToolConfigParams
     }
 
     /// <summary>
+    /// Create an instance of SmbToolConfigParams with <see cref="SmbToolConfigParams.AnswerKnowledgeGap"/>.
+    /// </summary>
+    public SmbToolConfigParams(SmbToolConfigParams.AnswerKnowledgeGap value)
+    {
+        SmbToolType = "answer_knowledge_gap";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Create an instance of SmbToolConfigParams with <see cref="SmbToolConfigParams.CancelCalendarEvent"/>.
     /// </summary>
     public SmbToolConfigParams(SmbToolConfigParams.CancelCalendarEvent value)
@@ -388,6 +397,15 @@ public record SmbToolConfigParams
     }
 
     /// <summary>
+    /// Create an instance of SmbToolConfigParams with <see cref="SmbToolConfigParams.GetConversationDetails"/>.
+    /// </summary>
+    public SmbToolConfigParams(SmbToolConfigParams.GetConversationDetails value)
+    {
+        SmbToolType = "get_conversation_details";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Create an instance of SmbToolConfigParams with <see cref="SmbToolConfigParams.GetOrderByConfirmationNumber"/>.
     /// </summary>
     public SmbToolConfigParams(SmbToolConfigParams.GetOrderByConfirmationNumber value)
@@ -514,11 +532,29 @@ public record SmbToolConfigParams
     }
 
     /// <summary>
+    /// Create an instance of SmbToolConfigParams with <see cref="SmbToolConfigParams.ListKnowledgeGaps"/>.
+    /// </summary>
+    public SmbToolConfigParams(SmbToolConfigParams.ListKnowledgeGaps value)
+    {
+        SmbToolType = "list_knowledge_gaps";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Create an instance of SmbToolConfigParams with <see cref="SmbToolConfigParams.ListLocations"/>.
     /// </summary>
     public SmbToolConfigParams(SmbToolConfigParams.ListLocations value)
     {
         SmbToolType = "list_locations";
+        Value = value.Value;
+    }
+
+    /// <summary>
+    /// Create an instance of SmbToolConfigParams with <see cref="SmbToolConfigParams.ListNewActivity"/>.
+    /// </summary>
+    public SmbToolConfigParams(SmbToolConfigParams.ListNewActivity value)
+    {
+        SmbToolType = "list_new_activity";
         Value = value.Value;
     }
 
@@ -555,6 +591,15 @@ public record SmbToolConfigParams
     public SmbToolConfigParams(SmbToolConfigParams.ListTransferRules value)
     {
         SmbToolType = "list_transfer_rules";
+        Value = value.Value;
+    }
+
+    /// <summary>
+    /// Create an instance of SmbToolConfigParams with <see cref="SmbToolConfigParams.MarkActivityRead"/>.
+    /// </summary>
+    public SmbToolConfigParams(SmbToolConfigParams.MarkActivityRead value)
+    {
+        SmbToolType = "mark_activity_read";
         Value = value.Value;
     }
 
@@ -894,6 +939,11 @@ public record SmbToolConfigParams
     public object? Value { get; internal set; }
 
     /// <summary>
+    /// Returns true if <see cref="SmbToolType"/> is "answer_knowledge_gap"
+    /// </summary>
+    public bool IsAnswerKnowledgeGap => SmbToolType == "answer_knowledge_gap";
+
+    /// <summary>
     /// Returns true if <see cref="SmbToolType"/> is "cancel_calendar_event"
     /// </summary>
     public bool IsCancelCalendarEvent => SmbToolType == "cancel_calendar_event";
@@ -1101,6 +1151,11 @@ public record SmbToolConfigParams
     public bool IsGetClientOrders => SmbToolType == "get_client_orders";
 
     /// <summary>
+    /// Returns true if <see cref="SmbToolType"/> is "get_conversation_details"
+    /// </summary>
+    public bool IsGetConversationDetails => SmbToolType == "get_conversation_details";
+
+    /// <summary>
     /// Returns true if <see cref="SmbToolType"/> is "get_order_by_confirmation_number"
     /// </summary>
     public bool IsGetOrderByConfirmationNumber => SmbToolType == "get_order_by_confirmation_number";
@@ -1171,9 +1226,19 @@ public record SmbToolConfigParams
     public bool IsListHolidays => SmbToolType == "list_holidays";
 
     /// <summary>
+    /// Returns true if <see cref="SmbToolType"/> is "list_knowledge_gaps"
+    /// </summary>
+    public bool IsListKnowledgeGaps => SmbToolType == "list_knowledge_gaps";
+
+    /// <summary>
     /// Returns true if <see cref="SmbToolType"/> is "list_locations"
     /// </summary>
     public bool IsListLocations => SmbToolType == "list_locations";
+
+    /// <summary>
+    /// Returns true if <see cref="SmbToolType"/> is "list_new_activity"
+    /// </summary>
+    public bool IsListNewActivity => SmbToolType == "list_new_activity";
 
     /// <summary>
     /// Returns true if <see cref="SmbToolType"/> is "list_products"
@@ -1194,6 +1259,11 @@ public record SmbToolConfigParams
     /// Returns true if <see cref="SmbToolType"/> is "list_transfer_rules"
     /// </summary>
     public bool IsListTransferRules => SmbToolType == "list_transfer_rules";
+
+    /// <summary>
+    /// Returns true if <see cref="SmbToolType"/> is "mark_activity_read"
+    /// </summary>
+    public bool IsMarkActivityRead => SmbToolType == "mark_activity_read";
 
     /// <summary>
     /// Returns true if <see cref="SmbToolType"/> is "opt_in_sms_reminder"
@@ -1374,6 +1444,17 @@ public record SmbToolConfigParams
     /// Returns true if <see cref="SmbToolType"/> is "validate_user_verification_code"
     /// </summary>
     public bool IsValidateUserVerificationCode => SmbToolType == "validate_user_verification_code";
+
+    /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.AnswerKnowledgeGapParams"/> if <see cref="SmbToolType"/> is 'answer_knowledge_gap', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="SmbToolType"/> is not 'answer_knowledge_gap'.</exception>
+    public global::ElevenLabs.AnswerKnowledgeGapParams AsAnswerKnowledgeGap() =>
+        IsAnswerKnowledgeGap
+            ? (global::ElevenLabs.AnswerKnowledgeGapParams)Value!
+            : throw new global::System.Exception(
+                "SmbToolConfigParams.SmbToolType is not 'answer_knowledge_gap'"
+            );
 
     /// <summary>
     /// Returns the value as a <see cref="global::ElevenLabs.CancelCalendarEventParams"/> if <see cref="SmbToolType"/> is 'cancel_calendar_event', otherwise throws an exception.
@@ -1827,6 +1908,17 @@ public record SmbToolConfigParams
             );
 
     /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.GetConversationDetailsParams"/> if <see cref="SmbToolType"/> is 'get_conversation_details', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="SmbToolType"/> is not 'get_conversation_details'.</exception>
+    public global::ElevenLabs.GetConversationDetailsParams AsGetConversationDetails() =>
+        IsGetConversationDetails
+            ? (global::ElevenLabs.GetConversationDetailsParams)Value!
+            : throw new global::System.Exception(
+                "SmbToolConfigParams.SmbToolType is not 'get_conversation_details'"
+            );
+
+    /// <summary>
     /// Returns the value as a <see cref="global::ElevenLabs.GetOrderByConfirmationNumberParams"/> if <see cref="SmbToolType"/> is 'get_order_by_confirmation_number', otherwise throws an exception.
     /// </summary>
     /// <exception cref="Exception">Thrown when <see cref="SmbToolType"/> is not 'get_order_by_confirmation_number'.</exception>
@@ -1981,6 +2073,17 @@ public record SmbToolConfigParams
             );
 
     /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.ListKnowledgeGapsParams"/> if <see cref="SmbToolType"/> is 'list_knowledge_gaps', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="SmbToolType"/> is not 'list_knowledge_gaps'.</exception>
+    public global::ElevenLabs.ListKnowledgeGapsParams AsListKnowledgeGaps() =>
+        IsListKnowledgeGaps
+            ? (global::ElevenLabs.ListKnowledgeGapsParams)Value!
+            : throw new global::System.Exception(
+                "SmbToolConfigParams.SmbToolType is not 'list_knowledge_gaps'"
+            );
+
+    /// <summary>
     /// Returns the value as a <see cref="global::ElevenLabs.ListLocationsParams"/> if <see cref="SmbToolType"/> is 'list_locations', otherwise throws an exception.
     /// </summary>
     /// <exception cref="Exception">Thrown when <see cref="SmbToolType"/> is not 'list_locations'.</exception>
@@ -1989,6 +2092,17 @@ public record SmbToolConfigParams
             ? (global::ElevenLabs.ListLocationsParams)Value!
             : throw new global::System.Exception(
                 "SmbToolConfigParams.SmbToolType is not 'list_locations'"
+            );
+
+    /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.ListNewActivityParams"/> if <see cref="SmbToolType"/> is 'list_new_activity', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="SmbToolType"/> is not 'list_new_activity'.</exception>
+    public global::ElevenLabs.ListNewActivityParams AsListNewActivity() =>
+        IsListNewActivity
+            ? (global::ElevenLabs.ListNewActivityParams)Value!
+            : throw new global::System.Exception(
+                "SmbToolConfigParams.SmbToolType is not 'list_new_activity'"
             );
 
     /// <summary>
@@ -2033,6 +2147,17 @@ public record SmbToolConfigParams
             ? (global::ElevenLabs.ListTransferRulesParams)Value!
             : throw new global::System.Exception(
                 "SmbToolConfigParams.SmbToolType is not 'list_transfer_rules'"
+            );
+
+    /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.MarkActivityReadParams"/> if <see cref="SmbToolType"/> is 'mark_activity_read', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="SmbToolType"/> is not 'mark_activity_read'.</exception>
+    public global::ElevenLabs.MarkActivityReadParams AsMarkActivityRead() =>
+        IsMarkActivityRead
+            ? (global::ElevenLabs.MarkActivityReadParams)Value!
+            : throw new global::System.Exception(
+                "SmbToolConfigParams.SmbToolType is not 'mark_activity_read'"
             );
 
     /// <summary>
@@ -2432,6 +2557,7 @@ public record SmbToolConfigParams
             );
 
     public T Match<T>(
+        Func<global::ElevenLabs.AnswerKnowledgeGapParams, T> onAnswerKnowledgeGap,
         Func<global::ElevenLabs.CancelCalendarEventParams, T> onCancelCalendarEvent,
         Func<global::ElevenLabs.CancelGroupSessionForAllParams, T> onCancelGroupSessionForAll,
         Func<
@@ -2479,6 +2605,7 @@ public record SmbToolConfigParams
         Func<global::ElevenLabs.GetClientAppointmentsParams, T> onGetClientAppointments,
         Func<global::ElevenLabs.GetClientByPhoneParams, T> onGetClientByPhone,
         Func<global::ElevenLabs.GetClientOrdersParams, T> onGetClientOrders,
+        Func<global::ElevenLabs.GetConversationDetailsParams, T> onGetConversationDetails,
         Func<
             global::ElevenLabs.GetOrderByConfirmationNumberParams,
             T
@@ -2496,11 +2623,14 @@ public record SmbToolConfigParams
         Func<global::ElevenLabs.ListCustomerFacingAgentsParams, T> onListCustomerFacingAgents,
         Func<global::ElevenLabs.ListGroupSessionsParams, T> onListGroupSessions,
         Func<global::ElevenLabs.ListHolidaysParams, T> onListHolidays,
+        Func<global::ElevenLabs.ListKnowledgeGapsParams, T> onListKnowledgeGaps,
         Func<global::ElevenLabs.ListLocationsParams, T> onListLocations,
+        Func<global::ElevenLabs.ListNewActivityParams, T> onListNewActivity,
         Func<global::ElevenLabs.ListProductsParams, T> onListProducts,
         Func<global::ElevenLabs.ListServicesParams, T> onListServices,
         Func<global::ElevenLabs.ListStaffParams, T> onListStaff,
         Func<global::ElevenLabs.ListTransferRulesParams, T> onListTransferRules,
+        Func<global::ElevenLabs.MarkActivityReadParams, T> onMarkActivityRead,
         Func<global::ElevenLabs.OptInSmsReminderParams, T> onOptInSmsReminder,
         Func<global::ElevenLabs.OptOutSmsReminderParams, T> onOptOutSmsReminder,
         Func<global::ElevenLabs.OwnerGetClientAppointmentsParams, T> onOwnerGetClientAppointments,
@@ -2545,6 +2675,7 @@ public record SmbToolConfigParams
     {
         return SmbToolType switch
         {
+            "answer_knowledge_gap" => onAnswerKnowledgeGap(AsAnswerKnowledgeGap()),
             "cancel_calendar_event" => onCancelCalendarEvent(AsCancelCalendarEvent()),
             "cancel_group_session_for_all" => onCancelGroupSessionForAll(
                 AsCancelGroupSessionForAll()
@@ -2598,6 +2729,7 @@ public record SmbToolConfigParams
             "get_client_appointments" => onGetClientAppointments(AsGetClientAppointments()),
             "get_client_by_phone" => onGetClientByPhone(AsGetClientByPhone()),
             "get_client_orders" => onGetClientOrders(AsGetClientOrders()),
+            "get_conversation_details" => onGetConversationDetails(AsGetConversationDetails()),
             "get_order_by_confirmation_number" => onGetOrderByConfirmationNumber(
                 AsGetOrderByConfirmationNumber()
             ),
@@ -2616,11 +2748,14 @@ public record SmbToolConfigParams
             ),
             "list_group_sessions" => onListGroupSessions(AsListGroupSessions()),
             "list_holidays" => onListHolidays(AsListHolidays()),
+            "list_knowledge_gaps" => onListKnowledgeGaps(AsListKnowledgeGaps()),
             "list_locations" => onListLocations(AsListLocations()),
+            "list_new_activity" => onListNewActivity(AsListNewActivity()),
             "list_products" => onListProducts(AsListProducts()),
             "list_services" => onListServices(AsListServices()),
             "list_staff" => onListStaff(AsListStaff()),
             "list_transfer_rules" => onListTransferRules(AsListTransferRules()),
+            "mark_activity_read" => onMarkActivityRead(AsMarkActivityRead()),
             "opt_in_sms_reminder" => onOptInSmsReminder(AsOptInSmsReminder()),
             "opt_out_sms_reminder" => onOptOutSmsReminder(AsOptOutSmsReminder()),
             "owner_get_client_appointments" => onOwnerGetClientAppointments(
@@ -2670,6 +2805,7 @@ public record SmbToolConfigParams
     }
 
     public void Visit(
+        Action<global::ElevenLabs.AnswerKnowledgeGapParams> onAnswerKnowledgeGap,
         Action<global::ElevenLabs.CancelCalendarEventParams> onCancelCalendarEvent,
         Action<global::ElevenLabs.CancelGroupSessionForAllParams> onCancelGroupSessionForAll,
         Action<global::ElevenLabs.CancelGroupSessionRegistrationParams> onCancelGroupSessionRegistration,
@@ -2711,6 +2847,7 @@ public record SmbToolConfigParams
         Action<global::ElevenLabs.GetClientAppointmentsParams> onGetClientAppointments,
         Action<global::ElevenLabs.GetClientByPhoneParams> onGetClientByPhone,
         Action<global::ElevenLabs.GetClientOrdersParams> onGetClientOrders,
+        Action<global::ElevenLabs.GetConversationDetailsParams> onGetConversationDetails,
         Action<global::ElevenLabs.GetOrderByConfirmationNumberParams> onGetOrderByConfirmationNumber,
         Action<global::ElevenLabs.GetScheduleParams> onGetSchedule,
         Action<global::ElevenLabs.GetWorkspacePlanParams> onGetWorkspacePlan,
@@ -2725,11 +2862,14 @@ public record SmbToolConfigParams
         Action<global::ElevenLabs.ListCustomerFacingAgentsParams> onListCustomerFacingAgents,
         Action<global::ElevenLabs.ListGroupSessionsParams> onListGroupSessions,
         Action<global::ElevenLabs.ListHolidaysParams> onListHolidays,
+        Action<global::ElevenLabs.ListKnowledgeGapsParams> onListKnowledgeGaps,
         Action<global::ElevenLabs.ListLocationsParams> onListLocations,
+        Action<global::ElevenLabs.ListNewActivityParams> onListNewActivity,
         Action<global::ElevenLabs.ListProductsParams> onListProducts,
         Action<global::ElevenLabs.ListServicesParams> onListServices,
         Action<global::ElevenLabs.ListStaffParams> onListStaff,
         Action<global::ElevenLabs.ListTransferRulesParams> onListTransferRules,
+        Action<global::ElevenLabs.MarkActivityReadParams> onMarkActivityRead,
         Action<global::ElevenLabs.OptInSmsReminderParams> onOptInSmsReminder,
         Action<global::ElevenLabs.OptOutSmsReminderParams> onOptOutSmsReminder,
         Action<global::ElevenLabs.OwnerGetClientAppointmentsParams> onOwnerGetClientAppointments,
@@ -2771,6 +2911,9 @@ public record SmbToolConfigParams
     {
         switch (SmbToolType)
         {
+            case "answer_knowledge_gap":
+                onAnswerKnowledgeGap(AsAnswerKnowledgeGap());
+                break;
             case "cancel_calendar_event":
                 onCancelCalendarEvent(AsCancelCalendarEvent());
                 break;
@@ -2894,6 +3037,9 @@ public record SmbToolConfigParams
             case "get_client_orders":
                 onGetClientOrders(AsGetClientOrders());
                 break;
+            case "get_conversation_details":
+                onGetConversationDetails(AsGetConversationDetails());
+                break;
             case "get_order_by_confirmation_number":
                 onGetOrderByConfirmationNumber(AsGetOrderByConfirmationNumber());
                 break;
@@ -2936,8 +3082,14 @@ public record SmbToolConfigParams
             case "list_holidays":
                 onListHolidays(AsListHolidays());
                 break;
+            case "list_knowledge_gaps":
+                onListKnowledgeGaps(AsListKnowledgeGaps());
+                break;
             case "list_locations":
                 onListLocations(AsListLocations());
+                break;
+            case "list_new_activity":
+                onListNewActivity(AsListNewActivity());
                 break;
             case "list_products":
                 onListProducts(AsListProducts());
@@ -2950,6 +3102,9 @@ public record SmbToolConfigParams
                 break;
             case "list_transfer_rules":
                 onListTransferRules(AsListTransferRules());
+                break;
+            case "mark_activity_read":
+                onMarkActivityRead(AsMarkActivityRead());
                 break;
             case "opt_in_sms_reminder":
                 onOptInSmsReminder(AsOptInSmsReminder());
@@ -3063,6 +3218,20 @@ public record SmbToolConfigParams
                 onUnknown_(SmbToolType, Value);
                 break;
         }
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.AnswerKnowledgeGapParams"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsAnswerKnowledgeGap(out global::ElevenLabs.AnswerKnowledgeGapParams? value)
+    {
+        if (SmbToolType == "answer_knowledge_gap")
+        {
+            value = (global::ElevenLabs.AnswerKnowledgeGapParams)Value!;
+            return true;
+        }
+        value = null;
+        return false;
     }
 
     /// <summary>
@@ -3662,6 +3831,22 @@ public record SmbToolConfigParams
     }
 
     /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.GetConversationDetailsParams"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsGetConversationDetails(
+        out global::ElevenLabs.GetConversationDetailsParams? value
+    )
+    {
+        if (SmbToolType == "get_conversation_details")
+        {
+            value = (global::ElevenLabs.GetConversationDetailsParams)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
     /// Attempts to cast the value to a <see cref="global::ElevenLabs.GetOrderByConfirmationNumberParams"/> and returns true if successful.
     /// </summary>
     public bool TryAsGetOrderByConfirmationNumber(
@@ -3864,6 +4049,20 @@ public record SmbToolConfigParams
     }
 
     /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.ListKnowledgeGapsParams"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsListKnowledgeGaps(out global::ElevenLabs.ListKnowledgeGapsParams? value)
+    {
+        if (SmbToolType == "list_knowledge_gaps")
+        {
+            value = (global::ElevenLabs.ListKnowledgeGapsParams)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
     /// Attempts to cast the value to a <see cref="global::ElevenLabs.ListLocationsParams"/> and returns true if successful.
     /// </summary>
     public bool TryAsListLocations(out global::ElevenLabs.ListLocationsParams? value)
@@ -3871,6 +4070,20 @@ public record SmbToolConfigParams
         if (SmbToolType == "list_locations")
         {
             value = (global::ElevenLabs.ListLocationsParams)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.ListNewActivityParams"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsListNewActivity(out global::ElevenLabs.ListNewActivityParams? value)
+    {
+        if (SmbToolType == "list_new_activity")
+        {
+            value = (global::ElevenLabs.ListNewActivityParams)Value!;
             return true;
         }
         value = null;
@@ -3927,6 +4140,20 @@ public record SmbToolConfigParams
         if (SmbToolType == "list_transfer_rules")
         {
             value = (global::ElevenLabs.ListTransferRulesParams)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.MarkActivityReadParams"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsMarkActivityRead(out global::ElevenLabs.MarkActivityReadParams? value)
+    {
+        if (SmbToolType == "mark_activity_read")
+        {
+            value = (global::ElevenLabs.MarkActivityReadParams)Value!;
             return true;
         }
         value = null;
@@ -4454,6 +4681,10 @@ public record SmbToolConfigParams
     public override string ToString() => JsonUtils.Serialize(this);
 
     public static implicit operator SmbToolConfigParams(
+        SmbToolConfigParams.AnswerKnowledgeGap value
+    ) => new(value);
+
+    public static implicit operator SmbToolConfigParams(
         SmbToolConfigParams.CancelCalendarEvent value
     ) => new(value);
 
@@ -4601,6 +4832,10 @@ public record SmbToolConfigParams
     ) => new(value);
 
     public static implicit operator SmbToolConfigParams(
+        SmbToolConfigParams.GetConversationDetails value
+    ) => new(value);
+
+    public static implicit operator SmbToolConfigParams(
         SmbToolConfigParams.GetOrderByConfirmationNumber value
     ) => new(value);
 
@@ -4650,8 +4885,16 @@ public record SmbToolConfigParams
     public static implicit operator SmbToolConfigParams(SmbToolConfigParams.ListHolidays value) =>
         new(value);
 
+    public static implicit operator SmbToolConfigParams(
+        SmbToolConfigParams.ListKnowledgeGaps value
+    ) => new(value);
+
     public static implicit operator SmbToolConfigParams(SmbToolConfigParams.ListLocations value) =>
         new(value);
+
+    public static implicit operator SmbToolConfigParams(
+        SmbToolConfigParams.ListNewActivity value
+    ) => new(value);
 
     public static implicit operator SmbToolConfigParams(SmbToolConfigParams.ListProducts value) =>
         new(value);
@@ -4664,6 +4907,10 @@ public record SmbToolConfigParams
 
     public static implicit operator SmbToolConfigParams(
         SmbToolConfigParams.ListTransferRules value
+    ) => new(value);
+
+    public static implicit operator SmbToolConfigParams(
+        SmbToolConfigParams.MarkActivityRead value
     ) => new(value);
 
     public static implicit operator SmbToolConfigParams(
@@ -4834,6 +5081,11 @@ public record SmbToolConfigParams
 
             var value = discriminator switch
             {
+                "answer_knowledge_gap" =>
+                    json.Deserialize<global::ElevenLabs.AnswerKnowledgeGapParams?>(options)
+                        ?? throw new JsonException(
+                            "Failed to deserialize global::ElevenLabs.AnswerKnowledgeGapParams"
+                        ),
                 "cancel_calendar_event" =>
                     json.Deserialize<global::ElevenLabs.CancelCalendarEventParams?>(options)
                         ?? throw new JsonException(
@@ -5047,6 +5299,11 @@ public record SmbToolConfigParams
                     ?? throw new JsonException(
                         "Failed to deserialize global::ElevenLabs.GetClientOrdersParams"
                     ),
+                "get_conversation_details" =>
+                    json.Deserialize<global::ElevenLabs.GetConversationDetailsParams?>(options)
+                        ?? throw new JsonException(
+                            "Failed to deserialize global::ElevenLabs.GetConversationDetailsParams"
+                        ),
                 "get_order_by_confirmation_number" =>
                     json.Deserialize<global::ElevenLabs.GetOrderByConfirmationNumberParams?>(
                         options
@@ -5115,11 +5372,22 @@ public record SmbToolConfigParams
                     ?? throw new JsonException(
                         "Failed to deserialize global::ElevenLabs.ListHolidaysParams"
                     ),
+                "list_knowledge_gaps" =>
+                    json.Deserialize<global::ElevenLabs.ListKnowledgeGapsParams?>(options)
+                        ?? throw new JsonException(
+                            "Failed to deserialize global::ElevenLabs.ListKnowledgeGapsParams"
+                        ),
                 "list_locations" => json.Deserialize<global::ElevenLabs.ListLocationsParams?>(
                     options
                 )
                     ?? throw new JsonException(
                         "Failed to deserialize global::ElevenLabs.ListLocationsParams"
+                    ),
+                "list_new_activity" => json.Deserialize<global::ElevenLabs.ListNewActivityParams?>(
+                    options
+                )
+                    ?? throw new JsonException(
+                        "Failed to deserialize global::ElevenLabs.ListNewActivityParams"
                     ),
                 "list_products" => json.Deserialize<global::ElevenLabs.ListProductsParams?>(options)
                     ?? throw new JsonException(
@@ -5137,6 +5405,11 @@ public record SmbToolConfigParams
                     json.Deserialize<global::ElevenLabs.ListTransferRulesParams?>(options)
                         ?? throw new JsonException(
                             "Failed to deserialize global::ElevenLabs.ListTransferRulesParams"
+                        ),
+                "mark_activity_read" =>
+                    json.Deserialize<global::ElevenLabs.MarkActivityReadParams?>(options)
+                        ?? throw new JsonException(
+                            "Failed to deserialize global::ElevenLabs.MarkActivityReadParams"
                         ),
                 "opt_in_sms_reminder" =>
                     json.Deserialize<global::ElevenLabs.OptInSmsReminderParams?>(options)
@@ -5341,6 +5614,7 @@ public record SmbToolConfigParams
             JsonNode json =
                 value.SmbToolType switch
                 {
+                    "answer_knowledge_gap" => JsonSerializer.SerializeToNode(value.Value, options),
                     "cancel_calendar_event" => JsonSerializer.SerializeToNode(value.Value, options),
                     "cancel_group_session_for_all" => JsonSerializer.SerializeToNode(
                         value.Value,
@@ -5424,6 +5698,10 @@ public record SmbToolConfigParams
                     ),
                     "get_client_by_phone" => JsonSerializer.SerializeToNode(value.Value, options),
                     "get_client_orders" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "get_conversation_details" => JsonSerializer.SerializeToNode(
+                        value.Value,
+                        options
+                    ),
                     "get_order_by_confirmation_number" => JsonSerializer.SerializeToNode(
                         value.Value,
                         options
@@ -5447,11 +5725,14 @@ public record SmbToolConfigParams
                     ),
                     "list_group_sessions" => JsonSerializer.SerializeToNode(value.Value, options),
                     "list_holidays" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "list_knowledge_gaps" => JsonSerializer.SerializeToNode(value.Value, options),
                     "list_locations" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "list_new_activity" => JsonSerializer.SerializeToNode(value.Value, options),
                     "list_products" => JsonSerializer.SerializeToNode(value.Value, options),
                     "list_services" => JsonSerializer.SerializeToNode(value.Value, options),
                     "list_staff" => JsonSerializer.SerializeToNode(value.Value, options),
                     "list_transfer_rules" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "mark_activity_read" => JsonSerializer.SerializeToNode(value.Value, options),
                     "opt_in_sms_reminder" => JsonSerializer.SerializeToNode(value.Value, options),
                     "opt_out_sms_reminder" => JsonSerializer.SerializeToNode(value.Value, options),
                     "owner_get_client_appointments" => JsonSerializer.SerializeToNode(
@@ -5544,6 +5825,26 @@ public record SmbToolConfigParams
         {
             writer.WritePropertyName(value.SmbToolType);
         }
+    }
+
+    /// <summary>
+    /// Discriminated union type for answer_knowledge_gap
+    /// </summary>
+    [Serializable]
+    public struct AnswerKnowledgeGap
+    {
+        public AnswerKnowledgeGap(global::ElevenLabs.AnswerKnowledgeGapParams value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.AnswerKnowledgeGapParams Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator SmbToolConfigParams.AnswerKnowledgeGap(
+            global::ElevenLabs.AnswerKnowledgeGapParams value
+        ) => new(value);
     }
 
     /// <summary>
@@ -6371,6 +6672,26 @@ public record SmbToolConfigParams
     }
 
     /// <summary>
+    /// Discriminated union type for get_conversation_details
+    /// </summary>
+    [Serializable]
+    public struct GetConversationDetails
+    {
+        public GetConversationDetails(global::ElevenLabs.GetConversationDetailsParams value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.GetConversationDetailsParams Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator SmbToolConfigParams.GetConversationDetails(
+            global::ElevenLabs.GetConversationDetailsParams value
+        ) => new(value);
+    }
+
+    /// <summary>
     /// Discriminated union type for get_order_by_confirmation_number
     /// </summary>
     [Serializable]
@@ -6653,6 +6974,26 @@ public record SmbToolConfigParams
     }
 
     /// <summary>
+    /// Discriminated union type for list_knowledge_gaps
+    /// </summary>
+    [Serializable]
+    public struct ListKnowledgeGaps
+    {
+        public ListKnowledgeGaps(global::ElevenLabs.ListKnowledgeGapsParams value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.ListKnowledgeGapsParams Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator SmbToolConfigParams.ListKnowledgeGaps(
+            global::ElevenLabs.ListKnowledgeGapsParams value
+        ) => new(value);
+    }
+
+    /// <summary>
     /// Discriminated union type for list_locations
     /// </summary>
     [Serializable]
@@ -6669,6 +7010,26 @@ public record SmbToolConfigParams
 
         public static implicit operator SmbToolConfigParams.ListLocations(
             global::ElevenLabs.ListLocationsParams value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for list_new_activity
+    /// </summary>
+    [Serializable]
+    public struct ListNewActivity
+    {
+        public ListNewActivity(global::ElevenLabs.ListNewActivityParams value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.ListNewActivityParams Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator SmbToolConfigParams.ListNewActivity(
+            global::ElevenLabs.ListNewActivityParams value
         ) => new(value);
     }
 
@@ -6749,6 +7110,26 @@ public record SmbToolConfigParams
 
         public static implicit operator SmbToolConfigParams.ListTransferRules(
             global::ElevenLabs.ListTransferRulesParams value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for mark_activity_read
+    /// </summary>
+    [Serializable]
+    public struct MarkActivityRead
+    {
+        public MarkActivityRead(global::ElevenLabs.MarkActivityReadParams value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.MarkActivityReadParams Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator SmbToolConfigParams.MarkActivityRead(
+            global::ElevenLabs.MarkActivityReadParams value
         ) => new(value);
     }
 

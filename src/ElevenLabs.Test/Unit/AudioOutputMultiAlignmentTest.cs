@@ -21,7 +21,7 @@ public class AudioOutputMultiAlignmentTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"chars\":[\"chars\"],\"char_start_times_ms\":[6],\"char_durations_ms\":[5]}";
+            "{\"chars\":[\"chars\"],\"char_start_times_ms\":[0],\"char_durations_ms\":[8]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AudioOutputMultiAlignment>(wire);
         var serialized = TestJson.Serialize(instance);

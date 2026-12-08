@@ -20,7 +20,7 @@ public class EraseUserMemoryResponseModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"erased_at_unix_secs\":5,\"opted_out\":false}";
+        const string wire = "{\"erased_at_unix_secs\":4,\"opted_out\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.EraseUserMemoryResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

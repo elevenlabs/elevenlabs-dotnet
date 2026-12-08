@@ -20,7 +20,8 @@ public class ScribeThrottledErrorTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"message_type\":\"commit_throttled\",\"error\":\"error\"}";
+        const string wire =
+            "{\"message_type\":\"commit_throttled\",\"error\":\"error\",\"channel_index\":8}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ScribeThrottledError>(wire);
         var serialized = TestJson.Serialize(instance);

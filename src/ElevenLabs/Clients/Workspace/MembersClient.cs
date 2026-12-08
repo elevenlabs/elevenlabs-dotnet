@@ -26,6 +26,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.Services;
 using ElevenLabs.SpeechEngine;
@@ -89,6 +90,18 @@ public partial class MembersClient
     }
 
     /// <summary>
+    /// Sets method-level configuration for <c>GetUsageLimitAsync</c>.
+    /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
+    /// </summary>
+    public IMembersClient SetGetUsageLimitAsyncConfig(
+        global::ElevenLabs.Config.RequestConfig config
+    )
+    {
+        _service.SetGetUsageLimitAsyncConfig(config);
+        return this;
+    }
+
+    /// <summary>
     /// Sets method-level configuration for <c>UpdateUsageLimitAsync</c>.
     /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
     /// </summary>
@@ -131,7 +144,26 @@ public partial class MembersClient
             )
         );
 
-    /// <summary>Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.</summary>
+    /// <summary>Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.</summary>
+    public WithRawResponseTask<GetMemberUsageLimitResponseModel> GetUsageLimitAsync(
+        string userId,
+        GetUsageLimitMembersRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    ) =>
+        new WithRawResponseTask<GetMemberUsageLimitResponseModel>(
+            WithRawResponseAdapter.Wrap(
+                options,
+                () =>
+                    _service.GetUsageLimitAsync(
+                        userId,
+                        request.XiApiKey,
+                        cancellationToken: cancellationToken
+                    )
+            )
+        );
+
+    /// <summary>Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.</summary>
     public WithRawResponseTask<UpdateMemberUsageLimitResponseModel> UpdateUsageLimitAsync(
         string userId,
         UpdateUsageLimitMembersRequest request,

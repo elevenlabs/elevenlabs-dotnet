@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -45,6 +46,9 @@ namespace ElevenLabs;
 [Serializable]
 public record GetUserRequest
 {
+    [JsonIgnore]
+    public bool? IncludePicture { get; set; }
+
     [JsonIgnore]
     public string? XiApiKey { get; set; }
 

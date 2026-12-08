@@ -21,7 +21,7 @@ public class ConversationHistoryEvaluationCriteriaResultCommonModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"criteria_id\":\"criteria_id\",\"result\":\"success\",\"rationale\":\"rationale\",\"scoring_mode\":\"binary\",\"score\":10,\"max_score\":8}";
+            "{\"criteria_id\":\"criteria_id\",\"result\":\"success\",\"rationale\":\"rationale\",\"scoring_mode\":\"binary\",\"score\":3,\"max_score\":6}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ConversationHistoryEvaluationCriteriaResultCommonModel>(

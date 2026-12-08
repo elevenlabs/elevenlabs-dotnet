@@ -21,7 +21,7 @@ public class ReceptionProductTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"pricing_mode\":\"fixed\",\"intake_questions\":[{\"id\":\"intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"label\":\"in fugiat est r\",\"kind\":\"text\",\"options\":[\"utpariatur o\"],\"required\":true,\"is_active\":true}],\"groups\":[{\"label\":\"culpa\",\"rank\":8}],\"ungrouped_rank\":10,\"name\":\"aliqu\",\"description\":\"sint au\",\"price\":1.13,\"is_active\":true,\"orderable\":true,\"allowed_fulfillment_types\":[\"pickup\"],\"location_ids\":[\"location_ids\"],\"stock\":{\"key\":5},\"id\":\"product_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"created_at_unix\":4,\"updated_at_unix\":0}";
+            "{\"pricing_mode\":\"fixed\",\"intake_questions\":[{\"id\":\"intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"label\":\"aliqua \",\"kind\":\"text\",\"options\":[\"aliqua\"],\"required\":false,\"is_active\":true}],\"groups\":[{\"label\":\"estirure\",\"rank\":4}],\"ungrouped_rank\":6,\"name\":\"veniam la\",\"description\":\"sed est Ut\",\"price\":5.79,\"is_active\":true,\"orderable\":true,\"allowed_fulfillment_types\":[\"pickup\"],\"location_ids\":[\"location_ids\"],\"stock\":{\"key\":3},\"id\":\"product_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"created_at_unix\":0,\"updated_at_unix\":1}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ReceptionProduct>(wire);
         var serialized = TestJson.Serialize(instance);

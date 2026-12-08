@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -70,6 +71,10 @@ public record BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost : 
     public IEnumerable<string>? RequestedReviewerUserIds { get; set; }
 
     /// <value>Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.</value>
+    [JsonPropertyName("issue_id")]
+    public string? IssueId { get; set; }
+
+    /// <value>Deprecated: use `issue_id`.</value>
     [JsonPropertyName("triage_ticket_id")]
     public string? TriageTicketId { get; set; }
 
@@ -117,6 +122,7 @@ public record BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost : 
             && ValueEquality.AreEqual(Title, other.Title)
             && ValueEquality.AreEqual(Description, other.Description)
             && ValueEquality.AreEqual(RequestedReviewerUserIds, other.RequestedReviewerUserIds)
+            && ValueEquality.AreEqual(IssueId, other.IssueId)
             && ValueEquality.AreEqual(TriageTicketId, other.TriageTicketId)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
@@ -132,6 +138,7 @@ public record BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost : 
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Title);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Description);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(RequestedReviewerUserIds);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(IssueId);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(TriageTicketId);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;

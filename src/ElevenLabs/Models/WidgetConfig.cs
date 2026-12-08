@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -197,6 +198,9 @@ public record WidgetConfig : IJsonOnDeserialized
     [JsonPropertyName("dismissible")]
     public bool? Dismissible { get; set; }
 
+    [JsonPropertyName("start_collapsed")]
+    public WidgetStartCollapsed? StartCollapsed { get; set; }
+
     /// <value>Whether to show agent working/done/error status during tool use</value>
     [JsonPropertyName("show_agent_status")]
     public bool? ShowAgentStatus { get; set; }
@@ -332,6 +336,7 @@ public record WidgetConfig : IJsonOnDeserialized
             && ValueEquality.AreEqual(DefaultExpanded, other.DefaultExpanded)
             && ValueEquality.AreEqual(AlwaysExpanded, other.AlwaysExpanded)
             && ValueEquality.AreEqual(Dismissible, other.Dismissible)
+            && ValueEquality.AreEqual(StartCollapsed, other.StartCollapsed)
             && ValueEquality.AreEqual(ShowAgentStatus, other.ShowAgentStatus)
             && ValueEquality.AreEqual(ShowConversationId, other.ShowConversationId)
             && ValueEquality.AreEqual(StripAudioTags, other.StripAudioTags)
@@ -397,6 +402,7 @@ public record WidgetConfig : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(DefaultExpanded);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AlwaysExpanded);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Dismissible);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(StartCollapsed);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ShowAgentStatus);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ShowConversationId);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(StripAudioTags);

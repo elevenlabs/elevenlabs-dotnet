@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.Services;
 using ElevenLabs.SpeechEngine;
@@ -130,6 +131,18 @@ public partial class ImageClient
                 options,
                 () =>
                     request.Body.Match(
+                        value =>
+                            _service.CreateAsync(
+                                value,
+                                request.XiApiKey,
+                                cancellationToken: cancellationToken
+                            ),
+                        value =>
+                            _service.CreateAsync(
+                                value,
+                                request.XiApiKey,
+                                cancellationToken: cancellationToken
+                            ),
                         value =>
                             _service.CreateAsync(
                                 value,

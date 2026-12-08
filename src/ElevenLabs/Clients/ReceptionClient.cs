@@ -26,6 +26,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.Services;
 using ElevenLabs.SpeechEngine;
@@ -55,7 +56,7 @@ public partial class ReceptionClient
     internal ReceptionClient(global::ElevenLabs.Http.Client httpClient)
     {
         Receptionists = new ReceptionistsClient(httpClient);
-        Team = new TeamClient(httpClient);
+        Team = new ElevenLabs.Reception.TeamClient(httpClient);
         PhoneNumbers = new ElevenLabs.Reception.PhoneNumbersClient(httpClient);
         Assets = new ElevenLabs.Reception.AssetsClient(httpClient);
         Services = new ServicesClient(httpClient);
@@ -69,11 +70,14 @@ public partial class ReceptionClient
         Workspaces = new ElevenLabs.Reception.WorkspacesClient(httpClient);
         Subscriptions = new SubscriptionsClient(httpClient);
         Tiers = new TiersClient(httpClient);
+        EmailBranding = new EmailBrandingClient(httpClient);
+        WelcomeEmail = new WelcomeEmailClient(httpClient);
         Billing = new BillingClient(httpClient);
+        BulkOperations = new BulkOperationsClient(httpClient);
     }
 
     public IReceptionistsClient Receptionists { get; }
-    public ITeamClient Team { get; }
+    public ElevenLabs.Reception.ITeamClient Team { get; }
     public ElevenLabs.Reception.IPhoneNumbersClient PhoneNumbers { get; }
     public ElevenLabs.Reception.IAssetsClient Assets { get; }
     public IServicesClient Services { get; }
@@ -87,5 +91,8 @@ public partial class ReceptionClient
     public ElevenLabs.Reception.IWorkspacesClient Workspaces { get; }
     public ISubscriptionsClient Subscriptions { get; }
     public ITiersClient Tiers { get; }
+    public IEmailBrandingClient EmailBranding { get; }
+    public IWelcomeEmailClient WelcomeEmail { get; }
     public IBillingClient Billing { get; }
+    public IBulkOperationsClient BulkOperations { get; }
 }

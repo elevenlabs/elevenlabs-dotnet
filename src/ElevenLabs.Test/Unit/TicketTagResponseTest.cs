@@ -20,7 +20,7 @@ public class TicketTagResponseTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"id\":\"id\",\"name\":\"name\",\"archived\":false}";
+        const string wire = "{\"id\":\"id\",\"name\":\"name\",\"archived\":true}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TicketTagResponse>(wire);
         var serialized = TestJson.Serialize(instance);

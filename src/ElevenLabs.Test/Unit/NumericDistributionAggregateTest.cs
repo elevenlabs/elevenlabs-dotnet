@@ -20,7 +20,7 @@ public class NumericDistributionAggregateTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"count\":2,\"sum\":3.56,\"min\":6.47,\"max\":0.37}";
+        const string wire = "{\"count\":5,\"sum\":4.8,\"min\":8.66,\"max\":9.93}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.NumericDistributionAggregate>(wire);
         var serialized = TestJson.Serialize(instance);

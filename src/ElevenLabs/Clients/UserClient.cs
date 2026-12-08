@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.Services;
 using ElevenLabs.SpeechEngine;
@@ -91,7 +92,12 @@ public partial class UserClient
         new WithRawResponseTask<User>(
             WithRawResponseAdapter.Wrap(
                 options,
-                () => _service.GetAsync(request.XiApiKey, cancellationToken: cancellationToken)
+                () =>
+                    _service.GetAsync(
+                        request.IncludePicture,
+                        request.XiApiKey,
+                        cancellationToken: cancellationToken
+                    )
             )
         );
 }

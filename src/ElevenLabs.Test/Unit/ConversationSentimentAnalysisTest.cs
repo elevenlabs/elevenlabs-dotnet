@@ -21,7 +21,7 @@ public class ConversationSentimentAnalysisTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"overall_label\":\"positive\",\"overall_sentiment_score\":-0.55,\"overall_frustration_score\":0.28,\"min_user_sentiment_score\":0.14,\"max_user_frustration_score\":0.91,\"num_scored_user_turns\":8}";
+            "{\"overall_label\":\"positive\",\"overall_sentiment_score\":0.04,\"overall_frustration_score\":0.78,\"min_user_sentiment_score\":-0.17,\"max_user_frustration_score\":0.91,\"num_scored_user_turns\":4}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ConversationSentimentAnalysis>(wire);
         var serialized = TestJson.Serialize(instance);

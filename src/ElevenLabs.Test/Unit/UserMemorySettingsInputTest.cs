@@ -21,7 +21,7 @@ public class UserMemorySettingsInputTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"enabled\":true,\"scale\":\"minimal\",\"identity_policy\":{\"rules\":[{\"verification_method\":\"unverified\"}]}}";
+            "{\"enabled\":false,\"scale\":\"minimal\",\"identity_policy\":{\"rules\":[{\"verification_method\":\"unverified\"}]}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.UserMemorySettingsInput>(wire);
         var serialized = TestJson.Serialize(instance);

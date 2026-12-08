@@ -26,6 +26,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -64,6 +65,7 @@ public partial interface IAgentsClient
     public ILlmUsageClient LlmUsage { get; }
     public ITestsClient Tests { get; }
     public IUsersClient Users { get; }
+    public IIssuesClient Issues { get; }
     public ITriageTicketsClient TriageTickets { get; }
     public ElevenLabs.Agents.IPhoneNumbersClient PhoneNumbers { get; }
     public ILlmClient Llm { get; }

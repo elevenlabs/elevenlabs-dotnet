@@ -21,7 +21,7 @@ public class WebhookSendResultResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"delivery_id\":\"delivery_id\",\"outcome\":\"delivered\",\"response_code\":1,\"latency_ms\":10,\"response_content_type\":\"response_content_type\",\"response_body_bytes\":7,\"failure_origin\":\"failure_origin\"}";
+            "{\"delivery_id\":\"delivery_id\",\"outcome\":\"delivered\",\"response_code\":7,\"latency_ms\":3,\"response_content_type\":\"response_content_type\",\"response_body_bytes\":8,\"failure_origin\":\"failure_origin\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.WebhookSendResultResponseModel>(
             wire

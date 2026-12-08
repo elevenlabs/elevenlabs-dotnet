@@ -1,4 +1,3 @@
-using ElevenLabs;
 using ElevenLabs.Agents;
 using ElevenLabs.Agents.Conversations;
 using ElevenLabs.Agents.Dashboard;
@@ -25,6 +24,8 @@ using ElevenLabs.PronunciationDictionaries;
 using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
+using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -40,7 +41,7 @@ using ElevenLabs.Workspace.Groups;
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
 
-namespace ElevenLabs.Reception.Team;
+namespace ElevenLabs;
 
 [Serializable]
 public record CreateTeamInviteRequest : IJsonOnDeserialized

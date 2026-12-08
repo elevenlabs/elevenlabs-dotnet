@@ -21,7 +21,7 @@ public class AgentKnowledgeBaseRagQueryRequestModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"strategy\":\"cat\",\"query\":\"query\",\"documents\":[\"documents\"],\"use_agent_defaults\":true,\"max_documents_length\":7294,\"max_retrieved_rag_chunks_count\":17}";
+            "{\"strategy\":\"cat\",\"query\":\"query\",\"documents\":[\"documents\"],\"use_agent_defaults\":true,\"max_documents_length\":11569,\"max_retrieved_rag_chunks_count\":18}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.AgentKnowledgeBaseRagQueryRequestModel>(wire);

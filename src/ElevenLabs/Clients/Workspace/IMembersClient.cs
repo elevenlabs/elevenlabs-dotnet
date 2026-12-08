@@ -26,6 +26,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -67,6 +68,12 @@ public partial interface IMembersClient
     IMembersClient SetUpdateAsyncConfig(global::ElevenLabs.Config.RequestConfig config);
 
     /// <summary>
+    /// Sets method-level configuration for <c>GetUsageLimitAsync</c>.
+    /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
+    /// </summary>
+    IMembersClient SetGetUsageLimitAsyncConfig(global::ElevenLabs.Config.RequestConfig config);
+
+    /// <summary>
     /// Sets method-level configuration for <c>UpdateUsageLimitAsync</c>.
     /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
     /// </summary>
@@ -86,7 +93,15 @@ public partial interface IMembersClient
         CancellationToken cancellationToken = default
     );
 
-    /// <summary>Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.</summary>
+    /// <summary>Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.</summary>
+    WithRawResponseTask<GetMemberUsageLimitResponseModel> GetUsageLimitAsync(
+        string userId,
+        GetUsageLimitMembersRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.</summary>
     WithRawResponseTask<UpdateMemberUsageLimitResponseModel> UpdateUsageLimitAsync(
         string userId,
         UpdateUsageLimitMembersRequest request,

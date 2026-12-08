@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -86,6 +87,10 @@ public record CustomGuardrailConfig : IJsonOnDeserialized
     [JsonPropertyName("trigger_action")]
     public CustomGuardrailConfigTriggerAction? TriggerAction { get; set; }
 
+    /// <value>Have the LLM write a rationale before each decision. This improves accuracy and records why the guardrail triggered, but adds latency and token cost. Disabling is recommended only for simple rules or models with adaptive reasoning.</value>
+    [JsonPropertyName("include_rationale")]
+    public bool? IncludeRationale { get; set; }
+
     /// <value>Evaluate once against the complete non-TTS response instead of cumulative partials. Requires blocking mode.</value>
     [JsonPropertyName("evaluate_full_response_only")]
     public bool? EvaluateFullResponseOnly { get; set; }
@@ -135,6 +140,7 @@ public record CustomGuardrailConfig : IJsonOnDeserialized
             && ValueEquality.AreEqual(ServiceTier, other.ServiceTier)
             && ValueEquality.AreEqual(HistoryMessageCount, other.HistoryMessageCount)
             && ValueEquality.AreEqual(TriggerAction, other.TriggerAction)
+            && ValueEquality.AreEqual(IncludeRationale, other.IncludeRationale)
             && ValueEquality.AreEqual(EvaluateFullResponseOnly, other.EvaluateFullResponseOnly)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
@@ -153,6 +159,7 @@ public record CustomGuardrailConfig : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ServiceTier);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(HistoryMessageCount);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(TriggerAction);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(IncludeRationale);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(EvaluateFullResponseOnly);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;

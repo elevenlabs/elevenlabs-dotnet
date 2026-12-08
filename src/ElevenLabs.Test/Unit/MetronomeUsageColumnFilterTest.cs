@@ -20,8 +20,7 @@ public class MetronomeUsageColumnFilterTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire =
-            "{\"column\":\"model\",\"operation\":\"eq\",\"values\":[\"enim est \"]}";
+        const string wire = "{\"column\":\"model\",\"operation\":\"eq\",\"values\":[\"incid\"]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.MetronomeUsageColumnFilter>(wire);
         var serialized = TestJson.Serialize(instance);

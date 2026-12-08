@@ -20,7 +20,7 @@ public class AstBooleanNodeOutputTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"type\":\"boolean_literal\",\"value\":true}";
+        const string wire = "{\"type\":\"boolean_literal\",\"value\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AstBooleanNodeOutput>(wire);
         var serialized = TestJson.Serialize(instance);

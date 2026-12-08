@@ -32,6 +32,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -179,7 +180,7 @@ internal class TriageTicketsService : BaseService
         return this;
     }
 
-    /// <summary>List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.</summary>
+    /// <summary>List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.</summary>
     /// <param name="pageSize">How many agent issues to return. Can not exceed 100.</param>
     /// <param name="conversationId">Filter agent issues by conversation id.</param>
     /// <param name="status">Filter agent issues by status.</param>
@@ -189,21 +190,23 @@ internal class TriageTicketsService : BaseService
     /// <param name="ownerUserId">Filter agent issues by creator. Use 'agent' for agent-raised issues.</param>
     /// <param name="assigneeUserId">Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.</param>
     /// <param name="label">Filter agent issues by an exact label.</param>
-    /// <param name="mergedIntoTicketId">Filter agent issues merged into this issue.</param>
+    /// <param name="mergedIntoIssueId">Filter agent issues merged into this issue.</param>
+    /// <param name="mergedIntoTicketId">Deprecated: use `merged_into_issue_id`.</param>
     /// <param name="search">Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.</param>
     /// <param name="cursor">Used for fetching next page. Cursor is returned in the response.</param>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
-    public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetAgentConversationTicketsPageResponseModel> ListAsync(
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetAgentIssuesPageResponseModel> ListAsync(
         string agentId,
         long? pageSize = 100,
         string? conversationId = null,
-        global::ElevenLabs.AgentConversationTicketStatus? status = null,
-        List<global::ElevenLabs.AgentConversationTicketSource>? sources = null,
-        List<global::ElevenLabs.AgentConversationTicketPriority>? priorities = null,
-        global::ElevenLabs.AgentConversationTicketSortBy? sortBy = null,
+        global::ElevenLabs.AgentIssueStatus? status = null,
+        List<global::ElevenLabs.AgentIssueSource>? sources = null,
+        List<global::ElevenLabs.AgentIssuePriority>? priorities = null,
+        global::ElevenLabs.AgentIssueSortBy? sortBy = null,
         string? ownerUserId = null,
         string? assigneeUserId = null,
         string? label = null,
+        string? mergedIntoIssueId = null,
         string? mergedIntoTicketId = null,
         string? search = null,
         string? cursor = null,
@@ -231,6 +234,7 @@ internal class TriageTicketsService : BaseService
             .SetOptionalQueryParameter("owner_user_id", ownerUserId)
             .SetOptionalQueryParameter("assignee_user_id", assigneeUserId)
             .SetOptionalQueryParameter("label", label)
+            .SetOptionalQueryParameter("merged_into_issue_id", mergedIntoIssueId)
             .SetOptionalQueryParameter("merged_into_ticket_id", mergedIntoTicketId)
             .SetOptionalQueryParameter("search", search)
             .SetOptionalQueryParameter("cursor", cursor)
@@ -250,11 +254,11 @@ internal class TriageTicketsService : BaseService
         .ReadAsStringAsync()
 #endif
             .ConfigureAwait(false);
-        global::ElevenLabs.GetAgentConversationTicketsPageResponseModel result;
+        global::ElevenLabs.GetAgentIssuesPageResponseModel result;
         try
         {
             result =
-                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.GetAgentConversationTicketsPageResponseModel>(
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.GetAgentIssuesPageResponseModel>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;
@@ -275,8 +279,8 @@ internal class TriageTicketsService : BaseService
 
     /// <summary>Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.</summary>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
-    public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentConversationTicketResponseModel> CreateManualAsync(
-        global::ElevenLabs.Agents.CreateManualTicketRequestModel input,
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentIssueResponseModel> CreateManualAsync(
+        global::ElevenLabs.CreateManualIssueRequestModel input,
         string agentId,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
@@ -312,11 +316,11 @@ internal class TriageTicketsService : BaseService
         .ReadAsStringAsync()
 #endif
             .ConfigureAwait(false);
-        global::ElevenLabs.AgentConversationTicketResponseModel result;
+        global::ElevenLabs.AgentIssueResponseModel result;
         try
         {
             result =
-                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.AgentConversationTicketResponseModel>(
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.AgentIssueResponseModel>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;
@@ -338,6 +342,7 @@ internal class TriageTicketsService : BaseService
     /// <summary>List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.</summary>
     /// <param name="pageSize">How many agent issues to return. Can not exceed 100.</param>
     /// <param name="agentId">Only issues for this agent.</param>
+    /// <param name="conversationId">Filter agent issues by conversation id.</param>
     /// <param name="status">Filter agent issues by status.</param>
     /// <param name="sources">Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.</param>
     /// <param name="priorities">Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.</param>
@@ -345,20 +350,23 @@ internal class TriageTicketsService : BaseService
     /// <param name="ownerUserId">Filter agent issues by creator. Use 'agent' for agent-raised issues.</param>
     /// <param name="assigneeUserId">Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.</param>
     /// <param name="label">Filter agent issues by an exact label.</param>
-    /// <param name="mergedIntoTicketId">Filter agent issues merged into this issue.</param>
+    /// <param name="mergedIntoIssueId">Filter agent issues merged into this issue.</param>
+    /// <param name="mergedIntoTicketId">Deprecated: use `merged_into_issue_id`.</param>
     /// <param name="search">Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.</param>
     /// <param name="cursor">Used for fetching next page. Cursor is returned in the response.</param>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
-    public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetAgentConversationTicketsPageResponseModel> ListForWorkspaceAsync(
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetAgentIssuesPageResponseModel> ListForWorkspaceAsync(
         long? pageSize = 100,
         string? agentId = null,
-        global::ElevenLabs.AgentConversationTicketStatus? status = null,
-        List<global::ElevenLabs.AgentConversationTicketSource>? sources = null,
-        List<global::ElevenLabs.AgentConversationTicketPriority>? priorities = null,
-        global::ElevenLabs.AgentConversationTicketSortBy? sortBy = null,
+        string? conversationId = null,
+        global::ElevenLabs.AgentIssueStatus? status = null,
+        List<global::ElevenLabs.AgentIssueSource>? sources = null,
+        List<global::ElevenLabs.AgentIssuePriority>? priorities = null,
+        global::ElevenLabs.AgentIssueSortBy? sortBy = null,
         string? ownerUserId = null,
         string? assigneeUserId = null,
         string? label = null,
+        string? mergedIntoIssueId = null,
         string? mergedIntoTicketId = null,
         string? search = null,
         string? cursor = null,
@@ -372,6 +380,7 @@ internal class TriageTicketsService : BaseService
         var request = new RequestBuilder(HttpMethod.Get, "v1/convai/triage-tickets")
             .SetOptionalQueryParameter("page_size", pageSize)
             .SetOptionalQueryParameter("agent_id", agentId)
+            .SetOptionalQueryParameter("conversation_id", conversationId)
             .SetOptionalQueryParameter("status", status?.Value)
             .SetOptionalQueryParameter("sources", sources)
             .SetOptionalQueryParameter("priorities", priorities)
@@ -379,6 +388,7 @@ internal class TriageTicketsService : BaseService
             .SetOptionalQueryParameter("owner_user_id", ownerUserId)
             .SetOptionalQueryParameter("assignee_user_id", assigneeUserId)
             .SetOptionalQueryParameter("label", label)
+            .SetOptionalQueryParameter("merged_into_issue_id", mergedIntoIssueId)
             .SetOptionalQueryParameter("merged_into_ticket_id", mergedIntoTicketId)
             .SetOptionalQueryParameter("search", search)
             .SetOptionalQueryParameter("cursor", cursor)
@@ -398,11 +408,11 @@ internal class TriageTicketsService : BaseService
         .ReadAsStringAsync()
 #endif
             .ConfigureAwait(false);
-        global::ElevenLabs.GetAgentConversationTicketsPageResponseModel result;
+        global::ElevenLabs.GetAgentIssuesPageResponseModel result;
         try
         {
             result =
-                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.GetAgentConversationTicketsPageResponseModel>(
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.GetAgentIssuesPageResponseModel>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;
@@ -423,8 +433,8 @@ internal class TriageTicketsService : BaseService
 
     /// <summary>Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.</summary>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
-    public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentConversationTicketResponseModel> CreateAsync(
-        global::ElevenLabs.Agents.CreateAgentConversationTicketRequestModel input,
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentIssueResponseModel> CreateAsync(
+        global::ElevenLabs.CreateAgentIssueRequestModel input,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
         CancellationToken cancellationToken = default
@@ -453,11 +463,11 @@ internal class TriageTicketsService : BaseService
         .ReadAsStringAsync()
 #endif
             .ConfigureAwait(false);
-        global::ElevenLabs.AgentConversationTicketResponseModel result;
+        global::ElevenLabs.AgentIssueResponseModel result;
         try
         {
             result =
-                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.AgentConversationTicketResponseModel>(
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.AgentIssueResponseModel>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;
@@ -536,7 +546,7 @@ internal class TriageTicketsService : BaseService
 
     /// <summary>Get an agent issue by ID.</summary>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
-    public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentConversationTicketResponseModel> GetAsync(
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentIssueResponseModel> GetAsync(
         string agentqaTicketId,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
@@ -569,11 +579,11 @@ internal class TriageTicketsService : BaseService
         .ReadAsStringAsync()
 #endif
             .ConfigureAwait(false);
-        global::ElevenLabs.AgentConversationTicketResponseModel result;
+        global::ElevenLabs.AgentIssueResponseModel result;
         try
         {
             result =
-                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.AgentConversationTicketResponseModel>(
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.AgentIssueResponseModel>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;
@@ -594,8 +604,8 @@ internal class TriageTicketsService : BaseService
 
     /// <summary>Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.</summary>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
-    public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentConversationTicketResponseModel> UpdateAsync(
-        global::ElevenLabs.Agents.PatchAgentConversationTicketRequestModel input,
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentIssueResponseModel> UpdateAsync(
+        global::ElevenLabs.PatchAgentIssueRequestModel input,
         string agentqaTicketId,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
@@ -631,11 +641,11 @@ internal class TriageTicketsService : BaseService
         .ReadAsStringAsync()
 #endif
             .ConfigureAwait(false);
-        global::ElevenLabs.AgentConversationTicketResponseModel result;
+        global::ElevenLabs.AgentIssueResponseModel result;
         try
         {
             result =
-                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.AgentConversationTicketResponseModel>(
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.AgentIssueResponseModel>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;
@@ -682,8 +692,8 @@ internal class TriageTicketsService : BaseService
 
     /// <summary>Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.</summary>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
-    public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentConversationTicketResponseModel> AddCommentAsync(
-        global::ElevenLabs.Agents.AddTicketCommentRequestModel input,
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentIssueResponseModel> AddCommentAsync(
+        global::ElevenLabs.AddIssueCommentRequestModel input,
         string agentqaTicketId,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
@@ -719,11 +729,11 @@ internal class TriageTicketsService : BaseService
         .ReadAsStringAsync()
 #endif
             .ConfigureAwait(false);
-        global::ElevenLabs.AgentConversationTicketResponseModel result;
+        global::ElevenLabs.AgentIssueResponseModel result;
         try
         {
             result =
-                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.AgentConversationTicketResponseModel>(
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.AgentIssueResponseModel>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;
@@ -744,8 +754,8 @@ internal class TriageTicketsService : BaseService
 
     /// <summary>Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.</summary>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
-    public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentConversationTicketResponseModel> MergeAsync(
-        global::ElevenLabs.Agents.MergeAgentConversationTicketsRequestModel input,
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentIssueResponseModel> MergeAsync(
+        global::ElevenLabs.MergeAgentIssuesRequestModel input,
         string agentqaTicketId,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
@@ -781,11 +791,11 @@ internal class TriageTicketsService : BaseService
         .ReadAsStringAsync()
 #endif
             .ConfigureAwait(false);
-        global::ElevenLabs.AgentConversationTicketResponseModel result;
+        global::ElevenLabs.AgentIssueResponseModel result;
         try
         {
             result =
-                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.AgentConversationTicketResponseModel>(
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.AgentIssueResponseModel>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;
@@ -806,8 +816,8 @@ internal class TriageTicketsService : BaseService
 
     /// <summary>Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.</summary>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
-    public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentConversationTicketResponseModel> AddTurnCommentAsync(
-        global::ElevenLabs.Agents.AddTurnCommentRequestModel input,
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentIssueResponseModel> AddTurnCommentAsync(
+        global::ElevenLabs.AddTurnCommentRequestModel input,
         string agentqaTicketId,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
@@ -843,11 +853,11 @@ internal class TriageTicketsService : BaseService
         .ReadAsStringAsync()
 #endif
             .ConfigureAwait(false);
-        global::ElevenLabs.AgentConversationTicketResponseModel result;
+        global::ElevenLabs.AgentIssueResponseModel result;
         try
         {
             result =
-                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.AgentConversationTicketResponseModel>(
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.AgentIssueResponseModel>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;

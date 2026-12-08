@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.Services;
 using ElevenLabs.SpeechEngine;
@@ -188,14 +189,14 @@ public partial class TriageTicketsClient
         return this;
     }
 
-    /// <summary>List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.</summary>
-    public WithRawResponseTask<GetAgentConversationTicketsPageResponseModel> ListAsync(
+    /// <summary>List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.</summary>
+    public WithRawResponseTask<GetAgentIssuesPageResponseModel> ListAsync(
         string agentId,
         ListTriageTicketsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     ) =>
-        new WithRawResponseTask<GetAgentConversationTicketsPageResponseModel>(
+        new WithRawResponseTask<GetAgentIssuesPageResponseModel>(
             WithRawResponseAdapter.Wrap(
                 options,
                 () =>
@@ -210,6 +211,7 @@ public partial class TriageTicketsClient
                         request.OwnerUserId,
                         request.AssigneeUserId,
                         request.Label,
+                        request.MergedIntoIssueId,
                         request.MergedIntoTicketId,
                         request.Search,
                         request.Cursor,
@@ -220,13 +222,13 @@ public partial class TriageTicketsClient
         );
 
     /// <summary>Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.</summary>
-    public WithRawResponseTask<AgentConversationTicketResponseModel> CreateManualAsync(
+    public WithRawResponseTask<AgentIssueResponseModel> CreateManualAsync(
         string agentId,
         CreateManualTriageTicketsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     ) =>
-        new WithRawResponseTask<AgentConversationTicketResponseModel>(
+        new WithRawResponseTask<AgentIssueResponseModel>(
             WithRawResponseAdapter.Wrap(
                 options,
                 () =>
@@ -240,18 +242,19 @@ public partial class TriageTicketsClient
         );
 
     /// <summary>List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.</summary>
-    public WithRawResponseTask<GetAgentConversationTicketsPageResponseModel> ListForWorkspaceAsync(
+    public WithRawResponseTask<GetAgentIssuesPageResponseModel> ListForWorkspaceAsync(
         ListForWorkspaceTriageTicketsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     ) =>
-        new WithRawResponseTask<GetAgentConversationTicketsPageResponseModel>(
+        new WithRawResponseTask<GetAgentIssuesPageResponseModel>(
             WithRawResponseAdapter.Wrap(
                 options,
                 () =>
                     _service.ListForWorkspaceAsync(
                         request.PageSize,
                         request.AgentId,
+                        request.ConversationId,
                         request.Status,
                         request.Sources?.ToList(),
                         request.Priorities?.ToList(),
@@ -259,6 +262,7 @@ public partial class TriageTicketsClient
                         request.OwnerUserId,
                         request.AssigneeUserId,
                         request.Label,
+                        request.MergedIntoIssueId,
                         request.MergedIntoTicketId,
                         request.Search,
                         request.Cursor,
@@ -269,12 +273,12 @@ public partial class TriageTicketsClient
         );
 
     /// <summary>Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.</summary>
-    public WithRawResponseTask<AgentConversationTicketResponseModel> CreateAsync(
+    public WithRawResponseTask<AgentIssueResponseModel> CreateAsync(
         CreateTriageTicketsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     ) =>
-        new WithRawResponseTask<AgentConversationTicketResponseModel>(
+        new WithRawResponseTask<AgentIssueResponseModel>(
             WithRawResponseAdapter.Wrap(
                 options,
                 () =>
@@ -306,13 +310,13 @@ public partial class TriageTicketsClient
         );
 
     /// <summary>Get an agent issue by ID.</summary>
-    public WithRawResponseTask<AgentConversationTicketResponseModel> GetAsync(
+    public WithRawResponseTask<AgentIssueResponseModel> GetAsync(
         string agentqaTicketId,
         GetTriageTicketsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     ) =>
-        new WithRawResponseTask<AgentConversationTicketResponseModel>(
+        new WithRawResponseTask<AgentIssueResponseModel>(
             WithRawResponseAdapter.Wrap(
                 options,
                 () =>
@@ -325,13 +329,13 @@ public partial class TriageTicketsClient
         );
 
     /// <summary>Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.</summary>
-    public WithRawResponseTask<AgentConversationTicketResponseModel> UpdateAsync(
+    public WithRawResponseTask<AgentIssueResponseModel> UpdateAsync(
         string agentqaTicketId,
         UpdateTriageTicketsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     ) =>
-        new WithRawResponseTask<AgentConversationTicketResponseModel>(
+        new WithRawResponseTask<AgentIssueResponseModel>(
             WithRawResponseAdapter.Wrap(
                 options,
                 () =>
@@ -364,13 +368,13 @@ public partial class TriageTicketsClient
         );
 
     /// <summary>Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.</summary>
-    public WithRawResponseTask<AgentConversationTicketResponseModel> AddCommentAsync(
+    public WithRawResponseTask<AgentIssueResponseModel> AddCommentAsync(
         string agentqaTicketId,
         AddCommentTriageTicketsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     ) =>
-        new WithRawResponseTask<AgentConversationTicketResponseModel>(
+        new WithRawResponseTask<AgentIssueResponseModel>(
             WithRawResponseAdapter.Wrap(
                 options,
                 () =>
@@ -384,13 +388,13 @@ public partial class TriageTicketsClient
         );
 
     /// <summary>Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.</summary>
-    public WithRawResponseTask<AgentConversationTicketResponseModel> MergeAsync(
+    public WithRawResponseTask<AgentIssueResponseModel> MergeAsync(
         string agentqaTicketId,
         MergeTriageTicketsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     ) =>
-        new WithRawResponseTask<AgentConversationTicketResponseModel>(
+        new WithRawResponseTask<AgentIssueResponseModel>(
             WithRawResponseAdapter.Wrap(
                 options,
                 () =>
@@ -404,13 +408,13 @@ public partial class TriageTicketsClient
         );
 
     /// <summary>Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.</summary>
-    public WithRawResponseTask<AgentConversationTicketResponseModel> AddTurnCommentAsync(
+    public WithRawResponseTask<AgentIssueResponseModel> AddTurnCommentAsync(
         string agentqaTicketId,
         AddTurnCommentTriageTicketsRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     ) =>
-        new WithRawResponseTask<AgentConversationTicketResponseModel>(
+        new WithRawResponseTask<AgentIssueResponseModel>(
             WithRawResponseAdapter.Wrap(
                 options,
                 () =>

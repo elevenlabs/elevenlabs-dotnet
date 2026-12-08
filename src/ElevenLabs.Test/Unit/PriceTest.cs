@@ -20,7 +20,7 @@ public class PriceTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"amount\":\"0000000010.61151\",\"currency\":\"usd\"}";
+        const string wire = "{\"amount\":\"+0.61151\",\"currency\":\"usd\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.Price>(wire);
         var serialized = TestJson.Serialize(instance);

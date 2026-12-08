@@ -25,6 +25,7 @@ using ElevenLabs.PronunciationDictionaries;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -55,6 +56,14 @@ public record ReceptionProvisionResellerWorkspaceRequest : IJsonOnDeserialized
     /// <value>The business's vertical, used with `complete_onboarding`. Without it, onboarding picks the vertical as usual.</value>
     [JsonPropertyName("vertical")]
     public ReceptionVertical? Vertical { get; set; }
+
+    /// <value>The country the business starts in, as a two-letter ISO 3166-1 code (`GB` for the United Kingdom, not `UK`). For a country Reception has a language for, the receptionist starts in its most common one unless `language` is given, and the business's own prices use the country's currency. A `phone_number` has to be from this country. The owner can change it in sign-up.</value>
+    [JsonPropertyName("business_country")]
+    public string? BusinessCountry { get; set; }
+
+    /// <value>The language the receptionist starts in, as one of Reception's language codes, such as `fr`, or `pt-br` for Brazilian Portuguese; not a locale like `fr-CA` or a name like `French`. Needs `business_country`. A language set by your default template takes precedence.</value>
+    [JsonPropertyName("language")]
+    public string? Language { get; set; }
 
     /// <value>Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.</value>
     [JsonPropertyName("charge_customer")]
@@ -123,6 +132,8 @@ public record ReceptionProvisionResellerWorkspaceRequest : IJsonOnDeserialized
         return true
             && ValueEquality.AreEqual(BusinessName, other.BusinessName)
             && ValueEquality.AreEqual(Vertical, other.Vertical)
+            && ValueEquality.AreEqual(BusinessCountry, other.BusinessCountry)
+            && ValueEquality.AreEqual(Language, other.Language)
             && ValueEquality.AreEqual(ChargeCustomer, other.ChargeCustomer)
             && ValueEquality.AreEqual(Subscription, other.Subscription)
             && ValueEquality.AreEqual(PhoneNumber, other.PhoneNumber)
@@ -141,6 +152,8 @@ public record ReceptionProvisionResellerWorkspaceRequest : IJsonOnDeserialized
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(BusinessName);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Vertical);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(BusinessCountry);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Language);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ChargeCustomer);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Subscription);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(PhoneNumber);

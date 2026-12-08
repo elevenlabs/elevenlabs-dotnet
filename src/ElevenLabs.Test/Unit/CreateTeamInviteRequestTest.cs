@@ -3,7 +3,7 @@ using NUnit.Framework;
 namespace ElevenLabs.Tests;
 
 /// <summary>
-/// Round-trip coverage for <c>global::ElevenLabs.Reception.Team.CreateTeamInviteRequest</c>.
+/// Round-trip coverage for <c>global::ElevenLabs.CreateTeamInviteRequest</c>.
 /// </summary>
 /// <remarks>
 /// Asserts the wire document the model was built from comes back out of it unchanged — not merely
@@ -22,14 +22,13 @@ public class CreateTeamInviteRequestTest
     {
         const string wire = "{\"email\":\"sam@example.com\",\"role\":\"workspace_admin\"}";
 
-        var instance =
-            TestJson.Deserialize<global::ElevenLabs.Reception.Team.CreateTeamInviteRequest>(wire);
+        var instance = TestJson.Deserialize<global::ElevenLabs.CreateTeamInviteRequest>(wire);
         var serialized = TestJson.Serialize(instance);
 
         JsonAssert.AreEquivalent(
             wire,
             serialized,
-            "global::ElevenLabs.Reception.Team.CreateTeamInviteRequest did not round-trip."
+            "global::ElevenLabs.CreateTeamInviteRequest did not round-trip."
         );
     }
 }

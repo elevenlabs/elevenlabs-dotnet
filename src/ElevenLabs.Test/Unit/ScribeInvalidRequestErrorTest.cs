@@ -20,7 +20,8 @@ public class ScribeInvalidRequestErrorTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"message_type\":\"invalid_request\",\"error\":\"error\"}";
+        const string wire =
+            "{\"message_type\":\"invalid_request\",\"error\":\"error\",\"channel_index\":10}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ScribeInvalidRequestError>(wire);
         var serialized = TestJson.Serialize(instance);

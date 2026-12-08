@@ -109,6 +109,15 @@ public record SystemToolConfigInputParams
     }
 
     /// <summary>
+    /// Create an instance of SystemToolConfigInputParams with <see cref="SystemToolConfigInputParams.UpdateState"/>.
+    /// </summary>
+    public SystemToolConfigInputParams(SystemToolConfigInputParams.UpdateState value)
+    {
+        SystemToolType = "update_state";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Create an instance of SystemToolConfigInputParams with <see cref="SystemToolConfigInputParams.VoicemailDetection"/>.
     /// </summary>
     public SystemToolConfigInputParams(SystemToolConfigInputParams.VoicemailDetection value)
@@ -177,6 +186,11 @@ public record SystemToolConfigInputParams
     /// Returns true if <see cref="SystemToolType"/> is "transfer_to_number"
     /// </summary>
     public bool IsTransferToNumber => SystemToolType == "transfer_to_number";
+
+    /// <summary>
+    /// Returns true if <see cref="SystemToolType"/> is "update_state"
+    /// </summary>
+    public bool IsUpdateState => SystemToolType == "update_state";
 
     /// <summary>
     /// Returns true if <see cref="SystemToolType"/> is "voicemail_detection"
@@ -294,6 +308,17 @@ public record SystemToolConfigInputParams
             );
 
     /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.UpdateStateToolConfigInput"/> if <see cref="SystemToolType"/> is 'update_state', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="SystemToolType"/> is not 'update_state'.</exception>
+    public global::ElevenLabs.UpdateStateToolConfigInput AsUpdateState() =>
+        IsUpdateState
+            ? (global::ElevenLabs.UpdateStateToolConfigInput)Value!
+            : throw new global::System.Exception(
+                "SystemToolConfigInputParams.SystemToolType is not 'update_state'"
+            );
+
+    /// <summary>
     /// Returns the value as a <see cref="global::ElevenLabs.VoicemailDetectionToolConfig"/> if <see cref="SystemToolType"/> is 'voicemail_detection', otherwise throws an exception.
     /// </summary>
     /// <exception cref="Exception">Thrown when <see cref="SystemToolType"/> is not 'voicemail_detection'.</exception>
@@ -315,6 +340,7 @@ public record SystemToolConfigInputParams
         Func<global::ElevenLabs.StartProcedureToolConfig, T> onStartProcedure,
         Func<global::ElevenLabs.TransferToAgentToolConfigInput, T> onTransferToAgent,
         Func<global::ElevenLabs.TransferToNumberToolConfigInput, T> onTransferToNumber,
+        Func<global::ElevenLabs.UpdateStateToolConfigInput, T> onUpdateState,
         Func<global::ElevenLabs.VoicemailDetectionToolConfig, T> onVoicemailDetection,
         Func<string, object?, T> onUnknown_
     )
@@ -331,6 +357,7 @@ public record SystemToolConfigInputParams
             "start_procedure" => onStartProcedure(AsStartProcedure()),
             "transfer_to_agent" => onTransferToAgent(AsTransferToAgent()),
             "transfer_to_number" => onTransferToNumber(AsTransferToNumber()),
+            "update_state" => onUpdateState(AsUpdateState()),
             "voicemail_detection" => onVoicemailDetection(AsVoicemailDetection()),
             _ => onUnknown_(SystemToolType, Value),
         };
@@ -347,6 +374,7 @@ public record SystemToolConfigInputParams
         Action<global::ElevenLabs.StartProcedureToolConfig> onStartProcedure,
         Action<global::ElevenLabs.TransferToAgentToolConfigInput> onTransferToAgent,
         Action<global::ElevenLabs.TransferToNumberToolConfigInput> onTransferToNumber,
+        Action<global::ElevenLabs.UpdateStateToolConfigInput> onUpdateState,
         Action<global::ElevenLabs.VoicemailDetectionToolConfig> onVoicemailDetection,
         Action<string, object?> onUnknown_
     )
@@ -382,6 +410,9 @@ public record SystemToolConfigInputParams
                 break;
             case "transfer_to_number":
                 onTransferToNumber(AsTransferToNumber());
+                break;
+            case "update_state":
+                onUpdateState(AsUpdateState());
                 break;
             case "voicemail_detection":
                 onVoicemailDetection(AsVoicemailDetection());
@@ -533,6 +564,20 @@ public record SystemToolConfigInputParams
     }
 
     /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.UpdateStateToolConfigInput"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsUpdateState(out global::ElevenLabs.UpdateStateToolConfigInput? value)
+    {
+        if (SystemToolType == "update_state")
+        {
+            value = (global::ElevenLabs.UpdateStateToolConfigInput)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
     /// Attempts to cast the value to a <see cref="global::ElevenLabs.VoicemailDetectionToolConfig"/> and returns true if successful.
     /// </summary>
     public bool TryAsVoicemailDetection(out global::ElevenLabs.VoicemailDetectionToolConfig? value)
@@ -586,6 +631,10 @@ public record SystemToolConfigInputParams
 
     public static implicit operator SystemToolConfigInputParams(
         SystemToolConfigInputParams.TransferToNumber value
+    ) => new(value);
+
+    public static implicit operator SystemToolConfigInputParams(
+        SystemToolConfigInputParams.UpdateState value
     ) => new(value);
 
     public static implicit operator SystemToolConfigInputParams(
@@ -678,6 +727,12 @@ public record SystemToolConfigInputParams
                         ?? throw new JsonException(
                             "Failed to deserialize global::ElevenLabs.TransferToNumberToolConfigInput"
                         ),
+                "update_state" => json.Deserialize<global::ElevenLabs.UpdateStateToolConfigInput?>(
+                    options
+                )
+                    ?? throw new JsonException(
+                        "Failed to deserialize global::ElevenLabs.UpdateStateToolConfigInput"
+                    ),
                 "voicemail_detection" =>
                     json.Deserialize<global::ElevenLabs.VoicemailDetectionToolConfig?>(options)
                         ?? throw new JsonException(
@@ -710,6 +765,7 @@ public record SystemToolConfigInputParams
                     "start_procedure" => JsonSerializer.SerializeToNode(value.Value, options),
                     "transfer_to_agent" => JsonSerializer.SerializeToNode(value.Value, options),
                     "transfer_to_number" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "update_state" => JsonSerializer.SerializeToNode(value.Value, options),
                     "voicemail_detection" => JsonSerializer.SerializeToNode(value.Value, options),
                     _ => JsonSerializer.SerializeToNode(value.Value, options),
                 } ?? new JsonObject();
@@ -936,6 +992,26 @@ public record SystemToolConfigInputParams
 
         public static implicit operator SystemToolConfigInputParams.TransferToNumber(
             global::ElevenLabs.TransferToNumberToolConfigInput value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for update_state
+    /// </summary>
+    [Serializable]
+    public struct UpdateState
+    {
+        public UpdateState(global::ElevenLabs.UpdateStateToolConfigInput value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.UpdateStateToolConfigInput Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator SystemToolConfigInputParams.UpdateState(
+            global::ElevenLabs.UpdateStateToolConfigInput value
         ) => new(value);
     }
 

@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -51,6 +52,10 @@ public record PartialTranscript : IJsonOnDeserialized
 
     [JsonPropertyName("message_type")]
     public PartialTranscriptMessageType? MessageType { get; set; }
+
+    /// <value>Zero-based audio channel index, present on multichannel sessions.</value>
+    [JsonPropertyName("channel_index")]
+    public int? ChannelIndex { get; set; }
 
     [JsonPropertyName("text")]
     public required string Text { get; set; }
@@ -105,6 +110,7 @@ public record PartialTranscript : IJsonOnDeserialized
         // a valid expression.
         return true
             && ValueEquality.AreEqual(MessageType, other.MessageType)
+            && ValueEquality.AreEqual(ChannelIndex, other.ChannelIndex)
             && ValueEquality.AreEqual(Text, other.Text)
             && ValueEquality.AreEqual(TurnProbability, other.TurnProbability)
             && ValueEquality.AreEqual(LanguageCode, other.LanguageCode)
@@ -119,6 +125,7 @@ public record PartialTranscript : IJsonOnDeserialized
         {
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(MessageType);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(ChannelIndex);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Text);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(TurnProbability);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(LanguageCode);

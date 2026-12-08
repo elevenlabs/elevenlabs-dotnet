@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -43,8 +44,9 @@ using global::System.Text.Json.Serialization;
 namespace ElevenLabs;
 
 /// <summary>
-/// An `array` output, delivered as `content` once completed: one output per
-/// element, each an output in its own right with its own `status`. A list can
+/// An `array` output, delivered as `content` once the list exists: one output
+/// per element, each an output in its own right with its own `status`, and
+/// the array's `status` the roll-up of theirs. A list can
 /// be arbitrarily long, so `content` is its first page; when `has_more` is
 /// true, `next_cursor` leads to the rest.
 /// </summary>
@@ -80,11 +82,11 @@ public record TemplateArrayOutput : IJsonOnDeserialized
     [JsonPropertyName("type")]
     public required TemplateArrayOutputType Type { get; set; }
 
-    /// <value>The first elements of the list, in order, each following the shape of the schema's `items`. Present only when `status` is `completed`. When `has_more` is true this is not the whole list. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.</value>
+    /// <value>The first elements of the list, in order, each following the shape of the schema's `items`. Present once the list exists, possibly before `status` is `completed`; its length and element ids never change after. When `has_more` is true this is not the whole list. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.</value>
     [JsonPropertyName("content")]
     public IEnumerable<TemplateOutput>? Content { get; set; }
 
-    /// <value>Pass as `cursor` to a later endpoint to fetch the elements after `content`. `null` when `content` holds the whole list, or before the output completes. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.</value>
+    /// <value>Pass as `cursor` to a later endpoint to fetch the elements after `content`. `null` when `content` holds the whole list, or before the list exists. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.</value>
     [JsonPropertyName("next_cursor")]
     public string? NextCursor { get; set; }
 

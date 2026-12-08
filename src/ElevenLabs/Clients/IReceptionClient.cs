@@ -26,6 +26,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -50,7 +51,7 @@ namespace ElevenLabs;
 public partial interface IReceptionClient
 {
     public IReceptionistsClient Receptionists { get; }
-    public ITeamClient Team { get; }
+    public ElevenLabs.Reception.ITeamClient Team { get; }
     public ElevenLabs.Reception.IPhoneNumbersClient PhoneNumbers { get; }
     public ElevenLabs.Reception.IAssetsClient Assets { get; }
     public IServicesClient Services { get; }
@@ -64,7 +65,10 @@ public partial interface IReceptionClient
     public ElevenLabs.Reception.IWorkspacesClient Workspaces { get; }
     public ISubscriptionsClient Subscriptions { get; }
     public ITiersClient Tiers { get; }
+    public IEmailBrandingClient EmailBranding { get; }
+    public IWelcomeEmailClient WelcomeEmail { get; }
     public IBillingClient Billing { get; }
+    public IBulkOperationsClient BulkOperations { get; }
 }
 
 public partial class ReceptionClient : IReceptionClient { }

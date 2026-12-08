@@ -21,7 +21,7 @@ public class WorkspaceAnalyticsQueryResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"columns\":[\"columns\"],\"column_types\":[\"String\"],\"rows\":[[\"sunt magn\"]],\"column_units\":[\"ms\"]}";
+            "{\"columns\":[\"columns\"],\"column_types\":[\"String\"],\"rows\":[[\"dolor\"]],\"column_units\":[\"ms\"]}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.WorkspaceAnalyticsQueryResponseModel>(wire);

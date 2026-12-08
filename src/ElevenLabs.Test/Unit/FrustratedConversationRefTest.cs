@@ -21,7 +21,7 @@ public class FrustratedConversationRefTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"conversation_id\":\"conversation_id\",\"agent_id\":\"agent_id\",\"start_time_unix_secs\":10,\"overall_label\":\"positive\",\"overall_sentiment_score\":0.38,\"overall_frustration_score\":3.71}";
+            "{\"conversation_id\":\"conversation_id\",\"agent_id\":\"agent_id\",\"start_time_unix_secs\":7,\"overall_label\":\"positive\",\"overall_sentiment_score\":6.24,\"overall_frustration_score\":0.96}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.FrustratedConversationRef>(wire);
         var serialized = TestJson.Serialize(instance);

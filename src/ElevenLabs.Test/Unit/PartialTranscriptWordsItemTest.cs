@@ -21,7 +21,7 @@ public class PartialTranscriptWordsItemTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"text\":\"text\",\"start\":0.76,\"end\":8.62,\"type\":\"word\",\"speaker_id\":\"speaker_id\",\"logprob\":5.17,\"characters\":[{\"text\":\"text\",\"start\":5.67,\"end\":8.44}],\"channel_index\":9}";
+            "{\"text\":\"text\",\"start\":7.67,\"end\":3.17,\"type\":\"word\",\"speaker_id\":\"speaker_id\",\"logprob\":7.3,\"characters\":[{\"text\":\"text\",\"start\":2.6,\"end\":0.11}],\"channel_index\":8}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PartialTranscriptWordsItem>(wire);
         var serialized = TestJson.Serialize(instance);

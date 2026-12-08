@@ -25,6 +25,7 @@ using ElevenLabs.PronunciationDictionaries;
 using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -68,7 +69,7 @@ public record CreateInvitesRequest
     public string? XiApiKey { get; set; }
 
     [JsonIgnore]
-    public required global::ElevenLabs.Reception.Team.CreateTeamInviteRequest Body { get; set; }
+    public required global::ElevenLabs.CreateTeamInviteRequest Body { get; set; }
 
     /// <inheritdoc />
     public override string ToString()

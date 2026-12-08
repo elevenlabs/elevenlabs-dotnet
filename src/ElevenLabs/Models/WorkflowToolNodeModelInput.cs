@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -51,6 +52,10 @@ public record WorkflowToolNodeModelInput : IJsonOnDeserialized
 
     [JsonPropertyName("type")]
     public WorkflowToolNodeModelInputType? Type { get; set; }
+
+    /// <value>Human-readable label for the node used throughout the UI.</value>
+    [JsonPropertyName("label")]
+    public string? Label { get; set; }
 
     [JsonPropertyName("position")]
     public PositionInput? Position { get; set; }
@@ -101,6 +106,7 @@ public record WorkflowToolNodeModelInput : IJsonOnDeserialized
         // a valid expression.
         return true
             && ValueEquality.AreEqual(Type, other.Type)
+            && ValueEquality.AreEqual(Label, other.Label)
             && ValueEquality.AreEqual(Position, other.Position)
             && ValueEquality.AreEqual(EdgeOrder, other.EdgeOrder)
             && ValueEquality.AreEqual(Tools, other.Tools)
@@ -114,6 +120,7 @@ public record WorkflowToolNodeModelInput : IJsonOnDeserialized
         {
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Type);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Label);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Position);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(EdgeOrder);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Tools);

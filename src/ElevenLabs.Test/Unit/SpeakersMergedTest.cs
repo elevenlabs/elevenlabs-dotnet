@@ -21,7 +21,7 @@ public class SpeakersMergedTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"speakers_merged\",\"from_speaker_id\":\"from_speaker_id\",\"to_speaker_id\":\"to_speaker_id\"}";
+            "{\"message_type\":\"speakers_merged\",\"channel_index\":10,\"from_speaker_id\":\"from_speaker_id\",\"to_speaker_id\":\"to_speaker_id\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SpeakersMerged>(wire);
         var serialized = TestJson.Serialize(instance);

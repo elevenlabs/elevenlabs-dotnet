@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -60,6 +61,10 @@ public record OpenAiFunctionTool : IJsonOnDeserialized
 
     [JsonPropertyName("parameters")]
     public Dictionary<string, object?>? Parameters { get; set; }
+
+    /// <value>ElevenLabs extension: seconds to wait for this function's output before the call times out. Between 1 and 120, or -1 to wait indefinitely. Defaults to 20.</value>
+    [JsonPropertyName("response_timeout_secs")]
+    public int? ResponseTimeoutSecs { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
@@ -102,6 +107,7 @@ public record OpenAiFunctionTool : IJsonOnDeserialized
             && ValueEquality.AreEqual(Name, other.Name)
             && ValueEquality.AreEqual(Description, other.Description)
             && ValueEquality.AreEqual(Parameters, other.Parameters)
+            && ValueEquality.AreEqual(ResponseTimeoutSecs, other.ResponseTimeoutSecs)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -115,6 +121,7 @@ public record OpenAiFunctionTool : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Name);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Description);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Parameters);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(ResponseTimeoutSecs);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

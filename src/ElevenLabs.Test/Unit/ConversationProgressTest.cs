@@ -21,7 +21,7 @@ public class ConversationProgressTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"scheduled\":4,\"scheduled_by_type\":{\"key\":0},\"awaiting_permission\":2,\"in_progress\":2,\"awaiting_analysis\":10}";
+            "{\"scheduled\":6,\"scheduled_by_type\":{\"key\":0},\"awaiting_permission\":5,\"in_progress\":6,\"awaiting_analysis\":10}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ConversationProgress>(wire);
         var serialized = TestJson.Serialize(instance);

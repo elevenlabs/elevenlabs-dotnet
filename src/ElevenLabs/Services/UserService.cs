@@ -32,6 +32,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -70,8 +71,10 @@ internal class UserService : BaseService
     }
 
     /// <summary>Gets information about the user</summary>
+    /// <param name="includePicture">Whether to include `picture`, the photo from the user's sign-in provider.</param>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
     public async global::System.Threading.Tasks.Task<global::ElevenLabs.User> GetAsync(
+        bool? includePicture = false,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
         CancellationToken cancellationToken = default
@@ -80,6 +83,7 @@ internal class UserService : BaseService
         var resolvedConfig = GetResolvedConfig(_getAsyncConfig, requestConfig);
 
         var request = new RequestBuilder(HttpMethod.Get, "v1/user")
+            .SetOptionalQueryParameter("include_picture", includePicture)
             .SetOptionalHeader("xi-api-key", xiApiKey)
             .Build();
 

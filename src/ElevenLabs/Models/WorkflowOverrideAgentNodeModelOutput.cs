@@ -25,6 +25,7 @@ using ElevenLabs.Reception;
 using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -52,6 +53,10 @@ public record WorkflowOverrideAgentNodeModelOutput : IJsonOnDeserialized
     [JsonPropertyName("type")]
     public required WorkflowOverrideAgentNodeModelOutputType Type { get; set; }
 
+    /// <value>Human-readable label for the node used throughout the UI.</value>
+    [JsonPropertyName("label")]
+    public string? Label { get; set; }
+
     [JsonPropertyName("position")]
     public required PositionOutput Position { get; set; }
 
@@ -74,10 +79,6 @@ public record WorkflowOverrideAgentNodeModelOutput : IJsonOnDeserialized
     /// <value>IDs of additional tools that the subagent has access to. These will be used in addition to the main agent's tools.</value>
     [JsonPropertyName("additional_tool_ids")]
     public IEnumerable<string> AdditionalToolIds { get; set; } = new List<string>();
-
-    /// <value>Human-readable label for the node used throughout the UI.</value>
-    [JsonPropertyName("label")]
-    public required string Label { get; set; }
 
     [JsonPropertyName("entry_behavior")]
     public required EntryBehavior EntryBehavior { get; set; }
@@ -124,13 +125,13 @@ public record WorkflowOverrideAgentNodeModelOutput : IJsonOnDeserialized
         // a valid expression.
         return true
             && ValueEquality.AreEqual(Type, other.Type)
+            && ValueEquality.AreEqual(Label, other.Label)
             && ValueEquality.AreEqual(Position, other.Position)
             && ValueEquality.AreEqual(EdgeOrder, other.EdgeOrder)
             && ValueEquality.AreEqual(ConversationConfig, other.ConversationConfig)
             && ValueEquality.AreEqual(AdditionalPrompt, other.AdditionalPrompt)
             && ValueEquality.AreEqual(AdditionalKnowledgeBase, other.AdditionalKnowledgeBase)
             && ValueEquality.AreEqual(AdditionalToolIds, other.AdditionalToolIds)
-            && ValueEquality.AreEqual(Label, other.Label)
             && ValueEquality.AreEqual(EntryBehavior, other.EntryBehavior)
             && ValueEquality.AreEqual(AllowInterruptionsOnEntry, other.AllowInterruptionsOnEntry)
             && AdditionalProperties.Equals(other.AdditionalProperties);
@@ -143,13 +144,13 @@ public record WorkflowOverrideAgentNodeModelOutput : IJsonOnDeserialized
         {
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Type);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Label);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Position);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(EdgeOrder);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ConversationConfig);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AdditionalPrompt);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AdditionalKnowledgeBase);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AdditionalToolIds);
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Label);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(EntryBehavior);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AllowInterruptionsOnEntry);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();

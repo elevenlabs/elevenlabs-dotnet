@@ -21,7 +21,7 @@ public class TopicMetricsAggregateTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"conversation_count\":2,\"sentiment\":{\"sentiment\":{\"count\":2,\"sum\":3.56,\"min\":6.47,\"max\":0.37},\"frustration\":{\"count\":2,\"sum\":3.56,\"min\":6.47,\"max\":0.37},\"positive_count\":8,\"neutral_count\":2,\"negative_count\":0},\"evaluation_criteria\":[{\"criteria_id\":\"criteria_id\",\"success_count\":5,\"failure_count\":7,\"unknown_count\":10}]}";
+            "{\"conversation_count\":0,\"sentiment\":{\"sentiment\":{\"count\":5,\"sum\":4.8,\"min\":8.66,\"max\":9.93},\"frustration\":{\"count\":5,\"sum\":4.8,\"min\":8.66,\"max\":9.93},\"positive_count\":8,\"neutral_count\":0,\"negative_count\":10},\"evaluation_criteria\":[{\"criteria_id\":\"criteria_id\",\"success_count\":1,\"failure_count\":2,\"unknown_count\":6}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TopicMetricsAggregate>(wire);
         var serialized = TestJson.Serialize(instance);

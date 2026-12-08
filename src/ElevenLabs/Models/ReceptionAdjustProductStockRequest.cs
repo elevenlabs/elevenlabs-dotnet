@@ -25,6 +25,7 @@ using ElevenLabs.PronunciationDictionaries;
 using ElevenLabs.Reception;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;

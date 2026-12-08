@@ -21,7 +21,7 @@ public class DetailedMusicResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"composition_plan\":{\"positive_global_styles\":[\"positive_global_styles\"],\"negative_global_styles\":[\"negative_global_styles\"],\"sections\":[{\"section_name\":\"section_name\",\"positive_local_styles\":[\"positive_local_styles\"],\"negative_local_styles\":[\"negative_local_styles\"],\"duration_ms\":17109,\"lines\":[\"lines\"],\"source_from\":{\"song_id\":\"song_id\",\"range\":{\"start_ms\":5,\"end_ms\":1},\"negative_ranges\":[{\"start_ms\":5,\"end_ms\":1}]}}]},\"song_metadata\":{\"title\":\"title\",\"description\":\"description\",\"genres\":[\"genres\"],\"languages\":[\"languages\"],\"is_explicit\":false},\"words_timestamps\":[{\"word\":\"word\",\"start_ms\":10,\"end_ms\":9}],\"waveform_visual\":[3]}";
+            "{\"composition_plan\":{\"positive_global_styles\":[\"positive_global_styles\"],\"negative_global_styles\":[\"negative_global_styles\"],\"sections\":[{\"section_name\":\"section_name\",\"positive_local_styles\":[\"positive_local_styles\"],\"negative_local_styles\":[\"negative_local_styles\"],\"duration_ms\":46630,\"lines\":[\"lines\"],\"source_from\":{\"song_id\":\"song_id\",\"range\":{\"start_ms\":5,\"end_ms\":9},\"negative_ranges\":[{\"start_ms\":5,\"end_ms\":9}]}}]},\"song_metadata\":{\"title\":\"title\",\"description\":\"description\",\"genres\":[\"genres\"],\"languages\":[\"languages\"],\"is_explicit\":false},\"words_timestamps\":[{\"word\":\"word\",\"start_ms\":2,\"end_ms\":6}],\"waveform_visual\":[10]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DetailedMusicResponse>(wire);
         var serialized = TestJson.Serialize(instance);
