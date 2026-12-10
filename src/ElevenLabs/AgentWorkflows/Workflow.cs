@@ -259,6 +259,7 @@ public sealed class Workflow : WorkflowChain
         var resolvedIds = toolIds ?? new Dictionary<string, string>();
         var issues = Validate.Run(Graph);
         issues.AddRange(UnresolvedTools(resolvedIds));
+        issues.AddRange(DuplicateToolNames());
         var errors = issues.Where(issue => issue.Severity == WorkflowSeverity.Error).ToList();
         if (errors.Count > 0)
         {
@@ -398,6 +399,34 @@ public sealed class Workflow : WorkflowChain
                         )
                     );
                 }
+            }
+        }
+        return issues;
+    }
+
+    /// <summary>
+    /// A loaded node whose tool shares a name with a different tool another node uses. Only clashes still in the
+    /// graph count: the node still uses that tool id, and some node still uses the name's placeholder.
+    /// </summary>
+    private List<WorkflowIssue> DuplicateToolNames()
+    {
+        var issues = new List<WorkflowIssue>();
+        foreach (var (nodeId, placeholder, toolId) in Graph.ToolClashes)
+        {
+            if (
+                Graph.ContainsNode(nodeId)
+                && WorkflowGraph.NodeToolIds(Graph.GetNode(nodeId)).Contains(toolId)
+                && Graph.NodeOrder.Any(id => WorkflowGraph.NodeToolIds(Graph.GetNode(id)).Contains(placeholder))
+            )
+            {
+                issues.Add(
+                    new WorkflowIssue(
+                        "duplicate_tool_name",
+                        WorkflowSeverity.Error,
+                        $"Node \"{nodeId}\" uses a different tool also named \"{WorkflowGraph.DisplayTool(placeholder)}\"",
+                        nodeId
+                    )
+                );
             }
         }
         return issues;

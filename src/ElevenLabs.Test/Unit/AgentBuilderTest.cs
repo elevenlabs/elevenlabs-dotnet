@@ -420,6 +420,28 @@ public class WorkflowToolRefTest
     }
 
     [Test]
+    public void FromJsonReportsDifferentToolsSharingANameUntilTheClashingNodeIsRemoved()
+    {
+        var wf = new Workflow();
+        wf.Converse("a", "A", new ConverseOptions { ToolIds = new[] { "tool_a" } })
+            .Converse("b", "B", new ConverseOptions { ToolIds = new[] { "tool_b" } });
+        var loaded = Workflow.FromJson(
+            wf.ToJson(),
+            new Dictionary<string, Tool>
+            {
+                ["tool_a"] = Tool.Client("lookup", "Look up an order"),
+                ["tool_b"] = Tool.Client("lookup", "Look up a customer"),
+            }
+        );
+        var toolIds = AgentBuilderTest.Ids("lookup", "tool_9");
+        var ex = Assert.Throws<WorkflowValidationException>(() => loaded.Build(toolIds));
+        Assert.That(ex!.Issues.Select(issue => (issue.Code, issue.NodeId)), Is.EqualTo(new[] { ("duplicate_tool_name", (string?)"b") }));
+
+        loaded.Remove("b");
+        Assert.That(loaded.ToJson(toolIds)["nodes"]!["a"]!["additional_tool_ids"]!.ToJsonString(), Is.EqualTo("""["tool_9"]"""));
+    }
+
+    [Test]
     public void ReportsSchemaOverridesForAToolTheNodeDoesNotRunByName()
     {
         var wf = new Workflow();

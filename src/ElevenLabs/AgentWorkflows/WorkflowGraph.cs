@@ -83,6 +83,12 @@ internal sealed class WorkflowGraph
     public IEnumerable<KeyValuePair<string, Tool>> ToolRefs =>
         _toolRefOrder.Select(key => new KeyValuePair<string, Tool>(key, _toolRefs[key]));
 
+    /// <summary>
+    /// Tool ids <see cref="BindTools"/> left in a node because a different tool already held the placeholder for
+    /// their name. <c>Build()</c> reports the ones still in use, so removing or re-pointing the node clears the error.
+    /// </summary>
+    public List<(string NodeId, string Placeholder, string ToolId)> ToolClashes { get; } = new();
+
     /// <summary>The <c>Tool</c> object a placeholder stands for, or <c>null</c> for a plain tool id.</summary>
     public Tool? ToolRefFor(string id) => _toolRefs.TryGetValue(id, out var tool) ? tool : null;
 
@@ -206,22 +212,30 @@ internal sealed class WorkflowGraph
         return model;
     }
 
-    /// <summary>Swaps tool ids for the <c>Tool</c> objects they stand for. Ids missing from <paramref name="byId"/> stay as they are.</summary>
+    /// <summary>
+    /// Swaps tool ids for the <c>Tool</c> objects they stand for. Ids missing from <paramref name="byId"/> stay as they are.
+    /// So does the id of a different tool sharing an earlier one's name, which is recorded in <see cref="ToolClashes"/>.
+    /// </summary>
     public void BindTools(IReadOnlyDictionary<string, Tool> byId)
     {
-        string Swap(string id)
+        foreach (var nodeId in _nodeOrder.ToList())
         {
-            if (!byId.TryGetValue(id, out var tool))
+            string Swap(string id)
             {
-                return id;
+                if (!byId.TryGetValue(id, out var tool))
+                {
+                    return id;
+                }
+                var key = ToolPlaceholder(tool.Name);
+                if (_toolRefs.TryGetValue(key, out var known) && !ReferenceEquals(known, tool))
+                {
+                    ToolClashes.Add((nodeId, key, id));
+                    return id;
+                }
+                SetToolRef(key, tool);
+                return key;
             }
-            var key = ToolPlaceholder(tool.Name);
-            SetToolRef(key, tool);
-            return key;
-        }
-        foreach (var id in _nodeOrder.ToList())
-        {
-            _nodes[id] = MapNodeToolIds(_nodes[id], Swap);
+            _nodes[nodeId] = MapNodeToolIds(_nodes[nodeId], Swap);
         }
     }
 
@@ -417,6 +431,7 @@ internal sealed class WorkflowGraph
         LoadedOrder.Clear();
         _toolRefs.Clear();
         _toolRefOrder.Clear();
+        ToolClashes.Clear();
         PreventSubagentLoops = (workflow["prevent_subagent_loops"] as JsonValue)?.GetValue<bool>();
 
         var nodes = workflow["nodes"] as JsonObject ?? new JsonObject();
