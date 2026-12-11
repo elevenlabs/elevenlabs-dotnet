@@ -439,6 +439,39 @@ public class WorkflowToolRefTest
 
         loaded.Remove("b");
         Assert.That(loaded.ToJson(toolIds)["nodes"]!["a"]!["additional_tool_ids"]!.ToJsonString(), Is.EqualTo("""["tool_9"]"""));
+        Assert.DoesNotThrow(() => loaded.Build(toolIds));
+        // Nor does it come back for a new node that reuses the id.
+        loaded.Converse("b", "B", new ConverseOptions { ToolIds = new[] { "tool_b" } });
+        Assert.DoesNotThrow(() => loaded.Build(toolIds));
+    }
+
+    [Test]
+    public void FromJsonLetsAFreedToolNameBeTakenByTheLoadedToolThatClashedWithIt()
+    {
+        var wf = new Workflow();
+        wf.Converse("a", "A", new ConverseOptions { ToolIds = new[] { "tool_a" } })
+            .Converse("b", "B", new ConverseOptions { ToolIds = new[] { "tool_b" } });
+        var customer = Tool.Client("lookup", "Look up a customer");
+        var loaded = Workflow.FromJson(
+            wf.ToJson(),
+            new Dictionary<string, Tool> { ["tool_a"] = Tool.Client("lookup", "Look up an order"), ["tool_b"] = customer }
+        );
+        var toolIds = AgentBuilderTest.Ids("lookup", "tool_9");
+        string ToolsOf(string nodeId) => loaded.ToJson(toolIds)["nodes"]![nodeId]!["additional_tool_ids"]!.ToJsonString();
+
+        // Node "a" drops the first tool, so the name is free for the tool node "b" was loaded with.
+        loaded.Node("a").Update(new NodeUpdate { ToolIds = new[] { "tool_raw" } });
+        loaded.Converse("c", "C", new ConverseOptions { Tools = new ToolRef[] { customer } });
+        // Nodes "b" and "c" now use one tool, so both get its id.
+        Assert.That(ToolsOf("b"), Is.EqualTo("""["tool_9"]"""));
+        Assert.That(ToolsOf("c"), Is.EqualTo("""["tool_9"]"""));
+        // Once no node uses the name, node "b" keeps the id it was loaded with.
+        loaded.Node("c").Update(new NodeUpdate { ToolIds = new[] { "tool_raw" } });
+        Assert.That(ToolsOf("b"), Is.EqualTo("""["tool_b"]"""));
+        // A different tool taking the name still clashes with node "b".
+        loaded.Node("c").Update(new NodeUpdate { Tools = new ToolRef[] { Tool.Client("lookup", "Look up a refund") } });
+        var ex = Assert.Throws<WorkflowValidationException>(() => loaded.Build(toolIds));
+        Assert.That(ex!.Issues.Select(issue => (issue.Code, issue.NodeId)), Is.EqualTo(new[] { ("duplicate_tool_name", (string?)"b") }));
     }
 
     [Test]

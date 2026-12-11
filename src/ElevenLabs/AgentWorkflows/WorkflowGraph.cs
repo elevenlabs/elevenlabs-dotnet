@@ -86,8 +86,9 @@ internal sealed class WorkflowGraph
     /// <summary>
     /// Tool ids <see cref="BindTools"/> left in a node because a different tool already held the placeholder for
     /// their name. <c>Build()</c> reports the ones still in use, so removing or re-pointing the node clears the error.
+    /// <c>Tool</c> is the tool <c>ToolId</c> stands for: the same tool under the placeholder is no clash.
     /// </summary>
-    public List<(string NodeId, string Placeholder, string ToolId)> ToolClashes { get; } = new();
+    public List<(string NodeId, string Placeholder, string ToolId, Tool Tool)> ToolClashes { get; } = new();
 
     /// <summary>The <c>Tool</c> object a placeholder stands for, or <c>null</c> for a plain tool id.</summary>
     public Tool? ToolRefFor(string id) => _toolRefs.TryGetValue(id, out var tool) ? tool : null;
@@ -229,7 +230,7 @@ internal sealed class WorkflowGraph
                 var key = ToolPlaceholder(tool.Name);
                 if (_toolRefs.TryGetValue(key, out var known) && !ReferenceEquals(known, tool))
                 {
-                    ToolClashes.Add((nodeId, key, id));
+                    ToolClashes.Add((nodeId, key, id, tool));
                     return id;
                 }
                 SetToolRef(key, tool);
@@ -256,6 +257,8 @@ internal sealed class WorkflowGraph
         {
             _nodeOrder.Remove(id);
         }
+        // A new node that reuses the id starts without the removed node's clashes.
+        ToolClashes.RemoveAll(clash => clash.NodeId == id);
     }
 
     public void Issue(string code, string message, string? nodeId) =>
