@@ -21,7 +21,7 @@ public class AudioKeyMomentTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"timestamp_ms\":0,\"type\":\"type\",\"description\":\"description\"}";
+            "{\"timestamp_ms\":3,\"type\":\"type\",\"description\":\"description\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AudioKeyMoment>(wire);
         var serialized = TestJson.Serialize(instance);

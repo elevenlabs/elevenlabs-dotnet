@@ -21,7 +21,7 @@ public class InvoiceResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"amount_due_cents\":5,\"subtotal_cents\":1,\"tax_cents\":2,\"discount_percent_off\":7.07,\"discount_amount_off\":2.43,\"discounts\":[{\"discount_percent_off\":3.85,\"discount_amount_off\":9.06}],\"next_payment_attempt_unix\":7,\"payment_intent_status\":\"canceled\",\"payment_intent_statusses\":[\"canceled\"]}";
+            "{\"amount_due_cents\":7,\"subtotal_cents\":10,\"tax_cents\":0,\"discount_percent_off\":3.99,\"discount_amount_off\":6.15,\"discounts\":[{\"discount_percent_off\":1.51,\"discount_amount_off\":0.83}],\"next_payment_attempt_unix\":5,\"payment_intent_status\":\"canceled\",\"payment_intent_statusses\":[\"canceled\"]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.InvoiceResponse>(wire);
         var serialized = TestJson.Serialize(instance);

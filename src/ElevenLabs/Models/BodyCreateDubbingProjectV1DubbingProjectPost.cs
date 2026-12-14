@@ -83,6 +83,10 @@ public record BodyCreateDubbingProjectV1DubbingProjectPost : IJsonOnDeserialized
     [JsonPropertyName("target_language")]
     public string? TargetLanguage { get; set; }
 
+    /// <value>Queue priority of this project, from 0 (lowest, the default) to 9 (highest). When your workspace has more dubbing work waiting than its concurrency limit allows, waiting work from higher-priority projects on the same model starts first; work of equal priority starts in the order it was submitted. It only reorders your own waiting work (shared by all workspaces under one consolidated billing account), and does not affect work already running, cost, or your place relative to other accounts.</value>
+    [JsonPropertyName("priority")]
+    public int? Priority { get; set; }
+
     /// <value>Enterprise only. Optional JSON transcript to use instead of transcribing the source: a `{"segments": [...]}` document, at most 20,000 segments and 4 MiB. See [Bring your own transcript](https://elevenlabs.io/docs/eleven-api/guides/how-to/dubbing/bring-your-own-transcript) for the segment fields and their constraints. `source_language` is required whenever a transcript is provided. If any segment carries a `translation`, `target_language` is required and every segment must carry one; those translations seed the target created via `target_language`, which then skips machine translation.</value>
     [JsonPropertyName("transcript")]
     public FileParameter? Transcript { get; set; }
@@ -132,6 +136,7 @@ public record BodyCreateDubbingProjectV1DubbingProjectPost : IJsonOnDeserialized
             && ValueEquality.AreEqual(Keyterms, other.Keyterms)
             && ValueEquality.AreEqual(WebhookIds, other.WebhookIds)
             && ValueEquality.AreEqual(TargetLanguage, other.TargetLanguage)
+            && ValueEquality.AreEqual(Priority, other.Priority)
             && ValueEquality.AreEqual(Transcript, other.Transcript)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
@@ -150,6 +155,7 @@ public record BodyCreateDubbingProjectV1DubbingProjectPost : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Keyterms);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(WebhookIds);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(TargetLanguage);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Priority);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Transcript);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;

@@ -21,7 +21,7 @@ public class PreviewAudioDbModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"voice_id\":\"voice_id\",\"text\":\"text\",\"audio_url\":\"audio_url\",\"hls_manifest_url\":\"hls_manifest_url\",\"dash_manifest_url\":\"dash_manifest_url\",\"is_auto_generated\":false,\"generated_at_unix\":2}";
+            "{\"voice_id\":\"voice_id\",\"text\":\"text\",\"audio_url\":\"audio_url\",\"hls_manifest_url\":\"hls_manifest_url\",\"dash_manifest_url\":\"dash_manifest_url\",\"is_auto_generated\":false,\"generated_at_unix\":0}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PreviewAudioDbModel>(wire);
         var serialized = TestJson.Serialize(instance);

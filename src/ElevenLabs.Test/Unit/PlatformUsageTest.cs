@@ -21,7 +21,7 @@ public class PlatformUsageTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"category_usage\":{\"key\":{\"credits\":1,\"price\":7.42,\"quantity\":9.38}}}";
+            "{\"category_usage\":{\"key\":{\"credits\":10,\"price\":9.79,\"quantity\":9.12}}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PlatformUsage>(wire);
         var serialized = TestJson.Serialize(instance);

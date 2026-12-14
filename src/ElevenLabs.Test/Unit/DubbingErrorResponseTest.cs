@@ -20,7 +20,7 @@ public class DubbingErrorResponseTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"code\":\"code\",\"message\":\"message\",\"retryable\":false}";
+        const string wire = "{\"code\":\"code\",\"message\":\"message\",\"retryable\":true}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DubbingErrorResponse>(wire);
         var serialized = TestJson.Serialize(instance);

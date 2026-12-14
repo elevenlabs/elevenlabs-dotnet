@@ -64,7 +64,7 @@ public partial class WorkspaceClient
         Members = new ElevenLabs.Workspace.MembersClient(httpClient);
         Invites = new ElevenLabs.Workspace.InvitesClient(httpClient);
         Resources = new ResourcesClient(httpClient);
-        Usage = new UsageClient(httpClient);
+        Usage = new ElevenLabs.Workspace.UsageClient(httpClient);
         Analytics = new ElevenLabs.Workspace.AnalyticsClient(httpClient);
     }
 
@@ -74,7 +74,7 @@ public partial class WorkspaceClient
     public ElevenLabs.Workspace.IMembersClient Members { get; }
     public ElevenLabs.Workspace.IInvitesClient Invites { get; }
     public IResourcesClient Resources { get; }
-    public IUsageClient Usage { get; }
+    public ElevenLabs.Workspace.IUsageClient Usage { get; }
     public ElevenLabs.Workspace.IAnalyticsClient Analytics { get; }
 
     /// <summary>

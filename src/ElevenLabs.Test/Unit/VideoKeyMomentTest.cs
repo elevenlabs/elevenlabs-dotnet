@@ -21,7 +21,7 @@ public class VideoKeyMomentTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"timestamp_ms\":6,\"type\":\"type\",\"description\":\"description\"}";
+            "{\"timestamp_ms\":9,\"type\":\"type\",\"description\":\"description\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.VideoKeyMoment>(wire);
         var serialized = TestJson.Serialize(instance);

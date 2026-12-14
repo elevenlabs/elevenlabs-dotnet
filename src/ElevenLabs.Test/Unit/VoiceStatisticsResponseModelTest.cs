@@ -21,7 +21,7 @@ public class VoiceStatisticsResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"project_voice_ref_id\":\"project_voice_ref_id\",\"characters_unconverted\":4,\"characters_converted\":10,\"credits_needed_to_convert\":3}";
+            "{\"project_voice_ref_id\":\"project_voice_ref_id\",\"characters_unconverted\":10,\"characters_converted\":3,\"credits_needed_to_convert\":3}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.VoiceStatisticsResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

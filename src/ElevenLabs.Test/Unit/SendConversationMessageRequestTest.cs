@@ -21,7 +21,7 @@ public class SendConversationMessageRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"input\":[{\"type\":\"user_message\",\"content\":[{\"type\":\"text\",\"text\":\"text\"}]}],\"background\":true}";
+            "{\"input\":[{\"type\":\"user_message\",\"content\":[{\"type\":\"text\",\"text\":\"text\"}]}],\"background\":false}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Agents.SendConversationMessageRequest>(wire);

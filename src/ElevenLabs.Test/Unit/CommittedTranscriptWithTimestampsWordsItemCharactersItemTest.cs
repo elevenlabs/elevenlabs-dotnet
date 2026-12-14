@@ -20,7 +20,7 @@ public class CommittedTranscriptWithTimestampsWordsItemCharactersItemTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"text\":\"text\",\"start\":3.21,\"end\":5.27}";
+        const string wire = "{\"text\":\"text\",\"start\":9,\"end\":6.38}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.CommittedTranscriptWithTimestampsWordsItemCharactersItem>(

@@ -121,16 +121,6 @@ public partial class TicketsClient
         return this;
     }
 
-    /// <summary>
-    /// Sets method-level configuration for <c>DeleteAsync</c>.
-    /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
-    /// </summary>
-    public ITicketsClient SetDeleteAsyncConfig(global::ElevenLabs.Config.RequestConfig config)
-    {
-        _service.SetDeleteAsyncConfig(config);
-        return this;
-    }
-
     /// <summary>List tickets</summary>
     public WithRawResponseTask<PaginatedResultTicketListItemResponse_> ListAsync(
         ListTicketsRequest request,
@@ -231,25 +221,6 @@ public partial class TicketsClient
                 () =>
                     _service.UpdateAsync(
                         request.Body,
-                        ticketId,
-                        request.XiApiKey,
-                        cancellationToken: cancellationToken
-                    )
-            )
-        );
-
-    /// <summary>Delete ticket</summary>
-    public WithRawResponseTask DeleteAsync(
-        string ticketId,
-        DeleteTicketsRequest request,
-        RequestOptions? options = null,
-        CancellationToken cancellationToken = default
-    ) =>
-        new WithRawResponseTask(
-            WithRawResponseAdapter.WrapVoid(
-                options,
-                () =>
-                    _service.DeleteAsync(
                         ticketId,
                         request.XiApiKey,
                         cancellationToken: cancellationToken

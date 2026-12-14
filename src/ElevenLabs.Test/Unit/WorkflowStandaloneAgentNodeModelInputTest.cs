@@ -21,7 +21,7 @@ public class WorkflowStandaloneAgentNodeModelInputTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"type\":\"standalone_agent\",\"label\":\"label\",\"position\":{\"x\":6.27,\"y\":1.61},\"edge_order\":[\"edge_order\"],\"agent_id\":\"agent_id\",\"branch_id\":\"branch_id\",\"node_id\":\"node_id\",\"delay_ms\":7,\"transfer_message\":\"transfer_message\",\"enable_transferred_agent_first_message\":false,\"preserve_client_tts_overrides\":true,\"preserve_voice_settings\":false}";
+            "{\"type\":\"standalone_agent\",\"label\":\"label\",\"position\":{\"x\":7.09,\"y\":0.33},\"edge_order\":[\"edge_order\"],\"agent_id\":\"agent_id\",\"branch_id\":\"branch_id\",\"node_id\":\"node_id\",\"delay_ms\":1,\"transfer_message\":\"transfer_message\",\"enable_transferred_agent_first_message\":true,\"preserve_client_tts_overrides\":true,\"preserve_voice_settings\":true}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.WorkflowStandaloneAgentNodeModelInput>(wire);

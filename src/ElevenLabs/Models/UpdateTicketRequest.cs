@@ -50,6 +50,9 @@ public record UpdateTicketRequest : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
+    [JsonPropertyName("archived")]
+    public bool? Archived { get; set; }
+
     [JsonPropertyName("subject")]
     public string? Subject { get; set; }
 
@@ -111,6 +114,7 @@ public record UpdateTicketRequest : IJsonOnDeserialized
         // large collections. Anchored on `true` so a model with no declared properties still emits
         // a valid expression.
         return true
+            && ValueEquality.AreEqual(Archived, other.Archived)
             && ValueEquality.AreEqual(Subject, other.Subject)
             && ValueEquality.AreEqual(Status, other.Status)
             && ValueEquality.AreEqual(Priority, other.Priority)
@@ -128,6 +132,7 @@ public record UpdateTicketRequest : IJsonOnDeserialized
         unchecked
         {
             var hash = 17;
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Archived);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Subject);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Status);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Priority);

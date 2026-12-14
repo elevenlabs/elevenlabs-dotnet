@@ -80,7 +80,7 @@ public partial class DubbingApi : IDubbingApi, IAsyncDisposable, IDisposable, IN
             {
                 new KeyValuePair<string, string?>("X-Fern-Language", "C#"),
                 new KeyValuePair<string, string?>("X-Fern-SDK-Name", "ElevenLabs"),
-                new KeyValuePair<string, string?>("X-Fern-SDK-Version", "1.2.0"),
+                new KeyValuePair<string, string?>("X-Fern-SDK-Version", "1.3.1"),
             },
             (_, _, _) =>
                 Task.FromResult<IReadOnlyDictionary<string, string>>(

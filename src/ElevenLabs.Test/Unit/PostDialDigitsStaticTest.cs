@@ -20,7 +20,7 @@ public class PostDialDigitsStaticTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"type\":\"static\",\"value\":\"96\"}";
+        const string wire = "{\"type\":\"static\",\"value\":\"6**7\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PostDialDigitsStatic>(wire);
         var serialized = TestJson.Serialize(instance);

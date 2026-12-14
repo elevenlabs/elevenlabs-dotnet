@@ -21,7 +21,7 @@ public class UpsertOrderItemResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"item_id\":\"proditem_xf9gz3cnnuplz2mxa8iaw59m9a\",\"quote\":{\"amount_usd\":8.76}}";
+            "{\"item_id\":\"proditem_i8264ur21d241nromcbrf6v2vl\",\"quote\":{\"amount_usd\":0.08}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.UpsertOrderItemResponse>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -21,7 +21,7 @@ public class BodyStreamComposedMusicV1MusicStreamPostTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"prompt\":\"prompt\",\"composition_plan\":{\"positive_global_styles\":[\"positive_global_styles\"],\"negative_global_styles\":[\"negative_global_styles\"],\"sections\":[{\"section_name\":\"section_name\",\"positive_local_styles\":[\"positive_local_styles\"],\"negative_local_styles\":[\"negative_local_styles\"],\"duration_ms\":46630,\"lines\":[\"lines\"],\"source_from\":{\"song_id\":\"song_id\",\"range\":{\"start_ms\":5,\"end_ms\":9},\"negative_ranges\":[{\"start_ms\":5,\"end_ms\":9}]}}]},\"music_length_ms\":113003,\"model_id\":\"music_v1\",\"seed\":1264367188,\"force_instrumental\":true,\"finetune_id\":\"finetune_id\",\"store_for_inpainting\":true}";
+            "{\"prompt\":\"prompt\",\"composition_plan\":{\"positive_global_styles\":[\"positive_global_styles\"],\"negative_global_styles\":[\"negative_global_styles\"],\"sections\":[{\"section_name\":\"section_name\",\"positive_local_styles\":[\"positive_local_styles\"],\"negative_local_styles\":[\"negative_local_styles\"],\"duration_ms\":58318,\"lines\":[\"lines\"],\"source_from\":{\"song_id\":\"song_id\",\"range\":{\"start_ms\":8,\"end_ms\":9},\"negative_ranges\":[{\"start_ms\":8,\"end_ms\":9}]}}]},\"music_length_ms\":325149,\"model_id\":\"music_v1\",\"seed\":1156735872,\"force_instrumental\":true,\"finetune_id\":\"finetune_id\",\"finetune_strength\":1,\"store_for_inpainting\":false}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.BodyStreamComposedMusicV1MusicStreamPost>(wire);

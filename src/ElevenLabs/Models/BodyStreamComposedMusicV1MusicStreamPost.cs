@@ -77,6 +77,10 @@ public record BodyStreamComposedMusicV1MusicStreamPost : IJsonOnDeserialized
     [JsonPropertyName("finetune_id")]
     public string? FinetuneId { get; set; }
 
+    /// <value>How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.</value>
+    [JsonPropertyName("finetune_strength")]
+    public double? FinetuneStrength { get; set; }
+
     /// <value>Whether to store the generated song for inpainting.</value>
     [JsonPropertyName("store_for_inpainting")]
     public bool? StoreForInpainting { get; set; }
@@ -125,6 +129,7 @@ public record BodyStreamComposedMusicV1MusicStreamPost : IJsonOnDeserialized
             && ValueEquality.AreEqual(Seed, other.Seed)
             && ValueEquality.AreEqual(ForceInstrumental, other.ForceInstrumental)
             && ValueEquality.AreEqual(FinetuneId, other.FinetuneId)
+            && ValueEquality.AreEqual(FinetuneStrength, other.FinetuneStrength)
             && ValueEquality.AreEqual(StoreForInpainting, other.StoreForInpainting)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
@@ -142,6 +147,7 @@ public record BodyStreamComposedMusicV1MusicStreamPost : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Seed);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ForceInstrumental);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(FinetuneId);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(FinetuneStrength);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(StoreForInpainting);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;

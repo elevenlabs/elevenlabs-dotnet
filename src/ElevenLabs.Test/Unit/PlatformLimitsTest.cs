@@ -21,7 +21,7 @@ public class PlatformLimitsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"credits\":{\"limit\":5,\"usage\":7},\"pvc\":{\"limit\":1},\"concurrency\":{\"limit\":1},\"dubbing_concurrency\":{\"limit\":1},\"music_concurrency\":{\"limit\":1}}";
+            "{\"credits\":{\"limit\":1,\"usage\":1},\"pvc\":{\"limit\":10},\"concurrency\":{\"limit\":10},\"dubbing_concurrency\":{\"limit\":10},\"music_concurrency\":{\"limit\":10}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PlatformLimits>(wire);
         var serialized = TestJson.Serialize(instance);

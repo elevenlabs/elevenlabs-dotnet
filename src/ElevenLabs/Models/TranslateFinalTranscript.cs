@@ -56,6 +56,10 @@ public record TranslateFinalTranscript : IJsonOnDeserialized
     [JsonPropertyName("text")]
     public required string Text { get; set; }
 
+    /// <value>The detected language of the segment's speech, as an ISO 639 code (for example `en`, `zh` or `yue`), detected the same way as the realtime speech-to-text `language_code`. Null when the language could not be determined.</value>
+    [JsonPropertyName("language_code")]
+    public string? LanguageCode { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -95,6 +99,7 @@ public record TranslateFinalTranscript : IJsonOnDeserialized
         return true
             && ValueEquality.AreEqual(MessageType, other.MessageType)
             && ValueEquality.AreEqual(Text, other.Text)
+            && ValueEquality.AreEqual(LanguageCode, other.LanguageCode)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -106,6 +111,7 @@ public record TranslateFinalTranscript : IJsonOnDeserialized
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(MessageType);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Text);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LanguageCode);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

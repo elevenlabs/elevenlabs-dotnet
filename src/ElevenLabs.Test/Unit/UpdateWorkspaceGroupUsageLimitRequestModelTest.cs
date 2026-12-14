@@ -20,7 +20,7 @@ public class UpdateWorkspaceGroupUsageLimitRequestModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"usage_limit\":0}";
+        const string wire = "{\"usage_limit\":1}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Workspace.UpdateWorkspaceGroupUsageLimitRequestModel>(

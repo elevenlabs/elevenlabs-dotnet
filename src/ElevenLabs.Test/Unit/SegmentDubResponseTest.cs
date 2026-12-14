@@ -20,7 +20,7 @@ public class SegmentDubResponseTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"version\":2}";
+        const string wire = "{\"version\":8}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SegmentDubResponse>(wire);
         var serialized = TestJson.Serialize(instance);

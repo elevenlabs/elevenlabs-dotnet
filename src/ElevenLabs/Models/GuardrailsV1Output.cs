@@ -59,6 +59,14 @@ public record GuardrailsV1Output : IJsonOnDeserialized
     [JsonPropertyName("prompt_injection")]
     public PromptInjectionGuardrail? PromptInjection { get; set; }
 
+    /// <value>Flags caller audio as synthetic. There is no configurable trigger action.</value>
+    [JsonPropertyName("synthetic_voice")]
+    public SyntheticVoiceGuardrail? SyntheticVoice { get; set; }
+
+    /// <value>Flags caller audio as human. There is no configurable trigger action.</value>
+    [JsonPropertyName("human_voice")]
+    public HumanVoiceGuardrail? HumanVoice { get; set; }
+
     [JsonPropertyName("content")]
     public ContentGuardrailOutput? Content { get; set; }
 
@@ -106,6 +114,8 @@ public record GuardrailsV1Output : IJsonOnDeserialized
             && ValueEquality.AreEqual(Version, other.Version)
             && ValueEquality.AreEqual(Focus, other.Focus)
             && ValueEquality.AreEqual(PromptInjection, other.PromptInjection)
+            && ValueEquality.AreEqual(SyntheticVoice, other.SyntheticVoice)
+            && ValueEquality.AreEqual(HumanVoice, other.HumanVoice)
             && ValueEquality.AreEqual(Content, other.Content)
             && ValueEquality.AreEqual(Custom, other.Custom)
             && AdditionalProperties.Equals(other.AdditionalProperties);
@@ -120,6 +130,8 @@ public record GuardrailsV1Output : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Version);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Focus);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(PromptInjection);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(SyntheticVoice);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(HumanVoice);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Content);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Custom);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();

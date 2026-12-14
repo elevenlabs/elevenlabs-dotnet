@@ -20,7 +20,7 @@ public class GetMemberUsageLimitResponseModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"usage_limit\":7}";
+        const string wire = "{\"usage_limit\":6}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.GetMemberUsageLimitResponseModel>(
             wire

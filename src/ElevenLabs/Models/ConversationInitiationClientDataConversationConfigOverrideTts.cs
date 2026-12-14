@@ -79,6 +79,10 @@ public record ConversationInitiationClientDataConversationConfigOverrideTts : IJ
     [JsonPropertyName("clone_strength")]
     public double? CloneStrength { get; set; }
 
+    /// <value>The gain in dB for generated speech</value>
+    [JsonPropertyName("gain_db")]
+    public double? GainDb { get; set; }
+
     /// <value>The pronunciation dictionary locators</value>
     [JsonPropertyName("pronunciation_dictionary_locators")]
     public IEnumerable<ConversationInitiationClientDataConversationConfigOverrideTtsPronunciationDictionaryLocatorsItem>? PronunciationDictionaryLocators { get; set; }
@@ -127,6 +131,7 @@ public record ConversationInitiationClientDataConversationConfigOverrideTts : IJ
             && ValueEquality.AreEqual(Speed, other.Speed)
             && ValueEquality.AreEqual(SimilarityBoost, other.SimilarityBoost)
             && ValueEquality.AreEqual(CloneStrength, other.CloneStrength)
+            && ValueEquality.AreEqual(GainDb, other.GainDb)
             && ValueEquality.AreEqual(
                 PronunciationDictionaryLocators,
                 other.PronunciationDictionaryLocators
@@ -147,6 +152,7 @@ public record ConversationInitiationClientDataConversationConfigOverrideTts : IJ
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Speed);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SimilarityBoost);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CloneStrength);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(GainDb);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(PronunciationDictionaryLocators);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;

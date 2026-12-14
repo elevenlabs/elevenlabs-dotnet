@@ -78,6 +78,10 @@ public record TtsConversationalConfigOverrideConfig : IJsonOnDeserialized
     [JsonPropertyName("clone_strength")]
     public bool? CloneStrength { get; set; }
 
+    /// <value>Whether to allow overriding the gain_db field.</value>
+    [JsonPropertyName("gain_db")]
+    public bool? GainDb { get; set; }
+
     /// <value>Whether to allow overriding the pronunciation_dictionary_locators field.</value>
     [JsonPropertyName("pronunciation_dictionary_locators")]
     public bool? PronunciationDictionaryLocators { get; set; }
@@ -126,6 +130,7 @@ public record TtsConversationalConfigOverrideConfig : IJsonOnDeserialized
             && ValueEquality.AreEqual(Speed, other.Speed)
             && ValueEquality.AreEqual(SimilarityBoost, other.SimilarityBoost)
             && ValueEquality.AreEqual(CloneStrength, other.CloneStrength)
+            && ValueEquality.AreEqual(GainDb, other.GainDb)
             && ValueEquality.AreEqual(
                 PronunciationDictionaryLocators,
                 other.PronunciationDictionaryLocators
@@ -146,6 +151,7 @@ public record TtsConversationalConfigOverrideConfig : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Speed);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SimilarityBoost);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CloneStrength);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(GainDb);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(PronunciationDictionaryLocators);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;

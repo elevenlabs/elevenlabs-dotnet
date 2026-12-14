@@ -91,6 +91,10 @@ public record TtsConversationalConfigOutput : IJsonOnDeserialized
     [JsonPropertyName("clone_strength")]
     public double? CloneStrength { get; set; }
 
+    /// <value>The gain in dB for generated speech</value>
+    [JsonPropertyName("gain_db")]
+    public double? GainDb { get; set; }
+
     /// <value>Method for converting numbers to words before sending to TTS</value>
     [JsonPropertyName("text_normalisation_type")]
     public TextNormalisationType? TextNormalisationType { get; set; }
@@ -155,6 +159,7 @@ public record TtsConversationalConfigOutput : IJsonOnDeserialized
             && ValueEquality.AreEqual(Speed, other.Speed)
             && ValueEquality.AreEqual(SimilarityBoost, other.SimilarityBoost)
             && ValueEquality.AreEqual(CloneStrength, other.CloneStrength)
+            && ValueEquality.AreEqual(GainDb, other.GainDb)
             && ValueEquality.AreEqual(TextNormalisationType, other.TextNormalisationType)
             && ValueEquality.AreEqual(
                 PronunciationDictionaryLocators,
@@ -182,6 +187,7 @@ public record TtsConversationalConfigOutput : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Speed);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SimilarityBoost);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CloneStrength);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(GainDb);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(TextNormalisationType);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(PronunciationDictionaryLocators);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(EnablePhonemeTags);

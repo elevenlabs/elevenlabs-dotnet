@@ -75,6 +75,30 @@ public record SpeechToSpeechStreamRequest : IJsonOnDeserialized
     [JsonPropertyName("file_format")]
     public SpeechToSpeechStreamRequestFileFormat? FileFormat { get; set; }
 
+    /// <value>Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.</value>
+    [JsonPropertyName("voice_changer_mode")]
+    public SpeechToSpeechStreamRequestVoiceChangerMode? VoiceChangerMode { get; set; }
+
+    /// <value>Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.</value>
+    [JsonPropertyName("pitch_shift_semitones")]
+    public double? PitchShiftSemitones { get; set; }
+
+    /// <value>Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.</value>
+    [JsonPropertyName("accent_strength")]
+    public double? AccentStrength { get; set; }
+
+    /// <value>Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.</value>
+    [JsonPropertyName("melody_strength")]
+    public double? MelodyStrength { get; set; }
+
+    /// <value>Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.</value>
+    [JsonPropertyName("cadence_strength")]
+    public double? CadenceStrength { get; set; }
+
+    /// <value>Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.</value>
+    [JsonPropertyName("target_accent")]
+    public SpeechToSpeechStreamRequestTargetAccent? TargetAccent { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -118,6 +142,12 @@ public record SpeechToSpeechStreamRequest : IJsonOnDeserialized
             && ValueEquality.AreEqual(Seed, other.Seed)
             && ValueEquality.AreEqual(RemoveBackgroundNoise, other.RemoveBackgroundNoise)
             && ValueEquality.AreEqual(FileFormat, other.FileFormat)
+            && ValueEquality.AreEqual(VoiceChangerMode, other.VoiceChangerMode)
+            && ValueEquality.AreEqual(PitchShiftSemitones, other.PitchShiftSemitones)
+            && ValueEquality.AreEqual(AccentStrength, other.AccentStrength)
+            && ValueEquality.AreEqual(MelodyStrength, other.MelodyStrength)
+            && ValueEquality.AreEqual(CadenceStrength, other.CadenceStrength)
+            && ValueEquality.AreEqual(TargetAccent, other.TargetAccent)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -133,6 +163,12 @@ public record SpeechToSpeechStreamRequest : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Seed);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(RemoveBackgroundNoise);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(FileFormat);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(VoiceChangerMode);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(PitchShiftSemitones);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(AccentStrength);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(MelodyStrength);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(CadenceStrength);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(TargetAccent);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

@@ -21,7 +21,7 @@ public class ProjectVideoThumbnailSheetResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"start_thumbnail_index\":10,\"thumbnail_count\":3,\"signed_cloud_url\":\"signed_cloud_url\"}";
+            "{\"start_thumbnail_index\":3,\"thumbnail_count\":4,\"signed_cloud_url\":\"signed_cloud_url\"}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ProjectVideoThumbnailSheetResponseModel>(wire);

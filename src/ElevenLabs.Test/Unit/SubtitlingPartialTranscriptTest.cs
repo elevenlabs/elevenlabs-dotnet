@@ -20,7 +20,8 @@ public class SubtitlingPartialTranscriptTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"message_type\":\"partial_transcript\",\"text\":\"text\"}";
+        const string wire =
+            "{\"message_type\":\"partial_transcript\",\"text\":\"text\",\"language_code\":\"language_code\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SubtitlingPartialTranscript>(wire);
         var serialized = TestJson.Serialize(instance);

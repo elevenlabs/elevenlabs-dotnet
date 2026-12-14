@@ -100,6 +100,15 @@ public record GetTicketResponseEventsItem
     }
 
     /// <summary>
+    /// Create an instance of GetTicketResponseEventsItem with <see cref="GetTicketResponseEventsItem.TicketArchived"/>.
+    /// </summary>
+    public GetTicketResponseEventsItem(GetTicketResponseEventsItem.TicketArchived value)
+    {
+        Type = "ticket_archived";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Create an instance of GetTicketResponseEventsItem with <see cref="GetTicketResponseEventsItem.TicketCreated"/>.
     /// </summary>
     public GetTicketResponseEventsItem(GetTicketResponseEventsItem.TicketCreated value)
@@ -172,6 +181,11 @@ public record GetTicketResponseEventsItem
     /// Returns true if <see cref="Type"/> is "tag_ids_changed"
     /// </summary>
     public bool IsTagIdsChanged => Type == "tag_ids_changed";
+
+    /// <summary>
+    /// Returns true if <see cref="Type"/> is "ticket_archived"
+    /// </summary>
+    public bool IsTicketArchived => Type == "ticket_archived";
 
     /// <summary>
     /// Returns true if <see cref="Type"/> is "ticket_created"
@@ -283,6 +297,17 @@ public record GetTicketResponseEventsItem
             );
 
     /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.TicketArchivedEventResponse"/> if <see cref="Type"/> is 'ticket_archived', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'ticket_archived'.</exception>
+    public global::ElevenLabs.TicketArchivedEventResponse AsTicketArchived() =>
+        IsTicketArchived
+            ? (global::ElevenLabs.TicketArchivedEventResponse)Value!
+            : throw new global::System.Exception(
+                "GetTicketResponseEventsItem.Type is not 'ticket_archived'"
+            );
+
+    /// <summary>
     /// Returns the value as a <see cref="global::ElevenLabs.TicketCreatedEventResponse"/> if <see cref="Type"/> is 'ticket_created', otherwise throws an exception.
     /// </summary>
     /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'ticket_created'.</exception>
@@ -317,6 +342,7 @@ public record GetTicketResponseEventsItem
         Func<global::ElevenLabs.TicketSubjectChangedEventResponse, T> onSubjectChanged,
         Func<global::ElevenLabs.TicketSubscribersChangedEventResponse, T> onSubscribersChanged,
         Func<global::ElevenLabs.TicketTagIdsChangedEventResponse, T> onTagIdsChanged,
+        Func<global::ElevenLabs.TicketArchivedEventResponse, T> onTicketArchived,
         Func<global::ElevenLabs.TicketCreatedEventResponse, T> onTicketCreated,
         Func<global::ElevenLabs.TicketDeletedEventResponse, T> onTicketDeleted,
         Func<string, object?, T> onUnknown_
@@ -335,6 +361,7 @@ public record GetTicketResponseEventsItem
             "subject_changed" => onSubjectChanged(AsSubjectChanged()),
             "subscribers_changed" => onSubscribersChanged(AsSubscribersChanged()),
             "tag_ids_changed" => onTagIdsChanged(AsTagIdsChanged()),
+            "ticket_archived" => onTicketArchived(AsTicketArchived()),
             "ticket_created" => onTicketCreated(AsTicketCreated()),
             "ticket_deleted" => onTicketDeleted(AsTicketDeleted()),
             _ => onUnknown_(Type, Value),
@@ -351,6 +378,7 @@ public record GetTicketResponseEventsItem
         Action<global::ElevenLabs.TicketSubjectChangedEventResponse> onSubjectChanged,
         Action<global::ElevenLabs.TicketSubscribersChangedEventResponse> onSubscribersChanged,
         Action<global::ElevenLabs.TicketTagIdsChangedEventResponse> onTagIdsChanged,
+        Action<global::ElevenLabs.TicketArchivedEventResponse> onTicketArchived,
         Action<global::ElevenLabs.TicketCreatedEventResponse> onTicketCreated,
         Action<global::ElevenLabs.TicketDeletedEventResponse> onTicketDeleted,
         Action<string, object?> onUnknown_
@@ -384,6 +412,9 @@ public record GetTicketResponseEventsItem
                 break;
             case "tag_ids_changed":
                 onTagIdsChanged(AsTagIdsChanged());
+                break;
+            case "ticket_archived":
+                onTicketArchived(AsTicketArchived());
                 break;
             case "ticket_created":
                 onTicketCreated(AsTicketCreated());
@@ -534,6 +565,20 @@ public record GetTicketResponseEventsItem
     }
 
     /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.TicketArchivedEventResponse"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsTicketArchived(out global::ElevenLabs.TicketArchivedEventResponse? value)
+    {
+        if (Type == "ticket_archived")
+        {
+            value = (global::ElevenLabs.TicketArchivedEventResponse)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
     /// Attempts to cast the value to a <see cref="global::ElevenLabs.TicketCreatedEventResponse"/> and returns true if successful.
     /// </summary>
     public bool TryAsTicketCreated(out global::ElevenLabs.TicketCreatedEventResponse? value)
@@ -597,6 +642,10 @@ public record GetTicketResponseEventsItem
 
     public static implicit operator GetTicketResponseEventsItem(
         GetTicketResponseEventsItem.TagIdsChanged value
+    ) => new(value);
+
+    public static implicit operator GetTicketResponseEventsItem(
+        GetTicketResponseEventsItem.TicketArchived value
     ) => new(value);
 
     public static implicit operator GetTicketResponseEventsItem(
@@ -698,6 +747,11 @@ public record GetTicketResponseEventsItem
                         ?? throw new JsonException(
                             "Failed to deserialize global::ElevenLabs.TicketTagIdsChangedEventResponse"
                         ),
+                "ticket_archived" =>
+                    json.Deserialize<global::ElevenLabs.TicketArchivedEventResponse?>(options)
+                        ?? throw new JsonException(
+                            "Failed to deserialize global::ElevenLabs.TicketArchivedEventResponse"
+                        ),
                 "ticket_created" =>
                     json.Deserialize<global::ElevenLabs.TicketCreatedEventResponse?>(options)
                         ?? throw new JsonException(
@@ -734,6 +788,7 @@ public record GetTicketResponseEventsItem
                     "subject_changed" => JsonSerializer.SerializeToNode(value.Value, options),
                     "subscribers_changed" => JsonSerializer.SerializeToNode(value.Value, options),
                     "tag_ids_changed" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "ticket_archived" => JsonSerializer.SerializeToNode(value.Value, options),
                     "ticket_created" => JsonSerializer.SerializeToNode(value.Value, options),
                     "ticket_deleted" => JsonSerializer.SerializeToNode(value.Value, options),
                     _ => JsonSerializer.SerializeToNode(value.Value, options),
@@ -943,6 +998,26 @@ public record GetTicketResponseEventsItem
 
         public static implicit operator GetTicketResponseEventsItem.TagIdsChanged(
             global::ElevenLabs.TicketTagIdsChangedEventResponse value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for ticket_archived
+    /// </summary>
+    [Serializable]
+    public struct TicketArchived
+    {
+        public TicketArchived(global::ElevenLabs.TicketArchivedEventResponse value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.TicketArchivedEventResponse Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator GetTicketResponseEventsItem.TicketArchived(
+            global::ElevenLabs.TicketArchivedEventResponse value
         ) => new(value);
     }
 

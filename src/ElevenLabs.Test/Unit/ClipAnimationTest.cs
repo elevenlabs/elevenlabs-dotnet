@@ -21,7 +21,7 @@ public class ClipAnimationTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"enter_effect\":\"none\",\"enter_duration_ms\":9,\"exit_effect\":\"none\",\"exit_duration_ms\":9}";
+            "{\"enter_effect\":\"none\",\"enter_duration_ms\":9,\"exit_effect\":\"none\",\"exit_duration_ms\":4}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ClipAnimation>(wire);
         var serialized = TestJson.Serialize(instance);

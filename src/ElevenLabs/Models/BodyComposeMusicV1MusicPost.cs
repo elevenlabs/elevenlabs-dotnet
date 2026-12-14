@@ -77,6 +77,10 @@ public record BodyComposeMusicV1MusicPost : IJsonOnDeserialized
     [JsonPropertyName("finetune_id")]
     public string? FinetuneId { get; set; }
 
+    /// <value>How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.</value>
+    [JsonPropertyName("finetune_strength")]
+    public double? FinetuneStrength { get; set; }
+
     /// <value>Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.</value>
     [JsonPropertyName("respect_sections_durations")]
     public bool? RespectSectionsDurations { get; set; }
@@ -133,6 +137,7 @@ public record BodyComposeMusicV1MusicPost : IJsonOnDeserialized
             && ValueEquality.AreEqual(Seed, other.Seed)
             && ValueEquality.AreEqual(ForceInstrumental, other.ForceInstrumental)
             && ValueEquality.AreEqual(FinetuneId, other.FinetuneId)
+            && ValueEquality.AreEqual(FinetuneStrength, other.FinetuneStrength)
             && ValueEquality.AreEqual(RespectSectionsDurations, other.RespectSectionsDurations)
             && ValueEquality.AreEqual(StoreForInpainting, other.StoreForInpainting)
             && ValueEquality.AreEqual(SignWithC2Pa, other.SignWithC2Pa)
@@ -152,6 +157,7 @@ public record BodyComposeMusicV1MusicPost : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Seed);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ForceInstrumental);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(FinetuneId);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(FinetuneStrength);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(RespectSectionsDurations);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(StoreForInpainting);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SignWithC2Pa);

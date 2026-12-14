@@ -20,7 +20,7 @@ public class ConversationPongTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"type\":\"pong\",\"event_id\":3}";
+        const string wire = "{\"type\":\"pong\",\"event_id\":8}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ConversationPong>(wire);
         var serialized = TestJson.Serialize(instance);

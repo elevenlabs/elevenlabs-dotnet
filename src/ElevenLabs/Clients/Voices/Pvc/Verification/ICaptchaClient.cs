@@ -68,7 +68,7 @@ public partial interface ICaptchaClient
     ICaptchaClient SetVerifyAsyncConfig(global::ElevenLabs.Config.RequestConfig config);
 
     /// <summary>Get captcha for PVC voice verification.</summary>
-    WithRawResponseTask GetAsync(
+    WithRawResponseTask<global::System.IO.Stream> GetAsync(
         string voiceId,
         GetCaptchaRequest request,
         RequestOptions? options = null,

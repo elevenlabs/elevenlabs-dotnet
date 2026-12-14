@@ -20,7 +20,7 @@ public class QuoteInfoTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"amount_usd\":8.76}";
+        const string wire = "{\"amount_usd\":0.08}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.QuoteInfo>(wire);
         var serialized = TestJson.Serialize(instance);

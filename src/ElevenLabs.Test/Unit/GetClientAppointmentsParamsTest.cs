@@ -21,7 +21,7 @@ public class GetClientAppointmentsParamsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"include_cancelled\":false,\"smb_tool_type\":\"get_client_appointments\"}";
+            "{\"include_cancelled\":true,\"smb_tool_type\":\"get_client_appointments\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.GetClientAppointmentsParams>(wire);
         var serialized = TestJson.Serialize(instance);

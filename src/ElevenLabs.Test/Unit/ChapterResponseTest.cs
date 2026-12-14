@@ -21,7 +21,7 @@ public class ChapterResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"chapter_id\":\"chapter_id\",\"name\":\"name\",\"last_conversion_date_unix\":5,\"conversion_progress\":5.56,\"can_be_downloaded\":false,\"state\":\"default\",\"has_video\":false,\"has_visual_content\":false,\"voice_ids\":[\"voice_ids\"],\"statistics\":{\"characters_unconverted\":2,\"characters_converted\":5,\"paragraphs_converted\":9,\"paragraphs_unconverted\":1,\"credits_needed_to_convert\":8,\"voice_statistics\":[{\"project_voice_ref_id\":\"project_voice_ref_id\",\"characters_unconverted\":4,\"characters_converted\":10,\"credits_needed_to_convert\":3}]},\"last_conversion_error\":\"last_conversion_error\"}";
+            "{\"chapter_id\":\"chapter_id\",\"name\":\"name\",\"last_conversion_date_unix\":6,\"conversion_progress\":1.86,\"can_be_downloaded\":false,\"state\":\"default\",\"has_video\":false,\"has_visual_content\":false,\"voice_ids\":[\"voice_ids\"],\"statistics\":{\"characters_unconverted\":5,\"characters_converted\":9,\"paragraphs_converted\":1,\"paragraphs_unconverted\":8,\"credits_needed_to_convert\":4,\"voice_statistics\":[{\"project_voice_ref_id\":\"project_voice_ref_id\",\"characters_unconverted\":10,\"characters_converted\":3,\"credits_needed_to_convert\":3}]},\"last_conversion_error\":\"last_conversion_error\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ChapterResponse>(wire);
         var serialized = TestJson.Serialize(instance);

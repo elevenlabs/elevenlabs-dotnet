@@ -21,7 +21,7 @@ public class FollowUpRequestCountsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"requested\":6,\"requested_by_disposition\":{\"key\":8},\"distinct_leads\":3}";
+            "{\"requested\":8,\"requested_by_disposition\":{\"key\":3},\"distinct_leads\":7}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.FollowUpRequestCounts>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -21,7 +21,7 @@ public class VoiceSharingModerationCheckResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"date_checked_unix\":9,\"name_value\":\"name_value\",\"name_check\":false,\"description_value\":\"description_value\",\"description_check\":false,\"sample_ids\":[\"sample_ids\"],\"sample_checks\":[3.88],\"captcha_ids\":[\"captcha_ids\"],\"captcha_checks\":[7.9]}";
+            "{\"date_checked_unix\":3,\"name_value\":\"name_value\",\"name_check\":true,\"description_value\":\"description_value\",\"description_check\":true,\"sample_ids\":[\"sample_ids\"],\"sample_checks\":[3.08],\"captcha_ids\":[\"captcha_ids\"],\"captcha_checks\":[2.33]}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.VoiceSharingModerationCheckResponseModel>(wire);

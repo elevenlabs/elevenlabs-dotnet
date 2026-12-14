@@ -21,7 +21,7 @@ public class ReadMetadataChapterDbModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"chapter_name\":\"chapter_name\",\"word_count\":8,\"char_count\":6,\"starting_char_offset\":1,\"has_parsed_html\":true,\"has_summary\":false,\"duration_seconds\":9.41,\"file_number\":\"file_number\",\"is_fallback_name\":false,\"chapter_id\":\"chapter_id\"}";
+            "{\"chapter_name\":\"chapter_name\",\"word_count\":6,\"char_count\":1,\"starting_char_offset\":8,\"has_parsed_html\":false,\"has_summary\":true,\"duration_seconds\":3.06,\"file_number\":\"file_number\",\"is_fallback_name\":true,\"chapter_id\":\"chapter_id\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ReadMetadataChapterDbModel>(wire);
         var serialized = TestJson.Serialize(instance);

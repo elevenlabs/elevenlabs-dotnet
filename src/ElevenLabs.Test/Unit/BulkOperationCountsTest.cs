@@ -20,7 +20,7 @@ public class BulkOperationCountsTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"total\":4,\"succeeded\":9,\"failed\":1,\"pending\":0}";
+        const string wire = "{\"total\":7,\"succeeded\":1,\"failed\":5,\"pending\":9}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.BulkOperationCounts>(wire);
         var serialized = TestJson.Serialize(instance);
