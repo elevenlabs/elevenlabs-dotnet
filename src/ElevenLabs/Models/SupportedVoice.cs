@@ -80,6 +80,9 @@ public record SupportedVoice : IJsonOnDeserialized
     [JsonPropertyName("clone_strength")]
     public double? CloneStrength { get; set; }
 
+    [JsonPropertyName("gain_db")]
+    public double? GainDb { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -127,6 +130,7 @@ public record SupportedVoice : IJsonOnDeserialized
             && ValueEquality.AreEqual(Speed, other.Speed)
             && ValueEquality.AreEqual(SimilarityBoost, other.SimilarityBoost)
             && ValueEquality.AreEqual(CloneStrength, other.CloneStrength)
+            && ValueEquality.AreEqual(GainDb, other.GainDb)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -146,6 +150,7 @@ public record SupportedVoice : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Speed);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SimilarityBoost);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CloneStrength);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(GainDb);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

@@ -21,7 +21,7 @@ public class DubbingSegmentCreateRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"text\":\"text\",\"speaker_id\":\"speaker_id\",\"start_s\":3.17,\"end_s\":8.6}";
+            "{\"text\":\"text\",\"speaker_id\":\"speaker_id\",\"start_s\":7.6,\"end_s\":3.86}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Dubbing.Project.DubbingSegmentCreateRequest>(

@@ -20,7 +20,7 @@ public class CaptionStyleVerticalPlacementModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"align\":\"top\",\"translate_pct\":1.05}";
+        const string wire = "{\"align\":\"top\",\"translate_pct\":2.28}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.CaptionStyleVerticalPlacementModel>(
             wire

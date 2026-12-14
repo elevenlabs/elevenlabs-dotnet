@@ -20,7 +20,7 @@ public class CaptionStyleTemplateModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"key\":\"key\",\"label\":\"label\",\"requires_high_fps\":true}";
+        const string wire = "{\"key\":\"key\",\"label\":\"label\",\"requires_high_fps\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.CaptionStyleTemplateModel>(wire);
         var serialized = TestJson.Serialize(instance);

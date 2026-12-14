@@ -21,7 +21,7 @@ public class DubbingSourceSegmentUpdateResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"segment\":{\"id\":\"id\",\"text\":\"text\",\"speaker_id\":\"speaker_id\",\"start_s\":2.74,\"end_s\":8.35,\"external_id\":\"external_id\"},\"revision\":7}";
+            "{\"segment\":{\"id\":\"id\",\"text\":\"text\",\"speaker_id\":\"speaker_id\",\"start_s\":9.55,\"end_s\":9.82,\"external_id\":\"external_id\"},\"revision\":6}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DubbingSourceSegmentUpdateResponse>(
             wire

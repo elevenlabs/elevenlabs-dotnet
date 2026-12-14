@@ -127,6 +127,30 @@ public readonly record struct AuditActivityName : IStringEnum
         Values.DomainVerificationStatusUpdate
     );
 
+    public static readonly AuditActivityName ElevenAiAccountCreated = new(
+        Values.ElevenAiAccountCreated
+    );
+
+    public static readonly AuditActivityName ElevenAiMeetingAccessUpdated = new(
+        Values.ElevenAiMeetingAccessUpdated
+    );
+
+    public static readonly AuditActivityName ElevenAiMeetingAutoShared = new(
+        Values.ElevenAiMeetingAutoShared
+    );
+
+    public static readonly AuditActivityName ElevenAiMeetingPublished = new(
+        Values.ElevenAiMeetingPublished
+    );
+
+    public static readonly AuditActivityName ElevenAiMeetingShareLinkRotated = new(
+        Values.ElevenAiMeetingShareLinkRotated
+    );
+
+    public static readonly AuditActivityName ElevenAiMeetingUnpublished = new(
+        Values.ElevenAiMeetingUnpublished
+    );
+
     public static readonly AuditActivityName EncryptionKeyDeleted = new(
         Values.EncryptionKeyDeleted
     );
@@ -651,6 +675,18 @@ public readonly record struct AuditActivityName : IStringEnum
         public const string DomainVerificationRemoval = "Domain Verification Removal";
 
         public const string DomainVerificationStatusUpdate = "Domain Verification Status Update";
+
+        public const string ElevenAiAccountCreated = "ElevenAI Account Created";
+
+        public const string ElevenAiMeetingAccessUpdated = "ElevenAI Meeting Access Updated";
+
+        public const string ElevenAiMeetingAutoShared = "ElevenAI Meeting Auto Shared";
+
+        public const string ElevenAiMeetingPublished = "ElevenAI Meeting Published";
+
+        public const string ElevenAiMeetingShareLinkRotated = "ElevenAI Meeting Share Link Rotated";
+
+        public const string ElevenAiMeetingUnpublished = "ElevenAI Meeting Unpublished";
 
         public const string EncryptionKeyDeleted = "Encryption Key Deleted";
 

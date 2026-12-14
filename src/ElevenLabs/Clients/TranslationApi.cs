@@ -84,7 +84,7 @@ public partial class TranslationApi
             {
                 new KeyValuePair<string, string?>("X-Fern-Language", "C#"),
                 new KeyValuePair<string, string?>("X-Fern-SDK-Name", "ElevenLabs"),
-                new KeyValuePair<string, string?>("X-Fern-SDK-Version", "1.2.0"),
+                new KeyValuePair<string, string?>("X-Fern-SDK-Version", "1.3.0"),
             },
             (_, _, _) =>
                 Task.FromResult<IReadOnlyDictionary<string, string>>(
@@ -109,7 +109,7 @@ public partial class TranslationApi
             );
         }
         var uri = new UriBuilder(_options.BaseUrl);
-        var query = new ElevenLabs.Core.QueryStringBuilder.Builder(capacity: 12)
+        var query = new ElevenLabs.Core.QueryStringBuilder.Builder(capacity: 13)
             .Add("authorization", _options.Authorization)
             .Add("target_language", _options.TargetLanguage)
             .Add("source_language", _options.SourceLanguage)
@@ -119,6 +119,7 @@ public partial class TranslationApi
             .AddDeepObject("tts_model_id", _options.TtsModelId)
             .AddDeepObject("stt_model_id", _options.SttModelId)
             .AddDeepObject("apply_text_normalization", _options.ApplyTextNormalization)
+            .Add("pronunciation_dictionary_locators", _options.PronunciationDictionaryLocators)
             .AddDeepObject("eagerness", _options.Eagerness)
             .Add("client_session_id", _options.ClientSessionId)
             .Add("enable_logging", _options.EnableLogging)
@@ -411,6 +412,9 @@ public partial class TranslationApi
         public TranslationRealtimeSttModelId? SttModelId { get; set; }
 
         public TranslationRealtimeApplyTextNormalization? ApplyTextNormalization { get; set; }
+
+        public IEnumerable<string> PronunciationDictionaryLocators { get; set; } =
+            new List<string>();
 
         public TranslationRealtimeEagerness? Eagerness { get; set; }
 

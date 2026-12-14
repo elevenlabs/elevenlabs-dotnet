@@ -21,7 +21,7 @@ public class ScribeChunkSizeExceededErrorTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"chunk_size_exceeded\",\"error\":\"error\",\"channel_index\":6}";
+            "{\"message_type\":\"chunk_size_exceeded\",\"error\":\"error\",\"channel_index\":4}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ScribeChunkSizeExceededError>(wire);
         var serialized = TestJson.Serialize(instance);

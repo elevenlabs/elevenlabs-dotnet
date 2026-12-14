@@ -21,7 +21,7 @@ public class VideoSegmentTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"start_ms\":4,\"end_ms\":9,\"description\":\"description\",\"subjects\":[\"subjects\"],\"shot_type\":\"shot_type\",\"camera_movement\":\"camera_movement\",\"transition_in\":\"transition_in\",\"has_speech\":true,\"has_music\":false,\"pacing\":\"pacing\"}";
+            "{\"start_ms\":9,\"end_ms\":6,\"description\":\"description\",\"subjects\":[\"subjects\"],\"shot_type\":\"shot_type\",\"camera_movement\":\"camera_movement\",\"transition_in\":\"transition_in\",\"has_speech\":false,\"has_music\":true,\"pacing\":\"pacing\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.VideoSegment>(wire);
         var serialized = TestJson.Serialize(instance);

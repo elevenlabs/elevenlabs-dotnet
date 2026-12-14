@@ -21,7 +21,7 @@ public class CommittedTranscriptWithTimestampsWordsItemTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"text\":\"text\",\"start\":1.03,\"end\":3.11,\"type\":\"word\",\"speaker_id\":\"speaker_id\",\"logprob\":9.52,\"characters\":[{\"text\":\"text\",\"start\":3.21,\"end\":5.27}],\"channel_index\":8}";
+            "{\"text\":\"text\",\"start\":4.39,\"end\":9.06,\"type\":\"word\",\"speaker_id\":\"speaker_id\",\"logprob\":2.37,\"characters\":[{\"text\":\"text\",\"start\":9,\"end\":6.38}],\"channel_index\":7}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.CommittedTranscriptWithTimestampsWordsItem>(

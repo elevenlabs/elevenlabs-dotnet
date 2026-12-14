@@ -19,6 +19,15 @@ public record SendUpstreamMessage
     }
 
     /// <summary>
+    /// Create an instance of SendUpstreamMessage with <see cref="SendUpstreamMessage.InitAck"/>.
+    /// </summary>
+    public SendUpstreamMessage(SendUpstreamMessage.InitAck value)
+    {
+        Type = "init_ack";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Create an instance of SendUpstreamMessage with <see cref="SendUpstreamMessage.AgentResponse"/>.
     /// </summary>
     public SendUpstreamMessage(SendUpstreamMessage.AgentResponse value)
@@ -48,6 +57,11 @@ public record SendUpstreamMessage
     public object? Value { get; internal set; }
 
     /// <summary>
+    /// Returns true if <see cref="Type"/> is "init_ack"
+    /// </summary>
+    public bool IsInitAck => Type == "init_ack";
+
+    /// <summary>
     /// Returns true if <see cref="Type"/> is "agent_response"
     /// </summary>
     public bool IsAgentResponse => Type == "agent_response";
@@ -56,6 +70,15 @@ public record SendUpstreamMessage
     /// Returns true if <see cref="Type"/> is "pong"
     /// </summary>
     public bool IsPong => Type == "pong";
+
+    /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.InitAck"/> if <see cref="Type"/> is 'init_ack', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'init_ack'.</exception>
+    public global::ElevenLabs.InitAck AsInitAck() =>
+        IsInitAck
+            ? (global::ElevenLabs.InitAck)Value!
+            : throw new global::System.Exception("SendUpstreamMessage.Type is not 'init_ack'");
 
     /// <summary>
     /// Returns the value as a <see cref="global::ElevenLabs.AgentResponse"/> if <see cref="Type"/> is 'agent_response', otherwise throws an exception.
@@ -78,6 +101,7 @@ public record SendUpstreamMessage
             : throw new global::System.Exception("SendUpstreamMessage.Type is not 'pong'");
 
     public T Match<T>(
+        Func<global::ElevenLabs.InitAck, T> onInitAck,
         Func<global::ElevenLabs.AgentResponse, T> onAgentResponse,
         Func<global::ElevenLabs.Pong, T> onPong,
         Func<string, object?, T> onUnknown_
@@ -85,6 +109,7 @@ public record SendUpstreamMessage
     {
         return Type switch
         {
+            "init_ack" => onInitAck(AsInitAck()),
             "agent_response" => onAgentResponse(AsAgentResponse()),
             "pong" => onPong(AsPong()),
             _ => onUnknown_(Type, Value),
@@ -92,6 +117,7 @@ public record SendUpstreamMessage
     }
 
     public void Visit(
+        Action<global::ElevenLabs.InitAck> onInitAck,
         Action<global::ElevenLabs.AgentResponse> onAgentResponse,
         Action<global::ElevenLabs.Pong> onPong,
         Action<string, object?> onUnknown_
@@ -99,6 +125,9 @@ public record SendUpstreamMessage
     {
         switch (Type)
         {
+            case "init_ack":
+                onInitAck(AsInitAck());
+                break;
             case "agent_response":
                 onAgentResponse(AsAgentResponse());
                 break;
@@ -109,6 +138,20 @@ public record SendUpstreamMessage
                 onUnknown_(Type, Value);
                 break;
         }
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.InitAck"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsInitAck(out global::ElevenLabs.InitAck? value)
+    {
+        if (Type == "init_ack")
+        {
+            value = (global::ElevenLabs.InitAck)Value!;
+            return true;
+        }
+        value = null;
+        return false;
     }
 
     /// <summary>
@@ -140,6 +183,9 @@ public record SendUpstreamMessage
     }
 
     public override string ToString() => JsonUtils.Serialize(this);
+
+    public static implicit operator SendUpstreamMessage(SendUpstreamMessage.InitAck value) =>
+        new(value);
 
     public static implicit operator SendUpstreamMessage(SendUpstreamMessage.AgentResponse value) =>
         new(value);
@@ -182,6 +228,8 @@ public record SendUpstreamMessage
 
             var value = discriminator switch
             {
+                "init_ack" => json.Deserialize<global::ElevenLabs.InitAck?>(options)
+                    ?? throw new JsonException("Failed to deserialize global::ElevenLabs.InitAck"),
                 "agent_response" => json.Deserialize<global::ElevenLabs.AgentResponse?>(options)
                     ?? throw new JsonException(
                         "Failed to deserialize global::ElevenLabs.AgentResponse"
@@ -202,6 +250,7 @@ public record SendUpstreamMessage
             JsonNode json =
                 value.Type switch
                 {
+                    "init_ack" => JsonSerializer.SerializeToNode(value.Value, options),
                     "agent_response" => JsonSerializer.SerializeToNode(value.Value, options),
                     "pong" => JsonSerializer.SerializeToNode(value.Value, options),
                     _ => JsonSerializer.SerializeToNode(value.Value, options),
@@ -230,6 +279,26 @@ public record SendUpstreamMessage
         {
             writer.WritePropertyName(value.Type);
         }
+    }
+
+    /// <summary>
+    /// Discriminated union type for init_ack
+    /// </summary>
+    [Serializable]
+    public struct InitAck
+    {
+        public InitAck(global::ElevenLabs.InitAck value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.InitAck Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator SendUpstreamMessage.InitAck(
+            global::ElevenLabs.InitAck value
+        ) => new(value);
     }
 
     /// <summary>

@@ -21,7 +21,7 @@ public class ResellerInvoicesResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"invoices\":[{\"invoice_id\":\"invoice_id\",\"workspace_id\":\"workspace_id\",\"workspace_name\":\"workspace_name\",\"status\":\"paid\",\"amount_cents\":9,\"currency\":\"currency\",\"created_unix\":2,\"paid_unix\":0,\"pay_url\":\"pay_url\",\"pdf_url\":\"pdf_url\"}],\"next_cursor\":\"next_cursor\",\"has_more\":true}";
+            "{\"invoices\":[{\"invoice_id\":\"invoice_id\",\"workspace_id\":\"workspace_id\",\"workspace_name\":\"workspace_name\",\"status\":\"paid\",\"amount_cents\":4,\"currency\":\"currency\",\"created_unix\":5,\"paid_unix\":5,\"pay_url\":\"pay_url\",\"pdf_url\":\"pdf_url\"}],\"next_cursor\":\"next_cursor\",\"has_more\":true}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerInvoicesResponse>(wire);
         var serialized = TestJson.Serialize(instance);

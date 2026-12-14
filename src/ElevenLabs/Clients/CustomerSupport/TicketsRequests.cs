@@ -156,16 +156,3 @@ public record UpdateTicketsRequest
         return JsonUtils.Serialize(this);
     }
 }
-
-[Serializable]
-public record DeleteTicketsRequest
-{
-    [JsonIgnore]
-    public string? XiApiKey { get; set; }
-
-    /// <inheritdoc />
-    public override string ToString()
-    {
-        return JsonUtils.Serialize(this);
-    }
-}

@@ -21,7 +21,7 @@ public class ImageAnalysisTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"status\":\"processing\",\"data\":{\"title\":\"title\",\"description\":\"description\",\"content_type\":\"content_type\",\"mood_and_style\":\"mood_and_style\",\"composition_notes\":\"composition_notes\",\"visible_text\":\"visible_text\",\"subjects\":[{\"name\":\"name\",\"description\":\"description\"}]},\"updated_at_ms\":6}";
+            "{\"status\":\"processing\",\"data\":{\"title\":\"title\",\"description\":\"description\",\"content_type\":\"content_type\",\"mood_and_style\":\"mood_and_style\",\"composition_notes\":\"composition_notes\",\"visible_text\":\"visible_text\",\"subjects\":[{\"name\":\"name\",\"description\":\"description\"}]},\"updated_at_ms\":7}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ImageAnalysis>(wire);
         var serialized = TestJson.Serialize(instance);

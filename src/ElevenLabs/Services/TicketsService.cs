@@ -60,7 +60,6 @@ internal class TicketsService : BaseService
     private RequestConfig? _createMessageAsyncConfig;
     private RequestConfig? _getAsyncConfig;
     private RequestConfig? _updateAsyncConfig;
-    private RequestConfig? _deleteAsyncConfig;
 
     internal TicketsService(global::ElevenLabs.Http.Client httpClient)
         : base(httpClient) { }
@@ -112,16 +111,6 @@ internal class TicketsService : BaseService
     public TicketsService SetUpdateAsyncConfig(RequestConfig config)
     {
         _updateAsyncConfig = config;
-        return this;
-    }
-
-    /// <summary>
-    /// Sets method-level configuration for <c>DeleteAsync</c>.
-    /// Method-level config overrides service-level config but is overridden by per-request config.
-    /// </summary>
-    public TicketsService SetDeleteAsyncConfig(RequestConfig config)
-    {
-        _deleteAsyncConfig = config;
         return this;
     }
 
@@ -431,28 +420,5 @@ internal class TicketsService : BaseService
         }
 
         return result;
-    }
-
-    /// <summary>Delete ticket</summary>
-    /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
-    public async global::System.Threading.Tasks.Task DeleteAsync(
-        string ticketId,
-        string? xiApiKey = null,
-        RequestConfig? requestConfig = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        if (ticketId is null)
-            throw new ArgumentNullException(nameof(ticketId));
-
-        var resolvedConfig = GetResolvedConfig(_deleteAsyncConfig, requestConfig);
-
-        var request = new RequestBuilder(HttpMethod.Delete, "v1/support/tickets/{ticket_id}")
-            .SetPathParameter("ticket_id", ticketId)
-            .SetOptionalHeader("xi-api-key", xiApiKey)
-            .Build();
-
-        var response = await ExecuteAsync(request, resolvedConfig, cancellationToken)
-            .ConfigureAwait(false);
     }
 }

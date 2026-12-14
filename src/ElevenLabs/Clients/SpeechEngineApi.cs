@@ -75,15 +75,28 @@ namespace ElevenLabs;
 ///
 /// ## Authentication
 ///
-/// Every connection from ElevenLabs includes an `X-Elevenlabs-Speech-Engine-Authorization`
-/// header containing a short-lived JWT. Verify this token before accepting the WebSocket
-/// upgrade to ensure the connection originates from ElevenLabs.
+/// On SaaS deployments, every connection from ElevenLabs includes an
+/// `X-ElevenLabs-Speech-Engine-Signature` header (`Bearer &lt;jwt&gt;`) containing a
+/// short-lived **ML-DSA-44** JWT (NIST FIPS 204 / RFC 9964) signed with your
+/// workspace's dedicated ML-DSA-44 signing key (omitted on on-prem deployments).
+/// Verify this token before accepting the WebSocket upgrade using the matching
+/// public AKP JWK (by JWT header `kid`) returned in `upstream_auth.keys` from
+/// `GET /v1/speech-engine/{speech_engine_id}`.
 ///
-/// The JWT is signed with **HS256** using the SHA-256 hash of your ElevenLabs API key as
-/// the HMAC secret, and has:
-/// - **Issuer** (`iss`): `https://api.elevenlabs.io/convai/speech-engine`
-/// - **Subject** (`sub`): `convai_speech_engine_upstream`
+/// The JWT has:
+/// - **Issuer** (`iss`): environment-specific workspace issuer returned in `upstream_auth.issuer` (e.g. `https://api.elevenlabs.io/v1/oidc/workspaces/{workspace_id}`, or the regional residency API host on isolated stacks)
+/// - **Subject** (`sub`): your Speech Engine ID (`seng_...`)
+/// - **Audience** (`aud`): your Speech Engine relay `ws_url`
+/// - **JWT ID** (`jti`): unique token identifier (UUID) for logging and replay detection
+/// - **Speech Engine ID** (`speech_engine_id`): your `seng_...` resource ID
+/// - **Workspace ID** (`workspace_id`): your workspace ID
 /// - **Expiry** (`exp`): short-lived; a 60-second clock-skew leeway is applied
+///
+/// For backward compatibility during migration, ElevenLabs also continues to send the
+/// deprecated `X-ElevenLabs-Speech-Engine-Authorization` header (HS256 signed with the
+/// SHA-256 hash of the API key) when a conversation is initiated with an API key. New
+/// integrations and updated SDKs should verify `X-ElevenLabs-Speech-Engine-Signature`
+/// instead.
 ///
 /// ## Interruption handling
 ///
@@ -144,7 +157,7 @@ public partial class SpeechEngineApi
             {
                 new KeyValuePair<string, string?>("X-Fern-Language", "C#"),
                 new KeyValuePair<string, string?>("X-Fern-SDK-Name", "ElevenLabs"),
-                new KeyValuePair<string, string?>("X-Fern-SDK-Version", "1.2.0"),
+                new KeyValuePair<string, string?>("X-Fern-SDK-Version", "1.3.0"),
             },
             (_, _, _) =>
                 Task.FromResult<IReadOnlyDictionary<string, string>>(
@@ -327,6 +340,11 @@ public partial class SpeechEngineApi
     )
     {
         var requested = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
+        if (_options.XElevenLabsSpeechEngineSignature != null)
+        {
+            requested["X-ElevenLabs-Speech-Engine-Signature"] =
+                _options.XElevenLabsSpeechEngineSignature;
+        }
         if (_options.XElevenLabsSpeechEngineAuthorization != null)
         {
             requested["X-ElevenLabs-Speech-Engine-Authorization"] =
@@ -446,6 +464,8 @@ public partial class SpeechEngineApi
         /// Optional HTTP/2 handler for multiplexed WebSocket connections (.NET 7+).
         /// </summary>
         public System.Net.Http.HttpMessageInvoker? HttpInvoker { get; set; }
+
+        public string? XElevenLabsSpeechEngineSignature { get; set; }
 
         public string? XElevenLabsSpeechEngineAuthorization { get; set; }
 

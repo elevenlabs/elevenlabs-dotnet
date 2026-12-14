@@ -121,6 +121,14 @@ public record ConversationSummaryResponseModel : IJsonOnDeserialized
     [JsonPropertyName("direction")]
     public TelephonyDirection? Direction { get; set; }
 
+    /// <value>The user's phone number for a call, SMS, or WhatsApp conversation, when available. For calls, this is the inbound caller or outbound destination.</value>
+    [JsonPropertyName("user_phone_number")]
+    public string? UserPhoneNumber { get; set; }
+
+    /// <value>The agent's phone number for a call, SMS, or WhatsApp conversation, when available.</value>
+    [JsonPropertyName("agent_phone_number")]
+    public string? AgentPhoneNumber { get; set; }
+
     [JsonPropertyName("rating")]
     public double? Rating { get; set; }
 
@@ -202,6 +210,8 @@ public record ConversationSummaryResponseModel : IJsonOnDeserialized
             )
             && ValueEquality.AreEqual(ToolNames, other.ToolNames)
             && ValueEquality.AreEqual(Direction, other.Direction)
+            && ValueEquality.AreEqual(UserPhoneNumber, other.UserPhoneNumber)
+            && ValueEquality.AreEqual(AgentPhoneNumber, other.AgentPhoneNumber)
             && ValueEquality.AreEqual(Rating, other.Rating)
             && ValueEquality.AreEqual(SentimentAnalysis, other.SentimentAnalysis)
             && ValueEquality.AreEqual(DataCollectionResults, other.DataCollectionResults)
@@ -238,6 +248,8 @@ public record ConversationSummaryResponseModel : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ConversationInitiationSource);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ToolNames);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Direction);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(UserPhoneNumber);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(AgentPhoneNumber);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Rating);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SentimentAnalysis);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(DataCollectionResults);

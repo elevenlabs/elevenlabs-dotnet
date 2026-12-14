@@ -57,6 +57,8 @@ internal class UsageService : BaseService
 {
     private RequestConfig? _getUsageByProductOverTimeAsyncConfig;
     private RequestConfig? _getUsageAsyncConfig;
+    private RequestConfig? _listAsyncConfig;
+    private RequestConfig? _getAsyncConfig;
 
     internal UsageService(global::ElevenLabs.Http.Client httpClient)
         : base(httpClient) { }
@@ -78,6 +80,26 @@ internal class UsageService : BaseService
     public UsageService SetGetUsageAsyncConfig(RequestConfig config)
     {
         _getUsageAsyncConfig = config;
+        return this;
+    }
+
+    /// <summary>
+    /// Sets method-level configuration for <c>ListAsync</c>.
+    /// Method-level config overrides service-level config but is overridden by per-request config.
+    /// </summary>
+    public UsageService SetListAsyncConfig(RequestConfig config)
+    {
+        _listAsyncConfig = config;
+        return this;
+    }
+
+    /// <summary>
+    /// Sets method-level configuration for <c>GetAsync</c>.
+    /// Method-level config overrides service-level config but is overridden by per-request config.
+    /// </summary>
+    public UsageService SetGetAsyncConfig(RequestConfig config)
+    {
+        _getAsyncConfig = config;
         return this;
     }
 
@@ -179,6 +201,133 @@ internal class UsageService : BaseService
         {
             result =
                 global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.WorkspaceAnalyticsQueryResponseModel>(
+                    responseBody,
+                    _jsonSerializerOptions
+                )!;
+        }
+        catch (global::System.Text.Json.JsonException exception)
+        {
+            throw new ElevenLabs.ElevenLabsClientApiException(
+                "Failed to deserialize response",
+                (int)response.StatusCode,
+                responseBody,
+                exception,
+                rawResponse: ElevenLabs.Core.RawResponseFactory.FromHttpResponseMessage(response)
+            );
+        }
+
+        return result;
+    }
+
+    /// <summary>Usage per channel over the window for each workspace attributed to the caller's reseller, with cursor-based pagination; a workspace with no usage has empty totals. On an enterprise contract usage counts by when it was recorded, the same windows ElevenLabs bills from; otherwise by when the conversation started</summary>
+    /// <param name="startUnix">Start of the usage window, inclusive</param>
+    /// <param name="endUnix">End of the usage window, exclusive</param>
+    /// <param name="cursor">Pagination cursor from previous response</param>
+    /// <param name="pageSize">Number of workspaces per page</param>
+    /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.ResellerWorkspacesUsageResponse> ListAsync(
+        long startUnix,
+        long endUnix,
+        string? cursor = null,
+        long? pageSize = 50,
+        string? xiApiKey = null,
+        RequestConfig? requestConfig = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var resolvedConfig = GetResolvedConfig(_listAsyncConfig, requestConfig);
+
+        var request = new RequestBuilder(HttpMethod.Get, "v1/reception/reseller/workspaces/usage")
+            .SetOptionalQueryParameter("start_unix", startUnix)
+            .SetOptionalQueryParameter("end_unix", endUnix)
+            .SetOptionalQueryParameter("cursor", cursor)
+            .SetOptionalQueryParameter("page_size", pageSize)
+            .SetOptionalHeader("xi-api-key", xiApiKey)
+            .Build();
+
+        var response = await ExecuteAsync(request, resolvedConfig, cancellationToken)
+            .ConfigureAwait(false);
+
+        // Standard deserialization
+        // Read the body first so a decode failure can report the bytes that caused it.
+        var responseBody = await response
+            .Content
+#if NET5_0_OR_GREATER
+            .ReadAsStringAsync(cancellationToken)
+#else
+        .ReadAsStringAsync()
+#endif
+            .ConfigureAwait(false);
+        global::ElevenLabs.ResellerWorkspacesUsageResponse result;
+        try
+        {
+            result =
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.ResellerWorkspacesUsageResponse>(
+                    responseBody,
+                    _jsonSerializerOptions
+                )!;
+        }
+        catch (global::System.Text.Json.JsonException exception)
+        {
+            throw new ElevenLabs.ElevenLabsClientApiException(
+                "Failed to deserialize response",
+                (int)response.StatusCode,
+                responseBody,
+                exception,
+                rawResponse: ElevenLabs.Core.RawResponseFactory.FromHttpResponseMessage(response)
+            );
+        }
+
+        return result;
+    }
+
+    /// <summary>Usage per channel for one workspace over the window</summary>
+    /// <param name="workspaceId">ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.</param>
+    /// <param name="startUnix">Start of the usage window, inclusive</param>
+    /// <param name="endUnix">End of the usage window, exclusive</param>
+    /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.ResellerWorkspaceUsage> GetAsync(
+        string workspaceId,
+        long startUnix,
+        long endUnix,
+        string? xiApiKey = null,
+        RequestConfig? requestConfig = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (workspaceId is null)
+            throw new ArgumentNullException(nameof(workspaceId));
+
+        var resolvedConfig = GetResolvedConfig(_getAsyncConfig, requestConfig);
+
+        var request = new RequestBuilder(
+            HttpMethod.Get,
+            "v1/reception/reseller/workspaces/{workspace_id}/usage"
+        )
+            .SetPathParameter("workspace_id", workspaceId)
+            .SetOptionalQueryParameter("start_unix", startUnix)
+            .SetOptionalQueryParameter("end_unix", endUnix)
+            .SetOptionalHeader("xi-api-key", xiApiKey)
+            .Build();
+
+        var response = await ExecuteAsync(request, resolvedConfig, cancellationToken)
+            .ConfigureAwait(false);
+
+        // Standard deserialization
+        // Read the body first so a decode failure can report the bytes that caused it.
+        var responseBody = await response
+            .Content
+#if NET5_0_OR_GREATER
+            .ReadAsStringAsync(cancellationToken)
+#else
+        .ReadAsStringAsync()
+#endif
+            .ConfigureAwait(false);
+        global::ElevenLabs.ResellerWorkspaceUsage result;
+        try
+        {
+            result =
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.ResellerWorkspaceUsage>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;

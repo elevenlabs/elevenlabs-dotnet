@@ -21,7 +21,7 @@ public class BodyCreatePronunciationDictionariesV1StudioProjectsProjectIdPronunc
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"pronunciation_dictionary_locators\":[{\"pronunciation_dictionary_id\":\"pronunciation_dictionary_id\",\"version_id\":\"version_id\"}],\"invalidate_affected_text\":false}";
+            "{\"pronunciation_dictionary_locators\":[{\"pronunciation_dictionary_id\":\"pronunciation_dictionary_id\",\"version_id\":\"version_id\"}],\"invalidate_affected_text\":true}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Studio.Projects.BodyCreatePronunciationDictionariesV1StudioProjectsProjectIdPronunciationDictionariesPost>(

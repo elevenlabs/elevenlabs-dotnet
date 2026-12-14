@@ -21,7 +21,7 @@ public class PendingClipTaskTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"type\":\"preprocessing\",\"progress\":4.43,\"started_at_ms\":6,\"updated_at_ms\":1,\"metadata\":{\"key\":{}}}";
+            "{\"type\":\"preprocessing\",\"progress\":5.59,\"started_at_ms\":1,\"updated_at_ms\":4,\"metadata\":{\"key\":{}}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PendingClipTask>(wire);
         var serialized = TestJson.Serialize(instance);

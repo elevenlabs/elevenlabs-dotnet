@@ -21,7 +21,7 @@ public class PendingSubscriptionSwitchResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"kind\":\"change\",\"next_tier\":\"free\",\"next_billing_period\":\"monthly_period\",\"timestamp_seconds\":4}";
+            "{\"kind\":\"change\",\"next_tier\":\"free\",\"next_billing_period\":\"monthly_period\",\"timestamp_seconds\":5}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.PendingSubscriptionSwitchResponseModel>(wire);

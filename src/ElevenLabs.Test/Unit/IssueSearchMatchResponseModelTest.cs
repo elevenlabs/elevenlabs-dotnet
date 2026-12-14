@@ -21,7 +21,7 @@ public class IssueSearchMatchResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"field\":\"title\",\"snippet\":\"snippet\",\"highlight_start\":10,\"highlight_end\":10,\"turn_index\":10}";
+            "{\"field\":\"title\",\"snippet\":\"snippet\",\"highlight_start\":6,\"highlight_end\":1,\"turn_index\":9}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.IssueSearchMatchResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

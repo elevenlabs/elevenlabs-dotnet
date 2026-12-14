@@ -21,7 +21,7 @@ public class GetTestsPageResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"tests\":[{\"id\":\"id\",\"name\":\"name\",\"access_info\":{\"is_creator\":true,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"},\"created_at_unix_secs\":4,\"last_updated_at_unix_secs\":2,\"type\":\"llm\",\"entity_type\":\"test\",\"folder_parent_id\":\"folder_parent_id\",\"folder_path\":[{\"id\":\"id\",\"name\":\"name\"}],\"children_count\":10,\"conversation_initiation_source\":\"unknown\"}],\"next_cursor\":\"next_cursor\",\"has_more\":true}";
+            "{\"tests\":[{\"id\":\"id\",\"name\":\"name\",\"access_info\":{\"is_creator\":false,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"},\"created_at_unix_secs\":8,\"last_updated_at_unix_secs\":1,\"type\":\"llm\",\"entity_type\":\"test\",\"folder_parent_id\":\"folder_parent_id\",\"folder_path\":[{\"id\":\"id\",\"name\":\"name\"}],\"children_count\":10,\"conversation_initiation_source\":\"unknown\"}],\"next_cursor\":\"next_cursor\",\"has_more\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.GetTestsPageResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

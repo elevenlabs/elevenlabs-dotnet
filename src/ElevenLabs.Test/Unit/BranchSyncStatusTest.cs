@@ -21,7 +21,7 @@ public class BranchSyncStatusTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"branch_id\":\"branch_id\",\"last_attempt\":{\"outcome\":\"succeeded\",\"attempted_at\":5}}";
+            "{\"branch_id\":\"branch_id\",\"last_attempt\":{\"outcome\":\"succeeded\",\"attempted_at\":10}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.BranchSyncStatus>(wire);
         var serialized = TestJson.Serialize(instance);

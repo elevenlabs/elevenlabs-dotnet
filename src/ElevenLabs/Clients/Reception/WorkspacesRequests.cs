@@ -101,6 +101,19 @@ public record UpdateWorkspacesRequest
 }
 
 [Serializable]
+public record DeleteWorkspacesRequest
+{
+    [JsonIgnore]
+    public string? XiApiKey { get; set; }
+
+    /// <inheritdoc />
+    public override string ToString()
+    {
+        return JsonUtils.Serialize(this);
+    }
+}
+
+[Serializable]
 public record CompleteOnboardingWorkspacesRequest
 {
     [JsonIgnore]

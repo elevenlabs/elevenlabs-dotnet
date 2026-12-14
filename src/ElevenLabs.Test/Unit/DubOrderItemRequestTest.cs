@@ -21,7 +21,7 @@ public class DubOrderItemRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"kind\":\"dub\",\"media_id\":\"prodmedia_0h3lfjti8jyo53bmr0urqpc7tg\",\"source_language\":\"source_language\",\"destination_languages\":[\"destination_languages\"],\"include_captions\":true,\"include_source_captions\":false,\"instructions\":\"instructions\",\"captions_sdh\":false}";
+            "{\"kind\":\"dub\",\"media_id\":\"prodmedia_0ihren6kh2cozmla7zbrytxvsp\",\"source_language\":\"source_language\",\"destination_languages\":[\"destination_languages\"],\"include_captions\":true,\"include_source_captions\":true,\"instructions\":\"instructions\",\"captions_sdh\":true}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DubOrderItemRequest>(wire);
         var serialized = TestJson.Serialize(instance);

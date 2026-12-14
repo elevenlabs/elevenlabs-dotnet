@@ -56,6 +56,10 @@ public record TranslatePartialTranscript : IJsonOnDeserialized
     [JsonPropertyName("text")]
     public required string Text { get; set; }
 
+    /// <value>The language of the speech so far in the current segment. Null until the text is long enough to tell and the same language has been seen on consecutive partials. The final transcript's language_code is authoritative.</value>
+    [JsonPropertyName("language_code")]
+    public string? LanguageCode { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -95,6 +99,7 @@ public record TranslatePartialTranscript : IJsonOnDeserialized
         return true
             && ValueEquality.AreEqual(MessageType, other.MessageType)
             && ValueEquality.AreEqual(Text, other.Text)
+            && ValueEquality.AreEqual(LanguageCode, other.LanguageCode)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -106,6 +111,7 @@ public record TranslatePartialTranscript : IJsonOnDeserialized
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(MessageType);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Text);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LanguageCode);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

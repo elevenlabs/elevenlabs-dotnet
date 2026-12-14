@@ -20,7 +20,7 @@ public class PendingBlocksMetadataModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"target_global_offset_ms\":0,\"block_ids\":[\"block_ids\"]}";
+        const string wire = "{\"target_global_offset_ms\":8,\"block_ids\":[\"block_ids\"]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PendingBlocksMetadataModel>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -58,6 +58,10 @@ public record SubagentConfigInput : IJsonOnDeserialized
     [JsonPropertyName("self_subagent")]
     public SelfSubagent? SelfSubagent { get; set; }
 
+    /// <value>Whether the agent says a short line before it runs a sub-agent. 'force' always asks it to, 'off' never does.</value>
+    [JsonPropertyName("pre_tool_speech")]
+    public SubagentConfigInputPreToolSpeech? PreToolSpeech { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -97,6 +101,7 @@ public record SubagentConfigInput : IJsonOnDeserialized
         return true
             && ValueEquality.AreEqual(Agents, other.Agents)
             && ValueEquality.AreEqual(SelfSubagent, other.SelfSubagent)
+            && ValueEquality.AreEqual(PreToolSpeech, other.PreToolSpeech)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -108,6 +113,7 @@ public record SubagentConfigInput : IJsonOnDeserialized
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Agents);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SelfSubagent);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(PreToolSpeech);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

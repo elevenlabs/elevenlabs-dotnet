@@ -21,7 +21,7 @@ public class TicketSlaSummaryResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"metric\":\"first_response\",\"duration_secs\":3,\"started_at_unix_secs\":4,\"due_at_unix_secs\":2}";
+            "{\"metric\":\"first_response\",\"duration_secs\":2,\"started_at_unix_secs\":0,\"due_at_unix_secs\":9}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TicketSlaSummaryResponse>(wire);
         var serialized = TestJson.Serialize(instance);

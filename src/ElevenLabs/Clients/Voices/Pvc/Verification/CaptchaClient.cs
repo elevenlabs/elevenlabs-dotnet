@@ -90,14 +90,14 @@ public partial class CaptchaClient
     }
 
     /// <summary>Get captcha for PVC voice verification.</summary>
-    public WithRawResponseTask GetAsync(
+    public WithRawResponseTask<global::System.IO.Stream> GetAsync(
         string voiceId,
         GetCaptchaRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     ) =>
-        new WithRawResponseTask(
-            WithRawResponseAdapter.WrapVoid(
+        new WithRawResponseTask<global::System.IO.Stream>(
+            WithRawResponseAdapter.WrapStream(
                 options,
                 () =>
                     _service.GetAsync(

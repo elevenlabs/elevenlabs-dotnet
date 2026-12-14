@@ -3,7 +3,7 @@ using NUnit.Framework;
 namespace ElevenLabs.Tests;
 
 /// <summary>
-/// Round-trip coverage for <c>global::ElevenLabs.KnowledgeBaseToolResultModel</c>.
+/// Round-trip coverage for <c>global::ElevenLabs.ResellerLlmTokenUsage</c>.
 /// </summary>
 /// <remarks>
 /// Asserts the wire document the model was built from comes back out of it unchanged — not merely
@@ -15,21 +15,20 @@ namespace ElevenLabs.Tests;
 /// compared an instance to itself.
 /// </remarks>
 [TestFixture]
-public class KnowledgeBaseToolResultModelTest
+public class ResellerLlmTokenUsageTest
 {
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire =
-            "{\"result_type\":\"knowledge_base_success\",\"status\":\"success\",\"chunk_count\":9,\"message\":\"Referenced knowledge base.\"}";
+        const string wire = "{\"charge_type\":\"llm_input_tokens\",\"quantity\":5.85}";
 
-        var instance = TestJson.Deserialize<global::ElevenLabs.KnowledgeBaseToolResultModel>(wire);
+        var instance = TestJson.Deserialize<global::ElevenLabs.ResellerLlmTokenUsage>(wire);
         var serialized = TestJson.Serialize(instance);
 
         JsonAssert.AreEquivalent(
             wire,
             serialized,
-            "global::ElevenLabs.KnowledgeBaseToolResultModel did not round-trip."
+            "global::ElevenLabs.ResellerLlmTokenUsage did not round-trip."
         );
     }
 }

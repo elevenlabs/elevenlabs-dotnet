@@ -232,7 +232,7 @@ public partial class ProceduresClient
             )
         );
 
-    /// <summary>Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree, rejected if any procedure outside the subtree hands off into it.</summary>
+    /// <summary>Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree. Rejected if a procedure that stays on the branch still references a removed one.</summary>
     public WithRawResponseTask<object> RemoveAsync(
         string agentId,
         string branchId,

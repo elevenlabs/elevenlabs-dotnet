@@ -21,7 +21,7 @@ public class RagConfigWorkflowOverrideInputTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"enabled\":true,\"embedding_model\":\"e5_mistral_7b_instruct\",\"max_vector_distance\":3.08,\"max_documents_length\":0,\"max_retrieved_rag_chunks_count\":6,\"num_candidates\":2,\"query_rewrite_prompt_override\":\"query_rewrite_prompt_override\",\"knowledge_base_tool_info\":{\"enabled_strategies\":[\"cat\"]}}";
+            "{\"enabled\":false,\"embedding_model\":\"e5_mistral_7b_instruct\",\"max_vector_distance\":9.18,\"max_documents_length\":0,\"max_retrieved_rag_chunks_count\":7,\"num_candidates\":1,\"query_rewrite_prompt_override\":\"query_rewrite_prompt_override\",\"knowledge_base_tool_info\":{\"enabled_strategies\":[\"cat\"]},\"include_source_urls\":true}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.RagConfigWorkflowOverrideInput>(
             wire

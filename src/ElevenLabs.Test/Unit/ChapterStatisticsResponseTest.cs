@@ -21,7 +21,7 @@ public class ChapterStatisticsResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"characters_unconverted\":2,\"characters_converted\":5,\"paragraphs_converted\":9,\"paragraphs_unconverted\":1,\"credits_needed_to_convert\":8,\"voice_statistics\":[{\"project_voice_ref_id\":\"project_voice_ref_id\",\"characters_unconverted\":4,\"characters_converted\":10,\"credits_needed_to_convert\":3}]}";
+            "{\"characters_unconverted\":5,\"characters_converted\":9,\"paragraphs_converted\":1,\"paragraphs_unconverted\":8,\"credits_needed_to_convert\":4,\"voice_statistics\":[{\"project_voice_ref_id\":\"project_voice_ref_id\",\"characters_unconverted\":10,\"characters_converted\":3,\"credits_needed_to_convert\":3}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ChapterStatisticsResponse>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -21,7 +21,7 @@ public class LlmUsageCalculatorResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"llm_prices\":[{\"llm\":\"gpt-4o-mini\",\"price_per_minute\":5.43,\"price_per_message\":4.91}]}";
+            "{\"llm_prices\":[{\"llm\":\"gpt-4o-mini\",\"price_per_minute\":9.11,\"price_per_message\":3.68}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.LlmUsageCalculatorResponseModel>(
             wire

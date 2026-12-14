@@ -54,6 +54,7 @@ public partial interface IReceptionClient
     public ElevenLabs.Reception.ITeamClient Team { get; }
     public ElevenLabs.Reception.IPhoneNumbersClient PhoneNumbers { get; }
     public ElevenLabs.Reception.IAssetsClient Assets { get; }
+    public ElevenLabs.Reception.IWorkspacesClient Workspaces { get; }
     public IServicesClient Services { get; }
     public IProductsClient Products { get; }
     public IStaffClient Staff { get; }
@@ -62,7 +63,6 @@ public partial interface IReceptionClient
     public ILocationsClient Locations { get; }
     public IBusinessProfileClient BusinessProfile { get; }
     public IKnowledgeSourcesClient KnowledgeSources { get; }
-    public ElevenLabs.Reception.IWorkspacesClient Workspaces { get; }
     public ISubscriptionsClient Subscriptions { get; }
     public ITiersClient Tiers { get; }
     public IEmailBrandingClient EmailBranding { get; }

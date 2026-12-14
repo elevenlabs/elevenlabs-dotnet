@@ -4830,11 +4830,11 @@ Update Ticket
 
 - `ticketId` (required)
 
-### `DeleteAsync`
+## \_FernRoot_Service
+
+### `DeleteV1SupportTicketsTicketIdAsync`
 
 `DELETE /v1/support/tickets/{ticket_id}`
-
-Delete Ticket
 
 **Parameters:**
 
@@ -5496,6 +5496,31 @@ Get Workspace Usage
 
 Get Workspace Cost Usage
 
+### `ListAsync`
+
+`GET /v1/reception/reseller/workspaces/usage`
+
+List Reseller Workspaces Usage
+
+**Parameters:**
+
+- `startUnix` (required)
+- `endUnix` (required)
+- `cursor`
+- `pageSize`
+
+### `GetAsync`
+
+`GET /v1/reception/reseller/workspaces/{workspace_id}/usage`
+
+Get Reseller Workspace Usage
+
+**Parameters:**
+
+- `workspaceId` (required)
+- `startUnix` (required)
+- `endUnix` (required)
+
 ## RequestsService
 
 ### `GetAsync`
@@ -5907,6 +5932,33 @@ Delete Knowledge Source
 
 Add Url Source
 
+## BillingPeriodsService
+
+### `ListAsync`
+
+`GET /v1/reception/reseller/workspaces/billing-periods`
+
+List Reseller Workspaces Billing Periods
+
+**Parameters:**
+
+- `periods`
+- `endedAfterUnix`
+- `cursor`
+- `pageSize`
+
+### `GetAsync`
+
+`GET /v1/reception/reseller/workspaces/{workspace_id}/billing-periods`
+
+Get Reseller Workspace Billing Periods
+
+**Parameters:**
+
+- `workspaceId` (required)
+- `periods`
+- `endedAfterUnix`
+
 ## WorkspacesService
 
 ### `ListAsync`
@@ -5933,6 +5985,16 @@ Create Reseller Workspace
 `PATCH /v1/reception/reseller/workspaces/{workspace_id}`
 
 Update Reseller Workspace
+
+**Parameters:**
+
+- `workspaceId` (required)
+
+### `DeleteAsync`
+
+`DELETE /v1/reception/reseller/workspaces/{workspace_id}`
+
+Soft Delete Reseller Workspace
 
 **Parameters:**
 

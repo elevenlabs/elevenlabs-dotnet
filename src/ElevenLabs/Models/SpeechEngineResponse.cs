@@ -85,6 +85,10 @@ public record SpeechEngineResponse : IJsonOnDeserialized
     [JsonPropertyName("auth")]
     public required SpeechEngineAuthConfig Auth { get; set; }
 
+    /// <value>Public verification metadata for authenticating inbound Speech Engine connections from ElevenLabs.</value>
+    [JsonPropertyName("upstream_auth")]
+    public SpeechEngineUpstreamAuthConfig? UpstreamAuth { get; set; }
+
     /// <value>ISO language code used by the speech engine (e.g. 'en')</value>
     [JsonPropertyName("language")]
     public required string Language { get; set; }
@@ -155,6 +159,7 @@ public record SpeechEngineResponse : IJsonOnDeserialized
             && ValueEquality.AreEqual(Privacy, other.Privacy)
             && ValueEquality.AreEqual(CallLimits, other.CallLimits)
             && ValueEquality.AreEqual(Auth, other.Auth)
+            && ValueEquality.AreEqual(UpstreamAuth, other.UpstreamAuth)
             && ValueEquality.AreEqual(Language, other.Language)
             && ValueEquality.AreEqual(CascadeTimeoutSeconds, other.CascadeTimeoutSeconds)
             && ValueEquality.AreEqual(Tags, other.Tags)
@@ -181,6 +186,7 @@ public record SpeechEngineResponse : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Privacy);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CallLimits);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Auth);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(UpstreamAuth);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Language);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CascadeTimeoutSeconds);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Tags);

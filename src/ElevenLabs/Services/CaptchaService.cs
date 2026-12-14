@@ -85,7 +85,7 @@ internal class CaptchaService : BaseService
     /// <summary>Get captcha for PVC voice verification.</summary>
     /// <param name="voiceId">Voice ID to be used, you can use https://api.elevenlabs.io/v1/voices to list all the available voices.</param>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
-    public async global::System.Threading.Tasks.Task GetAsync(
+    public async global::System.Threading.Tasks.Task<global::System.IO.Stream> GetAsync(
         string voiceId,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
@@ -102,8 +102,15 @@ internal class CaptchaService : BaseService
             .SetOptionalHeader("xi-api-key", xiApiKey)
             .Build();
 
-        var response = await ExecuteAsync(request, resolvedConfig, cancellationToken)
+        var response = await ExecuteDownloadAsync(request, resolvedConfig, cancellationToken)
             .ConfigureAwait(false);
+
+        // Open the response body as a live stream
+        global::System.IO.Stream result = await global::ElevenLabs
+            .Core.ResponseBodyStream.OpenAsync(response, cancellationToken)
+            .ConfigureAwait(false);
+
+        return result;
     }
 
     /// <summary>Submit captcha verification for PVC voice.</summary>

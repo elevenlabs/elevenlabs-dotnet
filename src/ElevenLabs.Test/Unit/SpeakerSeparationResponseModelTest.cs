@@ -21,7 +21,7 @@ public class SpeakerSeparationResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"voice_id\":\"voice_id\",\"sample_id\":\"sample_id\",\"status\":\"not_started\",\"speakers\":{\"key\":{\"speaker_id\":\"speaker_id\",\"duration_secs\":3.23,\"utterances\":[{\"start\":5.34,\"end\":6.51}]}},\"selected_speaker_ids\":[\"selected_speaker_ids\"]}";
+            "{\"voice_id\":\"voice_id\",\"sample_id\":\"sample_id\",\"status\":\"not_started\",\"speakers\":{\"key\":{\"speaker_id\":\"speaker_id\",\"duration_secs\":8.85,\"utterances\":[{\"start\":8.08,\"end\":0.59}]}},\"selected_speaker_ids\":[\"selected_speaker_ids\"]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SpeakerSeparationResponseModel>(
             wire

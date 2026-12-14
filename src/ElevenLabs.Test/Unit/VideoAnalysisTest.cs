@@ -21,7 +21,7 @@ public class VideoAnalysisTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"status\":\"processing\",\"data\":{\"title\":\"title\",\"description\":\"description\",\"content_type\":\"content_type\",\"overall_pacing\":\"overall_pacing\",\"subjects\":[{\"name\":\"name\",\"description\":\"description\"}],\"segments\":[{\"start_ms\":4,\"end_ms\":9,\"description\":\"description\",\"subjects\":[\"subjects\"],\"shot_type\":\"shot_type\",\"camera_movement\":\"camera_movement\",\"transition_in\":\"transition_in\",\"has_speech\":true,\"has_music\":false,\"pacing\":\"pacing\"}],\"key_moments\":[{\"timestamp_ms\":6,\"type\":\"type\",\"description\":\"description\"}]},\"updated_at_ms\":9}";
+            "{\"status\":\"processing\",\"data\":{\"title\":\"title\",\"description\":\"description\",\"content_type\":\"content_type\",\"overall_pacing\":\"overall_pacing\",\"subjects\":[{\"name\":\"name\",\"description\":\"description\"}],\"segments\":[{\"start_ms\":9,\"end_ms\":6,\"description\":\"description\",\"subjects\":[\"subjects\"],\"shot_type\":\"shot_type\",\"camera_movement\":\"camera_movement\",\"transition_in\":\"transition_in\",\"has_speech\":false,\"has_music\":true,\"pacing\":\"pacing\"}],\"key_moments\":[{\"timestamp_ms\":9,\"type\":\"type\",\"description\":\"description\"}]},\"updated_at_ms\":2}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.VideoAnalysis>(wire);
         var serialized = TestJson.Serialize(instance);

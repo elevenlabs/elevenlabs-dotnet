@@ -21,7 +21,7 @@ public class VideoAnalysisResultTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"title\":\"title\",\"description\":\"description\",\"content_type\":\"content_type\",\"overall_pacing\":\"overall_pacing\",\"subjects\":[{\"name\":\"name\",\"description\":\"description\"}],\"segments\":[{\"start_ms\":4,\"end_ms\":9,\"description\":\"description\",\"subjects\":[\"subjects\"],\"shot_type\":\"shot_type\",\"camera_movement\":\"camera_movement\",\"transition_in\":\"transition_in\",\"has_speech\":true,\"has_music\":false,\"pacing\":\"pacing\"}],\"key_moments\":[{\"timestamp_ms\":6,\"type\":\"type\",\"description\":\"description\"}]}";
+            "{\"title\":\"title\",\"description\":\"description\",\"content_type\":\"content_type\",\"overall_pacing\":\"overall_pacing\",\"subjects\":[{\"name\":\"name\",\"description\":\"description\"}],\"segments\":[{\"start_ms\":9,\"end_ms\":6,\"description\":\"description\",\"subjects\":[\"subjects\"],\"shot_type\":\"shot_type\",\"camera_movement\":\"camera_movement\",\"transition_in\":\"transition_in\",\"has_speech\":false,\"has_music\":true,\"pacing\":\"pacing\"}],\"key_moments\":[{\"timestamp_ms\":9,\"type\":\"type\",\"description\":\"description\"}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.VideoAnalysisResult>(wire);
         var serialized = TestJson.Serialize(instance);

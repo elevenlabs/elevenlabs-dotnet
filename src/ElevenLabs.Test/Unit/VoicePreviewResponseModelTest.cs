@@ -21,7 +21,7 @@ public class VoicePreviewResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"audio_base_64\":\"audio_base_64\",\"generated_voice_id\":\"generated_voice_id\",\"media_type\":\"media_type\",\"duration_secs\":7.51,\"language\":\"language\"}";
+            "{\"audio_base_64\":\"audio_base_64\",\"generated_voice_id\":\"generated_voice_id\",\"media_type\":\"media_type\",\"duration_secs\":8.13,\"language\":\"language\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.VoicePreviewResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

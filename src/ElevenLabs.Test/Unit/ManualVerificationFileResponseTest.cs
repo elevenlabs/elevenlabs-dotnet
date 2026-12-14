@@ -21,7 +21,7 @@ public class ManualVerificationFileResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"file_id\":\"file_id\",\"file_name\":\"file_name\",\"mime_type\":\"mime_type\",\"size_bytes\":10,\"upload_date_unix\":4}";
+            "{\"file_id\":\"file_id\",\"file_name\":\"file_name\",\"mime_type\":\"mime_type\",\"size_bytes\":1,\"upload_date_unix\":1}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ManualVerificationFileResponse>(
             wire

@@ -68,6 +68,21 @@ public record ConvAiWebhooks : IJsonOnDeserialized
     [JsonPropertyName("exclude_transcript")]
     public bool? ExcludeTranscript { get; set; }
 
+    /// <value>
+    /// When true, JSON post-call transcription and analysis webhooks send a smaller payload with the same structure. It leaves out:
+    /// - null, `{}` and `[]` fields, and `false` booleans in transcript turns (a missing boolean means `false`);
+    /// - fields that repeat another one, such as the `analysis` `*_list` copies (the keyed results and `scoped` stay), `detailed_model_usage`, `system__conversation_history`, the `system__time` variables, and a tool result's parsed `result`;
+    /// - `metadata.features_usage` and each data collection item's `json_schema.description`.
+    ///
+    /// Combines with `exclude_transcript`. Ignored for the OpenTelemetry format.
+    /// </value>
+    [JsonPropertyName("lite_payload")]
+    public bool? LitePayload { get; set; }
+
+    /// <value>When true, post-call audio webhooks carry a download link to the stored recording (`audio_url`, valid for 24 hours) instead of the base64 MP3 (`full_audio`). Cannot be enabled in zero retention mode or with conversation encryption. The MP3 is still sent when the recording is not stored, and for unredacted audio.</value>
+    [JsonPropertyName("audio_as_url")]
+    public bool? AudioAsUrl { get; set; }
+
     /// <value>DEPRECATED: Use 'events' field instead. Whether to send audio data with post-call webhooks for ConvAI conversations</value>
     [JsonPropertyName("send_audio")]
     public bool? SendAudio { get; set; }
@@ -114,6 +129,8 @@ public record ConvAiWebhooks : IJsonOnDeserialized
             && ValueEquality.AreEqual(TranscriptFormat, other.TranscriptFormat)
             && ValueEquality.AreEqual(IncludeEnvelope, other.IncludeEnvelope)
             && ValueEquality.AreEqual(ExcludeTranscript, other.ExcludeTranscript)
+            && ValueEquality.AreEqual(LitePayload, other.LitePayload)
+            && ValueEquality.AreEqual(AudioAsUrl, other.AudioAsUrl)
             && ValueEquality.AreEqual(SendAudio, other.SendAudio)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
@@ -129,6 +146,8 @@ public record ConvAiWebhooks : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(TranscriptFormat);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(IncludeEnvelope);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ExcludeTranscript);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LitePayload);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(AudioAsUrl);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SendAudio);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;

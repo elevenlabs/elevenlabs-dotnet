@@ -21,7 +21,7 @@ public class ConversationAsrUsageModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"asr_model\":\"asr_model\",\"total_transcription_calls\":10,\"total_audio_input_seconds\":5.72}";
+            "{\"asr_model\":\"asr_model\",\"total_transcription_calls\":2,\"total_audio_input_seconds\":7.83}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ConversationAsrUsageModel>(wire);
         var serialized = TestJson.Serialize(instance);

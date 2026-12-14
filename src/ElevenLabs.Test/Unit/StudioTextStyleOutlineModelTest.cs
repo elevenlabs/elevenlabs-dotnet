@@ -21,7 +21,7 @@ public class StudioTextStyleOutlineModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"enabled\":false,\"color\":\"color\",\"opacity\":3.06,\"width\":8.86}";
+            "{\"enabled\":true,\"color\":\"color\",\"opacity\":8.28,\"width\":5.65}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.StudioTextStyleOutlineModel>(wire);
         var serialized = TestJson.Serialize(instance);

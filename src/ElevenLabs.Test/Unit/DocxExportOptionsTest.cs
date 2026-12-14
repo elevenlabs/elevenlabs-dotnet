@@ -21,7 +21,7 @@ public class DocxExportOptionsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"include_speakers\":true,\"include_timestamps\":true,\"format\":\"docx\",\"segment_on_silence_longer_than_s\":5.55,\"max_segment_duration_s\":7.19,\"max_segment_chars\":2}";
+            "{\"include_speakers\":true,\"include_timestamps\":true,\"format\":\"docx\",\"segment_on_silence_longer_than_s\":2.25,\"max_segment_duration_s\":6.97,\"max_segment_chars\":0}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DocxExportOptions>(wire);
         var serialized = TestJson.Serialize(instance);

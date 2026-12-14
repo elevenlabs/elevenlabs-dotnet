@@ -53,7 +53,7 @@ public record UpdateAssetParams : IJsonOnDeserialized
     [JsonPropertyName("smb_tool_type")]
     public UpdateAssetParamsSmbToolType? SmbToolType { get; set; }
 
-    /// <value>Whether to offer an available_hours timezone, set from the workspace's enable_per_resource_timezones.</value>
+    /// <value>Whether to offer an operating_hours timezone, set from the workspace's enable_per_resource_timezones.</value>
     [JsonPropertyName("per_resource_timezones")]
     public bool? PerResourceTimezones { get; set; }
 

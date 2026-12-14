@@ -238,7 +238,7 @@ public class RetryHandler : DelegatingHandler
     /// </summary>
     private static double? ParseRetryAfter(string? value)
     {
-        if (string.IsNullOrWhiteSpace(value))
+        if (value is null || string.IsNullOrWhiteSpace(value))
             return null;
 
         var trimmed = value.Trim();

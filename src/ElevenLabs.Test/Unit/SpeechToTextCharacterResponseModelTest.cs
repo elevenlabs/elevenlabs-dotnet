@@ -20,7 +20,7 @@ public class SpeechToTextCharacterResponseModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"text\":\"text\",\"start\":1.04,\"end\":3.63}";
+        const string wire = "{\"text\":\"text\",\"start\":6.85,\"end\":8.57}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SpeechToTextCharacterResponseModel>(
             wire

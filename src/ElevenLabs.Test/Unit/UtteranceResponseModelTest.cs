@@ -20,7 +20,7 @@ public class UtteranceResponseModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"start\":5.34,\"end\":6.51}";
+        const string wire = "{\"start\":8.08,\"end\":0.59}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.UtteranceResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -21,7 +21,7 @@ public class ColumnFilterTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"column\":\"column\",\"operation\":\"in\",\"values\":[\"amet enim\"]}";
+            "{\"column\":\"column\",\"operation\":\"in\",\"values\":[\"cupidatat \"]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ColumnFilter>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -21,7 +21,7 @@ public class AudioOutputNormalizedAlignmentTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"chars\":[\"chars\"],\"char_start_times_ms\":[3],\"char_durations_ms\":[8]}";
+            "{\"chars\":[\"chars\"],\"char_start_times_ms\":[7],\"char_durations_ms\":[2]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AudioOutputNormalizedAlignment>(
             wire

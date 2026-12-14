@@ -65,6 +65,10 @@ public record ConversationTurnMetrics : IJsonOnDeserialized
     [JsonPropertyName("voice_id")]
     public string? VoiceId { get; set; }
 
+    /// <value>Language of the message in this turn. Set on agent turns with generated speech, to the language the agent was speaking in.</value>
+    [JsonPropertyName("language")]
+    public string? Language { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -107,6 +111,7 @@ public record ConversationTurnMetrics : IJsonOnDeserialized
             && ValueEquality.AreEqual(ConvaiTtsModel, other.ConvaiTtsModel)
             && ValueEquality.AreEqual(ConvaiTtsCascade, other.ConvaiTtsCascade)
             && ValueEquality.AreEqual(VoiceId, other.VoiceId)
+            && ValueEquality.AreEqual(Language, other.Language)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -121,6 +126,7 @@ public record ConversationTurnMetrics : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ConvaiTtsModel);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ConvaiTtsCascade);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(VoiceId);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Language);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

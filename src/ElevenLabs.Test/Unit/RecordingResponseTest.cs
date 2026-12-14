@@ -21,7 +21,7 @@ public class RecordingResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"recording_id\":\"recording_id\",\"mime_type\":\"mime_type\",\"size_bytes\":5,\"upload_date_unix\":0,\"transcription\":\"transcription\"}";
+            "{\"recording_id\":\"recording_id\",\"mime_type\":\"mime_type\",\"size_bytes\":3,\"upload_date_unix\":6,\"transcription\":\"transcription\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.RecordingResponse>(wire);
         var serialized = TestJson.Serialize(instance);

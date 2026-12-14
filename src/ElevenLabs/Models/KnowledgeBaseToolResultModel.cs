@@ -62,6 +62,10 @@ public record KnowledgeBaseToolResultModel : IJsonOnDeserialized
     [JsonPropertyName("message")]
     public string? Message { get; set; }
 
+    /// <value>Document content returned by the cat and keyword strategies.</value>
+    [JsonPropertyName("entries")]
+    public IEnumerable<KnowledgeBaseToolResultModelEntriesItem>? Entries { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -103,6 +107,7 @@ public record KnowledgeBaseToolResultModel : IJsonOnDeserialized
             && ValueEquality.AreEqual(Status, other.Status)
             && ValueEquality.AreEqual(ChunkCount, other.ChunkCount)
             && ValueEquality.AreEqual(Message, other.Message)
+            && ValueEquality.AreEqual(Entries, other.Entries)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -116,6 +121,7 @@ public record KnowledgeBaseToolResultModel : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Status);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ChunkCount);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Message);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Entries);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

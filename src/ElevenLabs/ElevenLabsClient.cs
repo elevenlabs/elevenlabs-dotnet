@@ -1,14 +1,59 @@
+using ElevenLabs.Agents;
+using ElevenLabs.Agents.Conversations;
+using ElevenLabs.Agents.Dashboard;
+using ElevenLabs.Agents.KnowledgeBase;
+using ElevenLabs.Agents.McpServers;
+using ElevenLabs.Agents.OutboundCampaigns;
+using ElevenLabs.Agents.Procedures;
+using ElevenLabs.Agents.Tests;
+using ElevenLabs.Agents.Widget;
 using ElevenLabs.Config;
+using ElevenLabs.Core;
+using ElevenLabs.CustomerSupport;
+using ElevenLabs.CustomerSupport.Requesters;
+using ElevenLabs.Dubbing;
+using ElevenLabs.Dubbing.Project;
+using ElevenLabs.Dubbing.Project.Language;
+using ElevenLabs.EnvironmentVariables;
+using ElevenLabs.Flows;
+using ElevenLabs.Flows.Templates;
+using ElevenLabs.History;
 using ElevenLabs.Http;
 using ElevenLabs.Http.Extensions;
 using ElevenLabs.Http.Handlers;
+using ElevenLabs.Music;
+using ElevenLabs.Productions;
+using ElevenLabs.Productions.Orders;
+using ElevenLabs.PronunciationDictionaries;
+using ElevenLabs.Reception;
+using ElevenLabs.Reception.Products;
+using ElevenLabs.Reception.Receptionists;
+using ElevenLabs.Reception.Team;
+using ElevenLabs.Reception.Workspaces;
+using ElevenLabs.ServiceAccounts;
 using ElevenLabs.Services;
+using ElevenLabs.SpeechEngine;
+using ElevenLabs.Studio;
+using ElevenLabs.Studio.Projects;
+using ElevenLabs.Studio.Projects.Chapters;
+using ElevenLabs.Tokens;
+using ElevenLabs.Voices;
+using ElevenLabs.Voices.Pvc;
+using ElevenLabs.Voices.Pvc.Verification;
+using ElevenLabs.Workspace;
+using ElevenLabs.Workspace.Analytics;
+using ElevenLabs.Workspace.Groups;
+using global::System.Linq;
+using global::System.Threading;
+using OneOf;
 
 namespace ElevenLabs;
 
 public partial class ElevenLabsClient : IElevenLabsClient
 {
     private readonly Client _httpClient;
+
+    private readonly _FernRoot_Service _rootService;
 
     public IHistoryClient History { get; }
     public ITextToSoundEffectsClient TextToSoundEffects { get; }
@@ -107,7 +152,7 @@ public partial class ElevenLabsClient : IElevenLabsClient
             defaultHeaders.Add(
                 new global::System.Collections.Generic.KeyValuePair<string, string?>(
                     "X-Fern-SDK-Version",
-                    "1.2.0"
+                    "1.3.0"
                 )
             );
         }
@@ -145,6 +190,7 @@ public partial class ElevenLabsClient : IElevenLabsClient
         );
         _httpClient.SetTimeout(clientOptions.Timeout);
 
+        _rootService = new _FernRoot_Service(_httpClient);
         History = new HistoryClient(_httpClient);
         TextToSoundEffects = new TextToSoundEffectsClient(_httpClient);
         AudioIsolation = new AudioIsolationClient(_httpClient);
@@ -337,6 +383,22 @@ public partial class ElevenLabsClient : IElevenLabsClient
         }
         return new AgentsApi(options, _httpClient.DefaultHeaders, _httpClient.HandshakeCredentials);
     }
+
+    public WithRawResponseTask DeleteV1SupportTicketsTicketIdAsync(
+        string ticketId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    ) =>
+        new WithRawResponseTask(
+            WithRawResponseAdapter.WrapVoid(
+                options,
+                () =>
+                    _rootService.DeleteV1SupportTicketsTicketIdAsync(
+                        ticketId,
+                        cancellationToken: cancellationToken
+                    )
+            )
+        );
 }
 
 /// <summary>

@@ -21,7 +21,7 @@ public class GetCrawlJobResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"type\":\"discovery\",\"seed_url\":\"seed_url\",\"pattern\":\"pattern\",\"exclude_patterns\":[\"exclude_patterns\"],\"max_pages\":3,\"auto_discover\":true,\"status\":\"queued\",\"pages_identified\":7,\"pages_scraped\":7,\"pages_skipped\":10,\"pages_failed\":4,\"root_folder_id\":\"root_folder_id\",\"updated_at\":3,\"id\":\"id\",\"created_at\":10}";
+            "{\"type\":\"discovery\",\"seed_url\":\"seed_url\",\"pattern\":\"pattern\",\"exclude_patterns\":[\"exclude_patterns\"],\"max_pages\":2,\"auto_discover\":false,\"status\":\"queued\",\"pages_identified\":6,\"pages_scraped\":8,\"pages_skipped\":5,\"pages_failed\":9,\"root_folder_id\":\"root_folder_id\",\"updated_at\":3,\"id\":\"id\",\"created_at\":8}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.GetCrawlJobResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

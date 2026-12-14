@@ -21,7 +21,7 @@ public class PdfExportOptionsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"include_speakers\":true,\"include_timestamps\":true,\"format\":\"pdf\",\"segment_on_silence_longer_than_s\":6.97,\"max_segment_duration_s\":0.9,\"max_segment_chars\":9}";
+            "{\"include_speakers\":true,\"include_timestamps\":true,\"format\":\"pdf\",\"segment_on_silence_longer_than_s\":8.72,\"max_segment_duration_s\":5.51,\"max_segment_chars\":1}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PdfExportOptions>(wire);
         var serialized = TestJson.Serialize(instance);

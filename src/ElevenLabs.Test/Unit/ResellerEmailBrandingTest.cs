@@ -21,7 +21,7 @@ public class ResellerEmailBrandingTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"brand_color\":\"#6aBaCD\",\"button_text_color\":\"#fAcb7C\",\"language\":\"en\"}";
+            "{\"brand_color\":\"#4ac9cE\",\"button_text_color\":\"#7Ed5EA\",\"language\":\"en\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerEmailBranding>(wire);
         var serialized = TestJson.Serialize(instance);

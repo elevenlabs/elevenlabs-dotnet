@@ -80,6 +80,10 @@ public record RagConfigWorkflowOverrideOutput : IJsonOnDeserialized
     [JsonPropertyName("knowledge_base_tool_info")]
     public KnowledgeBaseToolInfo? KnowledgeBaseToolInfo { get; set; }
 
+    /// <value>When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text.</value>
+    [JsonPropertyName("include_source_urls")]
+    public bool? IncludeSourceUrls { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -125,6 +129,7 @@ public record RagConfigWorkflowOverrideOutput : IJsonOnDeserialized
             && ValueEquality.AreEqual(NumCandidates, other.NumCandidates)
             && ValueEquality.AreEqual(QueryRewritePromptOverride, other.QueryRewritePromptOverride)
             && ValueEquality.AreEqual(KnowledgeBaseToolInfo, other.KnowledgeBaseToolInfo)
+            && ValueEquality.AreEqual(IncludeSourceUrls, other.IncludeSourceUrls)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -142,6 +147,7 @@ public record RagConfigWorkflowOverrideOutput : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(NumCandidates);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(QueryRewritePromptOverride);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(KnowledgeBaseToolInfo);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(IncludeSourceUrls);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

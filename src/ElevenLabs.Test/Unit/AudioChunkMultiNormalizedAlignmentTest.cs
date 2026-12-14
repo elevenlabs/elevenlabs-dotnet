@@ -21,7 +21,7 @@ public class AudioChunkMultiNormalizedAlignmentTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"chars\":[\"chars\"],\"char_start_times_ms\":[0],\"char_durations_ms\":[4]}";
+            "{\"chars\":[\"chars\"],\"char_start_times_ms\":[6],\"char_durations_ms\":[2]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AudioChunkMultiNormalizedAlignment>(
             wire

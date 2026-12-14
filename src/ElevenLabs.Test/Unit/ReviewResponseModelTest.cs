@@ -21,7 +21,7 @@ public class ReviewResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"review_status\":\"approved\",\"reviewed_at_unix\":9,\"reviewed_by\":\"reviewed_by\",\"reject_reasons\":[\"lacks_structure\"],\"scores_breakdown\":{\"key\":10},\"rejected_details\":\"rejected_details\",\"explanation\":\"explanation\"}";
+            "{\"review_status\":\"approved\",\"reviewed_at_unix\":10,\"reviewed_by\":\"reviewed_by\",\"reject_reasons\":[\"lacks_structure\"],\"scores_breakdown\":{\"key\":2},\"rejected_details\":\"rejected_details\",\"explanation\":\"explanation\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ReviewResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);
