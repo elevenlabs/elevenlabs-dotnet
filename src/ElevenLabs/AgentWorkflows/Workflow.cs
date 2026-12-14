@@ -259,6 +259,7 @@ public sealed class Workflow : WorkflowChain
         var resolvedIds = toolIds ?? new Dictionary<string, string>();
         var issues = Validate.Run(Graph);
         issues.AddRange(UnresolvedTools(resolvedIds));
+        issues.AddRange(DuplicateToolNames());
         var errors = issues.Where(issue => issue.Severity == WorkflowSeverity.Error).ToList();
         if (errors.Count > 0)
         {
@@ -348,10 +349,33 @@ public sealed class Workflow : WorkflowChain
             return tool == null ? toolId : resolvedIds[tool.Name];
         }
 
+        // A loaded id whose own tool has since taken the name's placeholder resolves like that tool, so one tool
+        // isn't sent under two ids. Only while a node uses the placeholder: the graph keeps tools that removed or
+        // edited nodes left behind.
+        var placeholdersUsed = UsedToolIds();
+        var sameTool = new Dictionary<string, Dictionary<string, string>>();
+        foreach (var clash in Graph.ToolClashes)
+        {
+            if (placeholdersUsed.Contains(clash.Placeholder) && ReferenceEquals(Graph.ToolRefFor(clash.Placeholder), clash.Tool))
+            {
+                if (!sameTool.TryGetValue(clash.NodeId, out var names))
+                {
+                    names = new Dictionary<string, string>();
+                    sameTool[clash.NodeId] = names;
+                }
+                names[clash.ToolId] = clash.Tool.Name;
+            }
+        }
+
         var nodesOut = new JsonObject();
         foreach (var id in Graph.NodeOrder)
         {
-            var model = WorkflowGraph.MapNodeToolIds(Graph.GetNode(id), Resolve);
+            sameTool.TryGetValue(id, out var ownNames);
+            string ResolveNode(string toolId) =>
+                ownNames != null && ownNames.TryGetValue(toolId, out var name) && resolvedIds.TryGetValue(name, out var own)
+                    ? own
+                    : Resolve(toolId);
+            var model = WorkflowGraph.MapNodeToolIds(Graph.GetNode(id), ResolveNode);
             var outNode = new JsonObject();
             foreach (var field in model)
             {
@@ -398,6 +422,41 @@ public sealed class Workflow : WorkflowChain
                         )
                     );
                 }
+            }
+        }
+        return issues;
+    }
+
+    /// <summary>Every tool id and placeholder some node uses.</summary>
+    private HashSet<string> UsedToolIds() =>
+        new(Graph.NodeOrder.SelectMany(id => WorkflowGraph.NodeToolIds(Graph.GetNode(id))));
+
+    /// <summary>
+    /// A loaded node whose tool shares a name with a different tool another node uses. Only clashes still in the
+    /// graph count: the node still uses that tool id, and some node still uses the name's placeholder for a
+    /// different tool. The placeholder may since have been freed and taken by the clashing id's own tool.
+    /// </summary>
+    private List<WorkflowIssue> DuplicateToolNames()
+    {
+        var issues = new List<WorkflowIssue>();
+        var used = UsedToolIds();
+        foreach (var (nodeId, placeholder, toolId, tool) in Graph.ToolClashes)
+        {
+            if (
+                Graph.ContainsNode(nodeId)
+                && WorkflowGraph.NodeToolIds(Graph.GetNode(nodeId)).Contains(toolId)
+                && used.Contains(placeholder)
+                && !ReferenceEquals(Graph.ToolRefFor(placeholder), tool)
+            )
+            {
+                issues.Add(
+                    new WorkflowIssue(
+                        "duplicate_tool_name",
+                        WorkflowSeverity.Error,
+                        $"Node \"{nodeId}\" uses a different tool also named \"{WorkflowGraph.DisplayTool(placeholder)}\"",
+                        nodeId
+                    )
+                );
             }
         }
         return issues;
