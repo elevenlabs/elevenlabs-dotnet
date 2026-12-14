@@ -20,7 +20,7 @@ public class UpdateTicketTagRequestTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"name\":\"name\",\"archived\":true}";
+        const string wire = "{\"name\":\"name\",\"archived\":false}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.CustomerSupport.UpdateTicketTagRequest>(wire);

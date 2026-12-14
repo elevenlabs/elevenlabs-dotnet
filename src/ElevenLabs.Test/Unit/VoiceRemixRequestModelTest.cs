@@ -21,7 +21,7 @@ public class VoiceRemixRequestModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"voice_description\":\"Make the voice have a higher pitch.\",\"text\":\"quis voluptate deseruntest nostrudcommodocillumculpa doloredolor ullamco nostrud ipsum iruresintdolor id commodo\",\"auto_generate_text\":false,\"loudness\":0.5,\"seed\":196797417,\"guidance_scale\":5,\"stream_previews\":true,\"remixing_session_id\":\"remixing_session_id\",\"remixing_session_iteration_id\":\"remixing_session_iteration_id\",\"prompt_strength\":0.56}";
+            "{\"voice_description\":\"Make the voice have a higher pitch.\",\"text\":\"elit dolor minimveniamdolore ex consecteturreprehenderitaute aliquipcupidatat Ut suntlaborum sunt occaecat eu aliquip\",\"auto_generate_text\":false,\"loudness\":0.5,\"seed\":1433030743,\"guidance_scale\":5,\"stream_previews\":true,\"remixing_session_id\":\"remixing_session_id\",\"remixing_session_iteration_id\":\"remixing_session_iteration_id\",\"prompt_strength\":0.4}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.VoiceRemixRequestModel>(wire);
         var serialized = TestJson.Serialize(instance);

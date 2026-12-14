@@ -50,9 +50,13 @@ public record AllowedValues : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
-    /// <value>Name of a dynamic variable that must resolve to a JSON array of permitted values, e.g. ["ws_alpha", "ws_beta"]. System variables work only if they resolve to a list.</value>
+    /// <value>Name of a dynamic variable that must resolve to a single permitted value, e.g. "ws_alpha", or a JSON array of permitted values, e.g. ["ws_alpha", "ws_beta"]. System variables work only if they resolve to a value or a list.</value>
     [JsonPropertyName("dynamic_variable")]
     public required string DynamicVariable { get; set; }
+
+    /// <value>If true, the guard applies only when the dynamic variable is set; when it is missing, the LLM-provided value is accepted. If false, a missing variable rejects the call.</value>
+    [JsonPropertyName("skip_if_missing")]
+    public bool? SkipIfMissing { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
@@ -92,6 +96,7 @@ public record AllowedValues : IJsonOnDeserialized
         // a valid expression.
         return true
             && ValueEquality.AreEqual(DynamicVariable, other.DynamicVariable)
+            && ValueEquality.AreEqual(SkipIfMissing, other.SkipIfMissing)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -102,6 +107,7 @@ public record AllowedValues : IJsonOnDeserialized
         {
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(DynamicVariable);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(SkipIfMissing);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

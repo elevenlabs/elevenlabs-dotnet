@@ -21,7 +21,7 @@ public class VerificationAttemptResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"text\":\"text\",\"date_unix\":3,\"accepted\":true,\"similarity\":4.96,\"levenshtein_distance\":8.66,\"recording\":{\"recording_id\":\"recording_id\",\"mime_type\":\"mime_type\",\"size_bytes\":5,\"upload_date_unix\":0,\"transcription\":\"transcription\"}}";
+            "{\"text\":\"text\",\"date_unix\":0,\"accepted\":true,\"similarity\":4.53,\"levenshtein_distance\":1.7,\"recording\":{\"recording_id\":\"recording_id\",\"mime_type\":\"mime_type\",\"size_bytes\":3,\"upload_date_unix\":6,\"transcription\":\"transcription\"}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.VerificationAttemptResponse>(wire);
         var serialized = TestJson.Serialize(instance);

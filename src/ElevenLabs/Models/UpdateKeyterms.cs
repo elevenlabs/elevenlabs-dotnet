@@ -51,7 +51,7 @@ public record UpdateKeyterms : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     [JsonPropertyName("message_type")]
-    public string? MessageType { get; set; }
+    public required UpdateKeytermsMessageType MessageType { get; set; }
 
     [JsonPropertyName("keyterms")]
     public IEnumerable<string> Keyterms { get; set; } = new List<string>();

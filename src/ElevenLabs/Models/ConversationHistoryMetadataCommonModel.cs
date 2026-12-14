@@ -139,6 +139,10 @@ public record ConversationHistoryMetadataCommonModel : IJsonOnDeserialized
     [JsonPropertyName("voice_rewards")]
     public IEnumerable<ConversationVoiceRewardModel>? VoiceRewards { get; set; }
 
+    /// <value>Delivery status of each post-call webhook event the conversation's webhook settings send. Unset until the conversation's post-call webhooks run, and for conversations from before this field was added.</value>
+    [JsonPropertyName("post_call_webhooks")]
+    public Dictionary<string, PostCallWebhookDelivery>? PostCallWebhooks { get; set; }
+
     /// <value>Total fiat cost of the conversation in USD, i.e. the sum of the LLM price and the non-LLM platform price (the fiat analogue of ``cost``). ``None`` when neither is set (e.g. conversations that predate fiat cost tracking).</value>
     [JsonAccess(JsonAccessType.ReadOnly)]
     [JsonPropertyName("cost_fiat")]
@@ -216,6 +220,7 @@ public record ConversationHistoryMetadataCommonModel : IJsonOnDeserialized
             && ValueEquality.AreEqual(AgentCreatedFrom, other.AgentCreatedFrom)
             && ValueEquality.AreEqual(AgentLastUpdatedFrom, other.AgentLastUpdatedFrom)
             && ValueEquality.AreEqual(VoiceRewards, other.VoiceRewards)
+            && ValueEquality.AreEqual(PostCallWebhooks, other.PostCallWebhooks)
             && ValueEquality.AreEqual(CostFiat, other.CostFiat)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
@@ -255,6 +260,7 @@ public record ConversationHistoryMetadataCommonModel : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AgentCreatedFrom);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AgentLastUpdatedFrom);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(VoiceRewards);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(PostCallWebhooks);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CostFiat);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;

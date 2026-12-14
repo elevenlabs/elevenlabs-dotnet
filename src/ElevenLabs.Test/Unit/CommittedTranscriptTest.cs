@@ -21,7 +21,7 @@ public class CommittedTranscriptTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"committed_transcript\",\"channel_index\":5,\"text\":\"text\",\"segment_index\":5}";
+            "{\"message_type\":\"committed_transcript\",\"channel_index\":9,\"text\":\"text\",\"segment_index\":3}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.CommittedTranscript>(wire);
         var serialized = TestJson.Serialize(instance);

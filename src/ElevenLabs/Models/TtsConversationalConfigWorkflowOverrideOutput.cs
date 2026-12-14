@@ -94,6 +94,10 @@ public record TtsConversationalConfigWorkflowOverrideOutput : IJsonOnDeserialize
     [JsonPropertyName("clone_strength")]
     public double? CloneStrength { get; set; }
 
+    /// <value>The gain in dB for generated speech</value>
+    [JsonPropertyName("gain_db")]
+    public double? GainDb { get; set; }
+
     /// <value>Method for converting numbers to words before converting text to speech. If set to SYSTEM_PROMPT, the system prompt will be updated to include normalization instructions. If set to ELEVENLABS, the text will be normalized after generation, incurring slight additional latency.</value>
     [JsonPropertyName("text_normalisation_type")]
     public TextNormalisationType? TextNormalisationType { get; set; }
@@ -158,6 +162,7 @@ public record TtsConversationalConfigWorkflowOverrideOutput : IJsonOnDeserialize
             && ValueEquality.AreEqual(Speed, other.Speed)
             && ValueEquality.AreEqual(SimilarityBoost, other.SimilarityBoost)
             && ValueEquality.AreEqual(CloneStrength, other.CloneStrength)
+            && ValueEquality.AreEqual(GainDb, other.GainDb)
             && ValueEquality.AreEqual(TextNormalisationType, other.TextNormalisationType)
             && ValueEquality.AreEqual(
                 PronunciationDictionaryLocators,
@@ -185,6 +190,7 @@ public record TtsConversationalConfigWorkflowOverrideOutput : IJsonOnDeserialize
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Speed);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SimilarityBoost);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CloneStrength);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(GainDb);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(TextNormalisationType);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(PronunciationDictionaryLocators);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(EnablePhonemeTags);

@@ -21,7 +21,7 @@ public class CanvasPlacementTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"x_relative\":0.5,\"y_relative\":0.5,\"scale_x\":1,\"scale_y\":1,\"pivot_x\":0.53,\"pivot_y\":2.54,\"skew_x\":4.32,\"skew_y\":8.11,\"crop_top\":5.13,\"crop_right\":2.85,\"crop_bottom\":3.98,\"crop_left\":0.23,\"flip_x\":false,\"flip_y\":true}";
+            "{\"x_relative\":0.5,\"y_relative\":0.5,\"scale_x\":1,\"scale_y\":1,\"pivot_x\":2.54,\"pivot_y\":4.32,\"skew_x\":8.11,\"skew_y\":5.13,\"crop_top\":2.85,\"crop_right\":3.98,\"crop_bottom\":0.23,\"crop_left\":3.78,\"flip_x\":true,\"flip_y\":true}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.CanvasPlacement>(wire);
         var serialized = TestJson.Serialize(instance);

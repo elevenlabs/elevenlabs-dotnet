@@ -21,7 +21,7 @@ public class SpeakerResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"speaker_id\":\"speaker_id\",\"duration_secs\":3.23,\"utterances\":[{\"start\":5.34,\"end\":6.51}]}";
+            "{\"speaker_id\":\"speaker_id\",\"duration_secs\":8.85,\"utterances\":[{\"start\":8.08,\"end\":0.59}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SpeakerResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

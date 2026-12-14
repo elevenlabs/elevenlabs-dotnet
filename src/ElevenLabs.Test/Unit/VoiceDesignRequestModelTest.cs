@@ -21,7 +21,7 @@ public class VoiceDesignRequestModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"voice_description\":\"A sassy squeaky mouse\",\"model_id\":\"eleven_multilingual_ttv_v2\",\"text\":\"Lorem consectetur sunt seddolore aliqua minim labore Utut laborum proidentculpa non reprehenderit nostrud\",\"auto_generate_text\":false,\"loudness\":0.5,\"seed\":1286507576,\"guidance_scale\":5,\"stream_previews\":true,\"should_enhance\":true,\"remixing_session_id\":\"remixing_session_id\",\"remixing_session_iteration_id\":\"remixing_session_iteration_id\",\"quality\":0.53,\"reference_audio_base64\":\"reference_audio_base64\",\"prompt_strength\":0.27}";
+            "{\"voice_description\":\"A sassy squeaky mouse\",\"model_id\":\"eleven_multilingual_ttv_v2\",\"text\":\"labore ipsum Lorem culpairure Lorem adipisicingExcepteur dolor culpa inaliquip voluptatequis voluptate deserunt\",\"auto_generate_text\":false,\"loudness\":0.5,\"seed\":1604443247,\"guidance_scale\":5,\"stream_previews\":true,\"should_enhance\":true,\"remixing_session_id\":\"remixing_session_id\",\"remixing_session_iteration_id\":\"remixing_session_iteration_id\",\"quality\":-0.97,\"reference_audio_base64\":\"reference_audio_base64\",\"prompt_strength\":0.15}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.VoiceDesignRequestModel>(wire);
         var serialized = TestJson.Serialize(instance);

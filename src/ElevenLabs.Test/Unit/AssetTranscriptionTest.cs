@@ -21,7 +21,7 @@ public class AssetTranscriptionTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"status\":\"processing\",\"data\":{\"language_code\":\"language_code\",\"text\":\"text\",\"words\":[\"words\"],\"word_start_times_ms\":[2],\"word_end_times_ms\":[0],\"word_speaker_ids\":[\"word_speaker_ids\"]},\"updated_at_ms\":7}";
+            "{\"status\":\"processing\",\"data\":{\"language_code\":\"language_code\",\"text\":\"text\",\"words\":[\"words\"],\"word_start_times_ms\":[0],\"word_end_times_ms\":[7],\"word_speaker_ids\":[\"word_speaker_ids\"]},\"updated_at_ms\":0}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AssetTranscription>(wire);
         var serialized = TestJson.Serialize(instance);

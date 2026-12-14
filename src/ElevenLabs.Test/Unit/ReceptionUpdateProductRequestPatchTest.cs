@@ -21,7 +21,7 @@ public class ReceptionUpdateProductRequestPatchTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"pricing_mode\":\"fixed\",\"intake_questions\":[{\"id\":\"intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"label\":\"aliqua \",\"kind\":\"text\",\"options\":[\"aliqua\"],\"required\":false,\"is_active\":true}],\"groups\":[{\"label\":\"estirure\",\"rank\":4}],\"ungrouped_rank\":9,\"name\":\"labore qui off\",\"description\":\"quisco\",\"price\":4.45,\"is_active\":true,\"orderable\":false,\"allowed_fulfillment_types\":[\"pickup\"],\"location_ids\":[\"location_ids\"],\"track_quantity\":false}";
+            "{\"pricing_mode\":\"fixed\",\"intake_questions\":[{\"id\":\"intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"label\":\"proident\",\"kind\":\"text\",\"options\":[\"magna\"],\"required\":false,\"is_active\":true}],\"groups\":[{\"label\":\"labori\",\"rank\":2}],\"ungrouped_rank\":8,\"name\":\"ex amet\",\"description\":\"enim Duis\",\"price\":9.96,\"is_active\":true,\"orderable\":false,\"allowed_fulfillment_types\":[\"pickup\"],\"location_ids\":[\"location_ids\"],\"track_quantity\":true}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Reception.ReceptionUpdateProductRequestPatch>(

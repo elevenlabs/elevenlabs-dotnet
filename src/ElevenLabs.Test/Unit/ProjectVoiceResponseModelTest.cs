@@ -21,7 +21,7 @@ public class ProjectVoiceResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"project_voice_ref_id\":\"project_voice_ref_id\",\"voice_id\":\"voice_id\",\"alias\":\"alias\",\"stability\":6.82,\"similarity_boost\":9.03,\"style\":7.34,\"is_pinned\":true,\"use_speaker_boost\":false,\"volume_gain\":7.87,\"speed\":9.19}";
+            "{\"project_voice_ref_id\":\"project_voice_ref_id\",\"voice_id\":\"voice_id\",\"alias\":\"alias\",\"stability\":9.03,\"similarity_boost\":7.34,\"style\":6.33,\"is_pinned\":false,\"use_speaker_boost\":true,\"volume_gain\":9.19,\"speed\":2.35}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ProjectVoiceResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

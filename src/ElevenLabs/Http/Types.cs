@@ -7,7 +7,7 @@ public class ErrorMapping
 {
     public int StatusCode { get; set; }
     public string ContentType { get; set; } = string.Empty;
-    public global::System.Type TargetType;
+    public global::System.Type TargetType = null!;
     private global::System.Type? _exceptionType;
     public global::System.Type ExceptionType
     {

@@ -21,7 +21,7 @@ public class ReceptionUpdateStaffRequestPatchTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"groups\":[{\"label\":\"estirure\",\"rank\":4}],\"ungrouped_rank\":9,\"name\":\"commodo sin\",\"description\":\"anim in irure\",\"is_active\":false,\"email\":\"jane@example.com\",\"phone\":\"dolor\",\"sms_notifications_opted_in\":true,\"photo_url\":\"https://male-coal.com/\",\"location_id\":\"location_id\",\"working_hours\":{\"hours\":{\"key\":[{\"start_hour\":9,\"start_minute\":7,\"end_hour\":17,\"end_minute\":30}]},\"timezone\":\"timezone\"},\"display_on_booking_page\":true,\"customer_facing_name\":\"fugiat cillum\"}";
+            "{\"groups\":[{\"label\":\"labori\",\"rank\":2}],\"ungrouped_rank\":10,\"name\":\"sit nostrud id\",\"description\":\"eiusmod s\",\"is_active\":true,\"email\":\"jane@example.com\",\"phone\":\"reprehender\",\"sms_notifications_opted_in\":false,\"photo_url\":\"https://male-coal.com/\",\"location_id\":\"location_id\",\"working_hours\":{\"hours\":{\"key\":[{\"start_hour\":9,\"start_minute\":3,\"end_hour\":17,\"end_minute\":30}]},\"timezone\":\"timezone\"},\"display_on_booking_page\":false,\"customer_facing_name\":\"exercitation\"}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Reception.ReceptionUpdateStaffRequestPatch>(

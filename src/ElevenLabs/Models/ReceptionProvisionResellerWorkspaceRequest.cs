@@ -65,6 +65,10 @@ public record ReceptionProvisionResellerWorkspaceRequest : IJsonOnDeserialized
     [JsonPropertyName("language")]
     public string? Language { get; set; }
 
+    /// <value>The template the receptionist starts from, used with `complete_onboarding`. It must be one businesses can choose, for the business's vertical or `other`. Without it, the receptionist starts from your default for the vertical.</value>
+    [JsonPropertyName("template_id")]
+    public string? TemplateId { get; set; }
+
     /// <value>Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.</value>
     [JsonPropertyName("charge_customer")]
     public bool? ChargeCustomer { get; set; }
@@ -134,6 +138,7 @@ public record ReceptionProvisionResellerWorkspaceRequest : IJsonOnDeserialized
             && ValueEquality.AreEqual(Vertical, other.Vertical)
             && ValueEquality.AreEqual(BusinessCountry, other.BusinessCountry)
             && ValueEquality.AreEqual(Language, other.Language)
+            && ValueEquality.AreEqual(TemplateId, other.TemplateId)
             && ValueEquality.AreEqual(ChargeCustomer, other.ChargeCustomer)
             && ValueEquality.AreEqual(Subscription, other.Subscription)
             && ValueEquality.AreEqual(PhoneNumber, other.PhoneNumber)
@@ -154,6 +159,7 @@ public record ReceptionProvisionResellerWorkspaceRequest : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Vertical);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(BusinessCountry);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Language);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(TemplateId);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ChargeCustomer);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Subscription);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(PhoneNumber);

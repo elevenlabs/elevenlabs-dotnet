@@ -94,7 +94,7 @@ public partial class SpeechToTextApi
             {
                 new KeyValuePair<string, string?>("X-Fern-Language", "C#"),
                 new KeyValuePair<string, string?>("X-Fern-SDK-Name", "ElevenLabs"),
-                new KeyValuePair<string, string?>("X-Fern-SDK-Version", "1.2.0"),
+                new KeyValuePair<string, string?>("X-Fern-SDK-Version", "1.3.1"),
             },
             (_, _, _) =>
                 Task.FromResult<IReadOnlyDictionary<string, string>>(
@@ -119,11 +119,12 @@ public partial class SpeechToTextApi
             );
         }
         var uri = new UriBuilder(_options.BaseUrl);
-        var query = new ElevenLabs.Core.QueryStringBuilder.Builder(capacity: 25)
+        var query = new ElevenLabs.Core.QueryStringBuilder.Builder(capacity: 26)
             .AddDeepObject("model_id", _options.ModelId)
             .Add("token", _options.Token)
             .Add("audio_format", _options.AudioFormat)
             .Add("num_channels", _options.NumChannels)
+            .Add("use_multi_channel", _options.UseMultiChannel)
             .Add("language_code", _options.LanguageCode)
             .Add("secondary_languages", _options.SecondaryLanguages)
             .AddDeepObject("commit_strategy", _options.CommitStrategy)
@@ -421,6 +422,8 @@ public partial class SpeechToTextApi
         public string? AudioFormat { get; set; }
 
         public int? NumChannels { get; set; }
+
+        public bool? UseMultiChannel { get; set; }
 
         public string? LanguageCode { get; set; }
 

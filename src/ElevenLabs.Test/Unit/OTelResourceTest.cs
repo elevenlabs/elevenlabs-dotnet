@@ -20,7 +20,7 @@ public class OTelResourceTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"attributes\":[{\"key\":\"key\",\"value\":{\"key\":\"culpa ex\"}}]}";
+        const string wire = "{\"attributes\":[{\"key\":\"key\",\"value\":{\"key\":\"dolore\"}}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.OTelResource>(wire);
         var serialized = TestJson.Serialize(instance);

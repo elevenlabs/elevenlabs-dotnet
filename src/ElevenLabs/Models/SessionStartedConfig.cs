@@ -56,6 +56,9 @@ public record SessionStartedConfig : IJsonOnDeserialized
     [JsonPropertyName("num_channels")]
     public int? NumChannels { get; set; }
 
+    [JsonPropertyName("use_multi_channel")]
+    public bool? UseMultiChannel { get; set; }
+
     [JsonPropertyName("audio_format")]
     public required SessionStartedConfigAudioFormat AudioFormat { get; set; }
 
@@ -158,6 +161,7 @@ public record SessionStartedConfig : IJsonOnDeserialized
         return true
             && ValueEquality.AreEqual(SampleRate, other.SampleRate)
             && ValueEquality.AreEqual(NumChannels, other.NumChannels)
+            && ValueEquality.AreEqual(UseMultiChannel, other.UseMultiChannel)
             && ValueEquality.AreEqual(AudioFormat, other.AudioFormat)
             && ValueEquality.AreEqual(LanguageCode, other.LanguageCode)
             && ValueEquality.AreEqual(SecondaryLanguages, other.SecondaryLanguages)
@@ -190,6 +194,7 @@ public record SessionStartedConfig : IJsonOnDeserialized
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SampleRate);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(NumChannels);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(UseMultiChannel);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AudioFormat);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(LanguageCode);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SecondaryLanguages);

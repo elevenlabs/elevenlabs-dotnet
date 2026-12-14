@@ -59,11 +59,15 @@ public record ResellerTierEconomics : IJsonOnDeserialized
     [JsonPropertyName("annual_price_usd")]
     public double? AnnualPriceUsd { get; set; }
 
-    /// <value>Phone minutes included each month. A web minute draws half a minute, a chat message a tenth.</value>
+    /// <value>Phone minutes included each month. A web minute draws half a minute, a chat message a tenth. 0 when channel_pools is set.</value>
     [JsonPropertyName("included_minutes_per_month")]
     public required double IncludedMinutesPerMonth { get; set; }
 
-    /// <value>Charged per minute past the included ones. Null for the trial.</value>
+    /// <value>Monthly allowances per channel, in place of the included minutes, counted in minutes or messages, each with its overage price or none for a hard cap. Empty when the tier has included minutes.</value>
+    [JsonPropertyName("channel_pools")]
+    public IEnumerable<ChannelPool>? ChannelPools { get; set; }
+
+    /// <value>Charged per minute past the included ones. Null for the trial and when channel_pools is set.</value>
     [JsonPropertyName("overage_price_per_minute_usd")]
     public double? OveragePricePerMinuteUsd { get; set; }
 
@@ -131,6 +135,7 @@ public record ResellerTierEconomics : IJsonOnDeserialized
             && ValueEquality.AreEqual(MonthlyPriceUsd, other.MonthlyPriceUsd)
             && ValueEquality.AreEqual(AnnualPriceUsd, other.AnnualPriceUsd)
             && ValueEquality.AreEqual(IncludedMinutesPerMonth, other.IncludedMinutesPerMonth)
+            && ValueEquality.AreEqual(ChannelPools, other.ChannelPools)
             && ValueEquality.AreEqual(OveragePricePerMinuteUsd, other.OveragePricePerMinuteUsd)
             && ValueEquality.AreEqual(MaxPhoneNumbers, other.MaxPhoneNumbers)
             && ValueEquality.AreEqual(ConcurrentCalls, other.ConcurrentCalls)
@@ -150,6 +155,7 @@ public record ResellerTierEconomics : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(MonthlyPriceUsd);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AnnualPriceUsd);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(IncludedMinutesPerMonth);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(ChannelPools);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(OveragePricePerMinuteUsd);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(MaxPhoneNumbers);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ConcurrentCalls);

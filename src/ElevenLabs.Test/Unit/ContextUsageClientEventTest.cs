@@ -21,7 +21,7 @@ public class ContextUsageClientEventTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"context_usage_event\":{\"event_id\":2,\"model\":\"model\",\"context_tokens\":9,\"context_limit_tokens\":7},\"type\":\"context_usage\"}";
+            "{\"context_usage_event\":{\"event_id\":4,\"model\":\"model\",\"context_tokens\":6,\"context_limit_tokens\":8},\"type\":\"context_usage\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ContextUsageClientEvent>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -26,6 +26,7 @@ using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
 using ElevenLabs.Reception.Workspaces;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.SpeechEngine;
 using ElevenLabs.Studio;
@@ -49,6 +50,8 @@ namespace ElevenLabs.Reception;
 /// </summary>
 public partial interface IWorkspacesClient
 {
+    public ElevenLabs.Reception.Workspaces.IUsageClient Usage { get; }
+    public IBillingPeriodsClient BillingPeriods { get; }
     public ElevenLabs.Reception.Workspaces.ITeamClient Team { get; }
 
     /// <summary>
@@ -76,6 +79,12 @@ public partial interface IWorkspacesClient
     IWorkspacesClient SetUpdateAsyncConfig(global::ElevenLabs.Config.RequestConfig config);
 
     /// <summary>
+    /// Sets method-level configuration for <c>DeleteAsync</c>.
+    /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
+    /// </summary>
+    IWorkspacesClient SetDeleteAsyncConfig(global::ElevenLabs.Config.RequestConfig config);
+
+    /// <summary>
     /// Sets method-level configuration for <c>CompleteOnboardingAsync</c>.
     /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
     /// </summary>
@@ -101,6 +110,14 @@ public partial interface IWorkspacesClient
     WithRawResponseTask<ResellerWorkspaceSummary> UpdateAsync(
         string workspaceId,
         UpdateWorkspacesRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.</summary>
+    WithRawResponseTask<ResellerWorkspaceSoftDeleteResponse> DeleteAsync(
+        string workspaceId,
+        DeleteWorkspacesRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );

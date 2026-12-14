@@ -21,7 +21,7 @@ public class AudioAnalysisTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"status\":\"processing\",\"data\":{\"title\":\"title\",\"description\":\"description\",\"content_type\":\"content_type\",\"overall_pacing\":\"overall_pacing\",\"segments\":[{\"start_ms\":3,\"end_ms\":8,\"description\":\"description\",\"segment_type\":\"segment_type\",\"has_speech\":false,\"has_music\":false,\"pacing\":\"pacing\"}],\"key_moments\":[{\"timestamp_ms\":0,\"type\":\"type\",\"description\":\"description\"}]},\"updated_at_ms\":3}";
+            "{\"status\":\"processing\",\"data\":{\"title\":\"title\",\"description\":\"description\",\"content_type\":\"content_type\",\"overall_pacing\":\"overall_pacing\",\"segments\":[{\"start_ms\":8,\"end_ms\":2,\"description\":\"description\",\"segment_type\":\"segment_type\",\"has_speech\":false,\"has_music\":false,\"pacing\":\"pacing\"}],\"key_moments\":[{\"timestamp_ms\":3,\"type\":\"type\",\"description\":\"description\"}]},\"updated_at_ms\":6}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AudioAnalysis>(wire);
         var serialized = TestJson.Serialize(instance);

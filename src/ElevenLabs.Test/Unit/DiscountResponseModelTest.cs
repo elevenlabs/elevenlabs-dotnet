@@ -20,7 +20,7 @@ public class DiscountResponseModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"discount_percent_off\":3.85,\"discount_amount_off\":9.06}";
+        const string wire = "{\"discount_percent_off\":1.51,\"discount_amount_off\":0.83}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DiscountResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

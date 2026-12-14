@@ -20,7 +20,7 @@ public class StoredUsagePlatformLimitTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"limit\":5,\"usage\":7}";
+        const string wire = "{\"limit\":1,\"usage\":1}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.StoredUsagePlatformLimit>(wire);
         var serialized = TestJson.Serialize(instance);

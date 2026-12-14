@@ -21,7 +21,7 @@ public class StudioTextStyleShadowModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"enabled\":false,\"color\":\"color\",\"opacity\":4.97,\"blur\":5.7,\"offset_x\":4.16,\"offset_y\":2.68}";
+            "{\"enabled\":true,\"color\":\"color\",\"opacity\":8.16,\"blur\":9.65,\"offset_x\":6.04,\"offset_y\":9.76}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.StudioTextStyleShadowModel>(wire);
         var serialized = TestJson.Serialize(instance);

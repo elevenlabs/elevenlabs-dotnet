@@ -20,7 +20,7 @@ public class PendingCancellationResponseModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"kind\":\"cancellation\",\"timestamp_seconds\":6}";
+        const string wire = "{\"kind\":\"cancellation\",\"timestamp_seconds\":5}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PendingCancellationResponseModel>(
             wire

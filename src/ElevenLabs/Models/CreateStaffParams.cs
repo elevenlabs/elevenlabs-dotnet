@@ -54,7 +54,7 @@ public record CreateStaffParams : IJsonOnDeserialized
     [JsonPropertyName("smb_tool_type")]
     public CreateStaffParamsSmbToolType? SmbToolType { get; set; }
 
-    /// <value>Whether to offer a working_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.</value>
+    /// <value>Whether to offer an operating_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.</value>
     [JsonPropertyName("per_resource_timezones")]
     public bool? PerResourceTimezones { get; set; }
 

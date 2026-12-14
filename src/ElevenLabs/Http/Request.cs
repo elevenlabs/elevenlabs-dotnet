@@ -10,17 +10,17 @@ public record Request
     /// <summary>
     /// The URL for the request.
     /// </summary>
-    public string Url { get; init; }
+    public string Url { get; init; } = null!;
 
     /// <summary>
     /// The HTTP method for the request.
     /// </summary>
-    public HttpMethod HttpMethod { get; init; }
+    public HttpMethod HttpMethod { get; init; } = null!;
 
     /// <summary>
     /// The headers for the request.
     /// </summary>
-    public Dictionary<string, string> Headers { get; init; }
+    public Dictionary<string, string> Headers { get; init; } = null!;
 
     /// <summary>
     /// The content of the request.
@@ -30,7 +30,7 @@ public record Request
     /// <summary>
     /// List of error mappings that define how to handle specific HTTP status codes and content types.
     /// </summary>
-    public List<ErrorMapping> ErrorMappings { get; init; }
+    public List<ErrorMapping> ErrorMappings { get; init; } = null!;
 
     /// <summary>
     /// Default error mapping used when no specific error can be matched.
@@ -45,5 +45,5 @@ public record Request
     /// <summary>
     /// HttpRequestMessage that can be directly passed to a C# HttpClient.
     /// </summary>
-    public HttpRequestMessage HttpRequestMessage { get; init; }
+    public HttpRequestMessage HttpRequestMessage { get; init; } = null!;
 }

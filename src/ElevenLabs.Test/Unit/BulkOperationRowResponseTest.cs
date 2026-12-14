@@ -21,7 +21,7 @@ public class BulkOperationRowResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"row\":4,\"status\":\"pending\",\"workspace_id\":\"workspace_id\",\"error\":{\"code\":\"code\",\"message\":\"message\"},\"result\":{\"key\":{}}}";
+            "{\"row\":0,\"status\":\"pending\",\"workspace_id\":\"workspace_id\",\"error\":{\"code\":\"code\",\"message\":\"message\"},\"result\":{\"key\":{}}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.BulkOperationRowResponse>(wire);
         var serialized = TestJson.Serialize(instance);

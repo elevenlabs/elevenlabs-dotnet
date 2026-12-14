@@ -59,6 +59,7 @@ public partial class ReceptionClient
         Team = new ElevenLabs.Reception.TeamClient(httpClient);
         PhoneNumbers = new ElevenLabs.Reception.PhoneNumbersClient(httpClient);
         Assets = new ElevenLabs.Reception.AssetsClient(httpClient);
+        Workspaces = new ElevenLabs.Reception.WorkspacesClient(httpClient);
         Services = new ServicesClient(httpClient);
         Products = new ProductsClient(httpClient);
         Staff = new StaffClient(httpClient);
@@ -67,7 +68,6 @@ public partial class ReceptionClient
         Locations = new LocationsClient(httpClient);
         BusinessProfile = new BusinessProfileClient(httpClient);
         KnowledgeSources = new KnowledgeSourcesClient(httpClient);
-        Workspaces = new ElevenLabs.Reception.WorkspacesClient(httpClient);
         Subscriptions = new SubscriptionsClient(httpClient);
         Tiers = new TiersClient(httpClient);
         EmailBranding = new EmailBrandingClient(httpClient);
@@ -80,6 +80,7 @@ public partial class ReceptionClient
     public ElevenLabs.Reception.ITeamClient Team { get; }
     public ElevenLabs.Reception.IPhoneNumbersClient PhoneNumbers { get; }
     public ElevenLabs.Reception.IAssetsClient Assets { get; }
+    public ElevenLabs.Reception.IWorkspacesClient Workspaces { get; }
     public IServicesClient Services { get; }
     public IProductsClient Products { get; }
     public IStaffClient Staff { get; }
@@ -88,7 +89,6 @@ public partial class ReceptionClient
     public ILocationsClient Locations { get; }
     public IBusinessProfileClient BusinessProfile { get; }
     public IKnowledgeSourcesClient KnowledgeSources { get; }
-    public ElevenLabs.Reception.IWorkspacesClient Workspaces { get; }
     public ISubscriptionsClient Subscriptions { get; }
     public ITiersClient Tiers { get; }
     public IEmailBrandingClient EmailBranding { get; }

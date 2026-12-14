@@ -183,6 +183,36 @@ public class SendAudioChunk
             {
                 var document = JsonDocument.ParseValue(ref reader);
 
+                // A payload carrying a member's literal decodes as that member or not at all.
+                var matchedLiteral = false;
+
+                if (HasLiteral(document, "message_type", "update_keyterms"))
+                {
+                    matchedLiteral = true;
+                    try
+                    {
+                        var value = document.Deserialize(
+                            typeof(global::ElevenLabs.UpdateKeyterms),
+                            options
+                        );
+                        if (value != null)
+                        {
+                            return new SendAudioChunk("updateKeyterms", value);
+                        }
+                    }
+                    catch (JsonException)
+                    {
+                        // Try the next member that pins the same literal.
+                    }
+                }
+
+                if (matchedLiteral)
+                {
+                    throw new JsonException(
+                        "Cannot deserialize JSON object into SendAudioChunk: it carries a member's literal but does not deserialize as that member"
+                    );
+                }
+
                 var types = new (string Key, global::System.Type Type)[]
                 {
                     ("inputAudioChunk", typeof(global::ElevenLabs.InputAudioChunk)),
@@ -247,6 +277,16 @@ public class SendAudioChunk
         )
         {
             writer.WritePropertyName(value.Value?.ToString() ?? "null");
+        }
+
+        private static bool HasLiteral(JsonDocument document, string key, string expected)
+        {
+            if (!document.RootElement.TryGetProperty(key, out var property))
+            {
+                return false;
+            }
+
+            return property.ValueKind == JsonValueKind.String && property.GetString() == expected;
         }
     }
 }

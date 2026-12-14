@@ -21,7 +21,7 @@ public class PendingExternalAudiosMetadataModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"target_global_offset_ms\":8,\"external_audio_ids\":[\"external_audio_ids\"]}";
+            "{\"target_global_offset_ms\":10,\"external_audio_ids\":[\"external_audio_ids\"]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PendingExternalAudiosMetadataModel>(
             wire

@@ -91,7 +91,7 @@ public record SubmitCampaignRequest : IJsonOnDeserialized
     [JsonPropertyName("policy")]
     public PolicyConfigInput? Policy { get; set; }
 
-    /// <value>`simple` runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with `policy`. `advanced` uses `policy` or the workspace configuration, and is the default for phone campaigns.</value>
+    /// <value>`simple` runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with `policy`. `advanced` uses `policy` or the workspace configuration, and is the default for voice campaigns.</value>
     [JsonPropertyName("variant")]
     public CampaignVariant? Variant { get; set; }
 

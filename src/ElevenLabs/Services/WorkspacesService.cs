@@ -58,6 +58,7 @@ internal class WorkspacesService : BaseService
     private RequestConfig? _listAsyncConfig;
     private RequestConfig? _createAsyncConfig;
     private RequestConfig? _updateAsyncConfig;
+    private RequestConfig? _deleteAsyncConfig;
     private RequestConfig? _completeOnboardingAsyncConfig;
 
     internal WorkspacesService(global::ElevenLabs.Http.Client httpClient)
@@ -90,6 +91,16 @@ internal class WorkspacesService : BaseService
     public WorkspacesService SetUpdateAsyncConfig(RequestConfig config)
     {
         _updateAsyncConfig = config;
+        return this;
+    }
+
+    /// <summary>
+    /// Sets method-level configuration for <c>DeleteAsync</c>.
+    /// Method-level config overrides service-level config but is overridden by per-request config.
+    /// </summary>
+    public WorkspacesService SetDeleteAsyncConfig(RequestConfig config)
+    {
+        _deleteAsyncConfig = config;
         return this;
     }
 
@@ -265,6 +276,65 @@ internal class WorkspacesService : BaseService
         {
             result =
                 global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.ResellerWorkspaceSummary>(
+                    responseBody,
+                    _jsonSerializerOptions
+                )!;
+        }
+        catch (global::System.Text.Json.JsonException exception)
+        {
+            throw new ElevenLabs.ElevenLabsClientApiException(
+                "Failed to deserialize response",
+                (int)response.StatusCode,
+                responseBody,
+                exception,
+                rawResponse: ElevenLabs.Core.RawResponseFactory.FromHttpResponseMessage(response)
+            );
+        }
+
+        return result;
+    }
+
+    /// <summary>Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.</summary>
+    /// <param name="workspaceId">ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.</param>
+    /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.ResellerWorkspaceSoftDeleteResponse> DeleteAsync(
+        string workspaceId,
+        string? xiApiKey = null,
+        RequestConfig? requestConfig = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (workspaceId is null)
+            throw new ArgumentNullException(nameof(workspaceId));
+
+        var resolvedConfig = GetResolvedConfig(_deleteAsyncConfig, requestConfig);
+
+        var request = new RequestBuilder(
+            HttpMethod.Delete,
+            "v1/reception/reseller/workspaces/{workspace_id}"
+        )
+            .SetPathParameter("workspace_id", workspaceId)
+            .SetOptionalHeader("xi-api-key", xiApiKey)
+            .Build();
+
+        var response = await ExecuteAsync(request, resolvedConfig, cancellationToken)
+            .ConfigureAwait(false);
+
+        // Standard deserialization
+        // Read the body first so a decode failure can report the bytes that caused it.
+        var responseBody = await response
+            .Content
+#if NET5_0_OR_GREATER
+            .ReadAsStringAsync(cancellationToken)
+#else
+        .ReadAsStringAsync()
+#endif
+            .ConfigureAwait(false);
+        global::ElevenLabs.ResellerWorkspaceSoftDeleteResponse result;
+        try
+        {
+            result =
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.ResellerWorkspaceSoftDeleteResponse>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;

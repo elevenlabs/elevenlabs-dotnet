@@ -21,7 +21,7 @@ public class PronunciationDictionaryVersionResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"version_id\":\"version_id\",\"version_rules_num\":3,\"pronunciation_dictionary_id\":\"pronunciation_dictionary_id\",\"dictionary_name\":\"dictionary_name\",\"version_name\":\"version_name\",\"permission_on_resource\":\"admin\",\"created_by\":\"created_by\",\"creation_time_unix\":2,\"archived_time_unix\":4}";
+            "{\"version_id\":\"version_id\",\"version_rules_num\":2,\"pronunciation_dictionary_id\":\"pronunciation_dictionary_id\",\"dictionary_name\":\"dictionary_name\",\"version_name\":\"version_name\",\"permission_on_resource\":\"admin\",\"created_by\":\"created_by\",\"creation_time_unix\":4,\"archived_time_unix\":1}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.PronunciationDictionaryVersionResponseModel>(

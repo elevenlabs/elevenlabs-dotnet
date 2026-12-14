@@ -20,7 +20,7 @@ public class ProjectCreationMetaResponseModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"creation_progress\":8.56,\"status\":\"draft\",\"type\":\"blank\"}";
+        const string wire = "{\"creation_progress\":5.7,\"status\":\"draft\",\"type\":\"blank\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ProjectCreationMetaResponseModel>(
             wire

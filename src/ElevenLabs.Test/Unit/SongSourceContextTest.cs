@@ -21,7 +21,7 @@ public class SongSourceContextTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"source_type\":\"song\",\"song_id\":\"song_id\",\"chat_id\":\"chat_id\",\"title\":\"title\",\"description\":\"description\",\"genres\":[\"genres\"],\"languages\":[\"languages\"],\"is_explicit\":true,\"bpm\":3,\"generation_settings\":{\"key\":{}}}";
+            "{\"source_type\":\"song\",\"song_id\":\"song_id\",\"chat_id\":\"chat_id\",\"title\":\"title\",\"description\":\"description\",\"genres\":[\"genres\"],\"languages\":[\"languages\"],\"is_explicit\":false,\"bpm\":6,\"generation_settings\":{\"key\":{}}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SongSourceContext>(wire);
         var serialized = TestJson.Serialize(instance);

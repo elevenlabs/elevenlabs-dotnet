@@ -21,7 +21,7 @@ public class AudioSegmentTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"start_ms\":3,\"end_ms\":8,\"description\":\"description\",\"segment_type\":\"segment_type\",\"has_speech\":false,\"has_music\":false,\"pacing\":\"pacing\"}";
+            "{\"start_ms\":8,\"end_ms\":2,\"description\":\"description\",\"segment_type\":\"segment_type\",\"has_speech\":false,\"has_music\":false,\"pacing\":\"pacing\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AudioSegment>(wire);
         var serialized = TestJson.Serialize(instance);

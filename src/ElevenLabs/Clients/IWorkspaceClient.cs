@@ -56,7 +56,7 @@ public partial interface IWorkspaceClient
     public ElevenLabs.Workspace.IMembersClient Members { get; }
     public ElevenLabs.Workspace.IInvitesClient Invites { get; }
     public IResourcesClient Resources { get; }
-    public IUsageClient Usage { get; }
+    public ElevenLabs.Workspace.IUsageClient Usage { get; }
     public ElevenLabs.Workspace.IAnalyticsClient Analytics { get; }
 
     /// <summary>

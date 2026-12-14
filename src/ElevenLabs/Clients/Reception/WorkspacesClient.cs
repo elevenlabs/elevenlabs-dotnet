@@ -26,6 +26,7 @@ using ElevenLabs.Reception.Products;
 using ElevenLabs.Reception.Receptionists;
 using ElevenLabs.Reception.Team;
 using ElevenLabs.Reception.Workspaces;
+using ElevenLabs.Reception.Workspaces;
 using ElevenLabs.ServiceAccounts;
 using ElevenLabs.Services;
 using ElevenLabs.SpeechEngine;
@@ -57,9 +58,13 @@ public partial class WorkspacesClient
     internal WorkspacesClient(global::ElevenLabs.Http.Client httpClient)
     {
         _service = new WorkspacesService(httpClient);
+        Usage = new ElevenLabs.Reception.Workspaces.UsageClient(httpClient);
+        BillingPeriods = new BillingPeriodsClient(httpClient);
         Team = new ElevenLabs.Reception.Workspaces.TeamClient(httpClient);
     }
 
+    public ElevenLabs.Reception.Workspaces.IUsageClient Usage { get; }
+    public IBillingPeriodsClient BillingPeriods { get; }
     public ElevenLabs.Reception.Workspaces.ITeamClient Team { get; }
 
     /// <summary>
@@ -99,6 +104,16 @@ public partial class WorkspacesClient
     public IWorkspacesClient SetUpdateAsyncConfig(global::ElevenLabs.Config.RequestConfig config)
     {
         _service.SetUpdateAsyncConfig(config);
+        return this;
+    }
+
+    /// <summary>
+    /// Sets method-level configuration for <c>DeleteAsync</c>.
+    /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
+    /// </summary>
+    public IWorkspacesClient SetDeleteAsyncConfig(global::ElevenLabs.Config.RequestConfig config)
+    {
+        _service.SetDeleteAsyncConfig(config);
         return this;
     }
 
@@ -166,6 +181,25 @@ public partial class WorkspacesClient
                 () =>
                     _service.UpdateAsync(
                         request.Body,
+                        workspaceId,
+                        request.XiApiKey,
+                        cancellationToken: cancellationToken
+                    )
+            )
+        );
+
+    /// <summary>Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.</summary>
+    public WithRawResponseTask<ResellerWorkspaceSoftDeleteResponse> DeleteAsync(
+        string workspaceId,
+        DeleteWorkspacesRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    ) =>
+        new WithRawResponseTask<ResellerWorkspaceSoftDeleteResponse>(
+            WithRawResponseAdapter.Wrap(
+                options,
+                () =>
+                    _service.DeleteAsync(
                         workspaceId,
                         request.XiApiKey,
                         cancellationToken: cancellationToken

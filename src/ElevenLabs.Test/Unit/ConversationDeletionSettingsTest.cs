@@ -21,7 +21,7 @@ public class ConversationDeletionSettingsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"deletion_time_unix_secs\":2,\"deleted_logs_at_time_unix_secs\":6,\"deleted_audio_at_time_unix_secs\":6,\"deleted_transcript_at_time_unix_secs\":4,\"delete_transcript_and_pii\":false,\"delete_audio\":true}";
+            "{\"deletion_time_unix_secs\":9,\"deleted_logs_at_time_unix_secs\":9,\"deleted_audio_at_time_unix_secs\":1,\"deleted_transcript_at_time_unix_secs\":2,\"delete_transcript_and_pii\":false,\"delete_audio\":true}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ConversationDeletionSettings>(wire);
         var serialized = TestJson.Serialize(instance);

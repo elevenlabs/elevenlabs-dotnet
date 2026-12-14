@@ -21,7 +21,7 @@ public class SampleConfigDbModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"is_sample\":false,\"parent_id\":\"parent_id\",\"parent_type\":\"read\",\"chapter_ids\":[\"chapter_ids\"]}";
+            "{\"is_sample\":true,\"parent_id\":\"parent_id\",\"parent_type\":\"read\",\"chapter_ids\":[\"chapter_ids\"]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SampleConfigDbModel>(wire);
         var serialized = TestJson.Serialize(instance);

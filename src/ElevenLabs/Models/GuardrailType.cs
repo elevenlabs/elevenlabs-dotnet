@@ -40,6 +40,10 @@ public readonly record struct GuardrailType : IStringEnum
 
     public static readonly GuardrailType MedicalAndLegal = new(Values.MedicalAndLegal);
 
+    public static readonly GuardrailType SyntheticVoice = new(Values.SyntheticVoice);
+
+    public static readonly GuardrailType HumanVoice = new(Values.HumanVoice);
+
     public static readonly GuardrailType Guardrail = new(Values.Guardrail);
 
     public GuardrailType(string value)
@@ -169,6 +173,10 @@ public readonly record struct GuardrailType : IStringEnum
         public const string ReligionOrPolitics = "religion_or_politics";
 
         public const string MedicalAndLegal = "medical_and_legal";
+
+        public const string SyntheticVoice = "synthetic_voice";
+
+        public const string HumanVoice = "human_voice";
 
         public const string Guardrail = "guardrail";
     }

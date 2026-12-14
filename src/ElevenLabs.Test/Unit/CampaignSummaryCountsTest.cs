@@ -21,7 +21,7 @@ public class CampaignSummaryCountsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"leads\":6,\"terminal_leads\":10,\"open_attention\":1,\"delivery\":{\"sent\":1,\"delivered\":3,\"read\":9,\"replied\":1,\"failed\":3}}";
+            "{\"leads\":0,\"terminal_leads\":6,\"open_attention\":6,\"delivery\":{\"sent\":4,\"delivered\":1,\"read\":5,\"replied\":0,\"failed\":9}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.CampaignSummaryCounts>(wire);
         var serialized = TestJson.Serialize(instance);

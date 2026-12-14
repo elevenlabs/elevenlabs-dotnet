@@ -21,7 +21,7 @@ public class AgentKnowledgeBaseRagDocumentResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"document_id\":\"document_id\",\"document_name\":\"document_name\",\"source_url\":\"source_url\",\"content\":\"content\",\"truncated\":false,\"content_format\":\"html\",\"document_type\":\"file\"}";
+            "{\"document_id\":\"document_id\",\"document_name\":\"document_name\",\"source_url\":\"source_url\",\"content\":\"content\",\"truncated\":true,\"content_format\":\"html\",\"document_type\":\"file\"}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.AgentKnowledgeBaseRagDocumentResponseModel>(

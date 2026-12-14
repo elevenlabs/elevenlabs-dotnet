@@ -21,7 +21,7 @@ public class CampaignFollowUpRequestsResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"callbacks\":{\"requested\":6,\"requested_by_disposition\":{\"key\":8},\"distinct_leads\":3},\"redirects\":{\"requested\":6,\"requested_by_disposition\":{\"key\":8},\"distinct_leads\":3}}";
+            "{\"callbacks\":{\"requested\":8,\"requested_by_disposition\":{\"key\":3},\"distinct_leads\":7},\"redirects\":{\"requested\":8,\"requested_by_disposition\":{\"key\":3},\"distinct_leads\":7}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.CampaignFollowUpRequestsResponse>(
             wire

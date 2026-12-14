@@ -21,7 +21,7 @@ public class CommittedTranscriptEntitiesTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"committed_transcript_entities\",\"channel_index\":10,\"text\":\"text\",\"entities\":[{\"text\":\"text\",\"entity_type\":\"entity_type\",\"start_char\":5,\"end_char\":4}]}";
+            "{\"message_type\":\"committed_transcript_entities\",\"channel_index\":10,\"text\":\"text\",\"entities\":[{\"text\":\"text\",\"entity_type\":\"entity_type\",\"start_char\":10,\"end_char\":10}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.CommittedTranscriptEntities>(wire);
         var serialized = TestJson.Serialize(instance);

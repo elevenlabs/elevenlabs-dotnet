@@ -21,7 +21,7 @@ public class DubbingTranscriptsResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"transcript_format\":\"srt\",\"srt\":\"srt\",\"webvtt\":\"webvtt\",\"json\":{\"language\":\"language\",\"utterances\":[{\"text\":\"text\",\"speaker_id\":\"unknown\",\"start_s\":5.11,\"end_s\":6.83,\"words\":[{\"text\":\"text\",\"word_type\":\"unknown\",\"start_s\":6.06,\"end_s\":7.92,\"characters\":[{\"text\":\"text\",\"start_s\":7.36,\"end_s\":2.01}]}]}]}}";
+            "{\"transcript_format\":\"srt\",\"srt\":\"srt\",\"webvtt\":\"webvtt\",\"json\":{\"language\":\"language\",\"utterances\":[{\"text\":\"text\",\"speaker_id\":\"unknown\",\"start_s\":0.72,\"end_s\":0.05,\"words\":[{\"text\":\"text\",\"word_type\":\"unknown\",\"start_s\":4.43,\"end_s\":0.06,\"characters\":[{\"text\":\"text\",\"start_s\":9.89,\"end_s\":7.63}]}]}]}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DubbingTranscriptsResponseModel>(
             wire
