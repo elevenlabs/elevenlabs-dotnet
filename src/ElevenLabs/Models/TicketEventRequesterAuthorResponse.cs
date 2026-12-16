@@ -51,7 +51,7 @@ public record TicketEventRequesterAuthorResponse : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     [JsonPropertyName("id")]
-    public required string Id { get; set; }
+    public string? Id { get; set; }
 
     [JsonPropertyName("first_name")]
     public string? FirstName { get; set; }

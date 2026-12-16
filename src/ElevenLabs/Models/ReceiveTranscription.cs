@@ -44,6 +44,19 @@ public class ReceiveTranscription
     ) => new("partialTranscript", value);
 
     /// <summary>
+    /// Create a ReceiveTranscription from a EagerEndOfTurn value.
+    /// </summary>
+    public static ReceiveTranscription FromEagerEndOfTurn(
+        global::ElevenLabs.EagerEndOfTurn value
+    ) => new("eagerEndOfTurn", value);
+
+    /// <summary>
+    /// Create a ReceiveTranscription from a TurnResumed value.
+    /// </summary>
+    public static ReceiveTranscription FromTurnResumed(global::ElevenLabs.TurnResumed value) =>
+        new("turnResumed", value);
+
+    /// <summary>
     /// Create a ReceiveTranscription from a CommittedTranscript value.
     /// </summary>
     public static ReceiveTranscription FromCommittedTranscript(
@@ -226,6 +239,16 @@ public class ReceiveTranscription
     public bool IsPartialTranscript() => Type == "partialTranscript";
 
     /// <summary>
+    /// Returns true if <see cref="Type"/> is "eagerEndOfTurn".
+    /// </summary>
+    public bool IsEagerEndOfTurn() => Type == "eagerEndOfTurn";
+
+    /// <summary>
+    /// Returns true if <see cref="Type"/> is "turnResumed".
+    /// </summary>
+    public bool IsTurnResumed() => Type == "turnResumed";
+
+    /// <summary>
     /// Returns true if <see cref="Type"/> is "committedTranscript".
     /// </summary>
     public bool IsCommittedTranscript() => Type == "committedTranscript";
@@ -370,6 +393,24 @@ public class ReceiveTranscription
         IsPartialTranscript()
             ? (global::ElevenLabs.PartialTranscript)Value!
             : throw new ElevenLabsClientException("Union type is not 'partialTranscript'");
+
+    /// <summary>
+    /// Returns the value as a EagerEndOfTurn if <see cref="Type"/> is "eagerEndOfTurn", otherwise throws.
+    /// </summary>
+    /// <exception cref="ElevenLabsClientException">Thrown when <see cref="Type"/> is not 'eagerEndOfTurn'.</exception>
+    public global::ElevenLabs.EagerEndOfTurn AsEagerEndOfTurn() =>
+        IsEagerEndOfTurn()
+            ? (global::ElevenLabs.EagerEndOfTurn)Value!
+            : throw new ElevenLabsClientException("Union type is not 'eagerEndOfTurn'");
+
+    /// <summary>
+    /// Returns the value as a TurnResumed if <see cref="Type"/> is "turnResumed", otherwise throws.
+    /// </summary>
+    /// <exception cref="ElevenLabsClientException">Thrown when <see cref="Type"/> is not 'turnResumed'.</exception>
+    public global::ElevenLabs.TurnResumed AsTurnResumed() =>
+        IsTurnResumed()
+            ? (global::ElevenLabs.TurnResumed)Value!
+            : throw new ElevenLabsClientException("Union type is not 'turnResumed'");
 
     /// <summary>
     /// Returns the value as a CommittedTranscript if <see cref="Type"/> is "committedTranscript", otherwise throws.
@@ -630,6 +671,34 @@ public class ReceiveTranscription
         if (Type == "partialTranscript")
         {
             value = (global::ElevenLabs.PartialTranscript)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a EagerEndOfTurn and returns true if successful.
+    /// </summary>
+    public bool TryGetEagerEndOfTurn(out global::ElevenLabs.EagerEndOfTurn? value)
+    {
+        if (Type == "eagerEndOfTurn")
+        {
+            value = (global::ElevenLabs.EagerEndOfTurn)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a TurnResumed and returns true if successful.
+    /// </summary>
+    public bool TryGetTurnResumed(out global::ElevenLabs.TurnResumed? value)
+    {
+        if (Type == "turnResumed")
+        {
+            value = (global::ElevenLabs.TurnResumed)Value!;
             return true;
         }
         value = null;
@@ -1009,6 +1078,8 @@ public class ReceiveTranscription
     public T Match<T>(
         global::System.Func<global::ElevenLabs.SessionStarted, T> onSessionStarted,
         global::System.Func<global::ElevenLabs.PartialTranscript, T> onPartialTranscript,
+        global::System.Func<global::ElevenLabs.EagerEndOfTurn, T> onEagerEndOfTurn,
+        global::System.Func<global::ElevenLabs.TurnResumed, T> onTurnResumed,
         global::System.Func<global::ElevenLabs.CommittedTranscript, T> onCommittedTranscript,
         global::System.Func<global::ElevenLabs.DiarizedTranscript, T> onDiarizedTranscript,
         global::System.Func<global::ElevenLabs.SpeakersMerged, T> onSpeakersMerged,
@@ -1070,6 +1141,8 @@ public class ReceiveTranscription
         {
             "sessionStarted" => onSessionStarted(AsSessionStarted()),
             "partialTranscript" => onPartialTranscript(AsPartialTranscript()),
+            "eagerEndOfTurn" => onEagerEndOfTurn(AsEagerEndOfTurn()),
+            "turnResumed" => onTurnResumed(AsTurnResumed()),
             "committedTranscript" => onCommittedTranscript(AsCommittedTranscript()),
             "diarizedTranscript" => onDiarizedTranscript(AsDiarizedTranscript()),
             "speakersMerged" => onSpeakersMerged(AsSpeakersMerged()),
@@ -1118,6 +1191,8 @@ public class ReceiveTranscription
     public void Visit(
         global::System.Action<global::ElevenLabs.SessionStarted> onSessionStarted,
         global::System.Action<global::ElevenLabs.PartialTranscript> onPartialTranscript,
+        global::System.Action<global::ElevenLabs.EagerEndOfTurn> onEagerEndOfTurn,
+        global::System.Action<global::ElevenLabs.TurnResumed> onTurnResumed,
         global::System.Action<global::ElevenLabs.CommittedTranscript> onCommittedTranscript,
         global::System.Action<global::ElevenLabs.DiarizedTranscript> onDiarizedTranscript,
         global::System.Action<global::ElevenLabs.SpeakersMerged> onSpeakersMerged,
@@ -1152,6 +1227,12 @@ public class ReceiveTranscription
                 break;
             case "partialTranscript":
                 onPartialTranscript(AsPartialTranscript());
+                break;
+            case "eagerEndOfTurn":
+                onEagerEndOfTurn(AsEagerEndOfTurn());
+                break;
+            case "turnResumed":
+                onTurnResumed(AsTurnResumed());
                 break;
             case "committedTranscript":
                 onCommittedTranscript(AsCommittedTranscript());
@@ -1270,6 +1351,12 @@ public class ReceiveTranscription
     public static implicit operator ReceiveTranscription(
         global::ElevenLabs.PartialTranscript value
     ) => new("partialTranscript", value);
+
+    public static implicit operator ReceiveTranscription(global::ElevenLabs.EagerEndOfTurn value) =>
+        new("eagerEndOfTurn", value);
+
+    public static implicit operator ReceiveTranscription(global::ElevenLabs.TurnResumed value) =>
+        new("turnResumed", value);
 
     public static implicit operator ReceiveTranscription(
         global::ElevenLabs.CommittedTranscript value
@@ -1420,6 +1507,46 @@ public class ReceiveTranscription
                         if (value != null)
                         {
                             return new ReceiveTranscription("partialTranscript", value);
+                        }
+                    }
+                    catch (JsonException)
+                    {
+                        // Try the next member that pins the same literal.
+                    }
+                }
+
+                if (HasLiteral(document, "message_type", "eager_end_of_turn"))
+                {
+                    matchedLiteral = true;
+                    try
+                    {
+                        var value = document.Deserialize(
+                            typeof(global::ElevenLabs.EagerEndOfTurn),
+                            options
+                        );
+                        if (value != null)
+                        {
+                            return new ReceiveTranscription("eagerEndOfTurn", value);
+                        }
+                    }
+                    catch (JsonException)
+                    {
+                        // Try the next member that pins the same literal.
+                    }
+                }
+
+                if (HasLiteral(document, "message_type", "turn_resumed"))
+                {
+                    matchedLiteral = true;
+                    try
+                    {
+                        var value = document.Deserialize(
+                            typeof(global::ElevenLabs.TurnResumed),
+                            options
+                        );
+                        if (value != null)
+                        {
+                            return new ReceiveTranscription("turnResumed", value);
                         }
                     }
                     catch (JsonException)
@@ -1928,6 +2055,8 @@ public class ReceiveTranscription
                 {
                     ("sessionStarted", typeof(global::ElevenLabs.SessionStarted)),
                     ("partialTranscript", typeof(global::ElevenLabs.PartialTranscript)),
+                    ("eagerEndOfTurn", typeof(global::ElevenLabs.EagerEndOfTurn)),
+                    ("turnResumed", typeof(global::ElevenLabs.TurnResumed)),
                     ("committedTranscript", typeof(global::ElevenLabs.CommittedTranscript)),
                     ("diarizedTranscript", typeof(global::ElevenLabs.DiarizedTranscript)),
                     ("speakersMerged", typeof(global::ElevenLabs.SpeakersMerged)),
@@ -2020,6 +2149,8 @@ public class ReceiveTranscription
             }
 
             value.Visit(
+                obj => JsonSerializer.Serialize(writer, obj, options),
+                obj => JsonSerializer.Serialize(writer, obj, options),
                 obj => JsonSerializer.Serialize(writer, obj, options),
                 obj => JsonSerializer.Serialize(writer, obj, options),
                 obj => JsonSerializer.Serialize(writer, obj, options),

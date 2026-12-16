@@ -67,7 +67,7 @@ public record BodyCreateDubbingProjectV1DubbingProjectPost : IJsonOnDeserialized
     [JsonPropertyName("source_language")]
     public string? SourceLanguage { get; set; }
 
-    /// <value>Dubbing model (`dubbing_v1` or `dubbing_v2`) every language target of this project is dubbed with. Defaults to `dubbing_v2`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.</value>
+    /// <value>Dubbing model (`dubbing_v1`, `dubbing_v2` or `dubbing_v2.5`) every language target of this project is dubbed with. Defaults to `dubbing_v2.5`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.</value>
     [JsonPropertyName("model_id")]
     public OneOf<ModelId1, string>? ModelId { get; set; }
 

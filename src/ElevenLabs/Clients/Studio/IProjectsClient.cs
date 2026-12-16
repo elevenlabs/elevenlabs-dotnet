@@ -52,8 +52,8 @@ public partial interface IProjectsClient
 {
     public ElevenLabs.Studio.Projects.IPronunciationDictionariesClient PronunciationDictionaries { get; }
     public IContentClient Content { get; }
-    public ElevenLabs.Studio.Projects.ISnapshotsClient Snapshots { get; }
     public IChaptersClient Chapters { get; }
+    public ElevenLabs.Studio.Projects.ISnapshotsClient Snapshots { get; }
 
     /// <summary>
     /// Sets service-level configuration for every method on this client.

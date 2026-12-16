@@ -855,6 +855,72 @@ Update Studio Project Content
 
 - `projectId` (required)
 
+## ChaptersService
+
+### `ConvertAsync`
+
+`POST /v1/studio/projects/{project_id}/chapters/{chapter_id}/convert`
+
+Convert Chapter
+
+**Parameters:**
+
+- `projectId` (required)
+- `chapterId` (required)
+
+### `ListAsync`
+
+`GET /v1/studio/projects/{project_id}/chapters`
+
+List Chapters
+
+**Parameters:**
+
+- `projectId` (required)
+
+### `CreateAsync`
+
+`POST /v1/studio/projects/{project_id}/chapters`
+
+Create Chapter
+
+**Parameters:**
+
+- `projectId` (required)
+
+### `GetAsync`
+
+`GET /v1/studio/projects/{project_id}/chapters/{chapter_id}`
+
+Get Chapter
+
+**Parameters:**
+
+- `projectId` (required)
+- `chapterId` (required)
+
+### `UpdateAsync`
+
+`POST /v1/studio/projects/{project_id}/chapters/{chapter_id}`
+
+Update Chapter
+
+**Parameters:**
+
+- `projectId` (required)
+- `chapterId` (required)
+
+### `DeleteAsync`
+
+`DELETE /v1/studio/projects/{project_id}/chapters/{chapter_id}`
+
+Delete Chapter
+
+**Parameters:**
+
+- `projectId` (required)
+- `chapterId` (required)
+
 ## SnapshotsService
 
 ### `ListAsync`
@@ -934,72 +1000,6 @@ Stream Chapter Audio
 - `projectId` (required)
 - `chapterId` (required)
 - `chapterSnapshotId` (required)
-
-## ChaptersService
-
-### `ListAsync`
-
-`GET /v1/studio/projects/{project_id}/chapters`
-
-List Chapters
-
-**Parameters:**
-
-- `projectId` (required)
-
-### `CreateAsync`
-
-`POST /v1/studio/projects/{project_id}/chapters`
-
-Create Chapter
-
-**Parameters:**
-
-- `projectId` (required)
-
-### `GetAsync`
-
-`GET /v1/studio/projects/{project_id}/chapters/{chapter_id}`
-
-Get Chapter
-
-**Parameters:**
-
-- `projectId` (required)
-- `chapterId` (required)
-
-### `UpdateAsync`
-
-`POST /v1/studio/projects/{project_id}/chapters/{chapter_id}`
-
-Update Chapter
-
-**Parameters:**
-
-- `projectId` (required)
-- `chapterId` (required)
-
-### `DeleteAsync`
-
-`DELETE /v1/studio/projects/{project_id}/chapters/{chapter_id}`
-
-Delete Chapter
-
-**Parameters:**
-
-- `projectId` (required)
-- `chapterId` (required)
-
-### `ConvertAsync`
-
-`POST /v1/studio/projects/{project_id}/chapters/{chapter_id}/convert`
-
-Convert Chapter
-
-**Parameters:**
-
-- `projectId` (required)
-- `chapterId` (required)
 
 ## AudioNativeService
 
@@ -3444,6 +3444,7 @@ Get Dependent Agents List
 - `toolId` (required)
 - `cursor`
 - `pageSize`
+- `includeBranches`
 
 ### `ListAsync1`
 

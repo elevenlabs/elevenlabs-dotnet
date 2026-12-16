@@ -21,7 +21,7 @@ public class PartialTranscriptTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"partial_transcript\",\"channel_index\":4,\"text\":\"text\",\"turn_probability\":2.91,\"language_code\":\"language_code\",\"words\":[{\"text\":\"text\",\"start\":9.26,\"end\":2.94,\"type\":\"word\",\"speaker_id\":\"speaker_id\",\"logprob\":0.92,\"characters\":[{\"text\":\"text\",\"start\":7.99,\"end\":2.63}],\"channel_index\":7}]}";
+            "{\"message_type\":\"partial_transcript\",\"channel_index\":10,\"text\":\"text\",\"turn_probability\":2.94,\"language_code\":\"language_code\",\"words\":[{\"text\":\"text\",\"start\":0.92,\"end\":7.99,\"type\":\"word\",\"speaker_id\":\"speaker_id\",\"logprob\":2.63,\"characters\":[{\"text\":\"text\",\"start\":6.75,\"end\":8.54}],\"channel_index\":3}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PartialTranscript>(wire);
         var serialized = TestJson.Serialize(instance);

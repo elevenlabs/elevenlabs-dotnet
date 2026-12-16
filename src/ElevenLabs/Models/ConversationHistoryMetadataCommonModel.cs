@@ -84,6 +84,9 @@ public record ConversationHistoryMetadataCommonModel : IJsonOnDeserialized
     [JsonPropertyName("batch_call")]
     public ConversationHistoryBatchCallModel? BatchCall { get; set; }
 
+    [JsonPropertyName("campaign")]
+    public BatchCallingCampaignInformation? Campaign { get; set; }
+
     [JsonPropertyName("termination_reason")]
     public string? TerminationReason { get; set; }
 
@@ -196,6 +199,7 @@ public record ConversationHistoryMetadataCommonModel : IJsonOnDeserialized
             && ValueEquality.AreEqual(Charging, other.Charging)
             && ValueEquality.AreEqual(PhoneCall, other.PhoneCall)
             && ValueEquality.AreEqual(BatchCall, other.BatchCall)
+            && ValueEquality.AreEqual(Campaign, other.Campaign)
             && ValueEquality.AreEqual(TerminationReason, other.TerminationReason)
             && ValueEquality.AreEqual(Error, other.Error)
             && ValueEquality.AreEqual(Warnings, other.Warnings)
@@ -242,6 +246,7 @@ public record ConversationHistoryMetadataCommonModel : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Charging);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(PhoneCall);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(BatchCall);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Campaign);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(TerminationReason);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Error);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Warnings);

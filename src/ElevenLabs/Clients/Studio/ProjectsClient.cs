@@ -62,14 +62,14 @@ public partial class ProjectsClient
             httpClient
         );
         Content = new ContentClient(httpClient);
-        Snapshots = new ElevenLabs.Studio.Projects.SnapshotsClient(httpClient);
         Chapters = new ChaptersClient(httpClient);
+        Snapshots = new ElevenLabs.Studio.Projects.SnapshotsClient(httpClient);
     }
 
     public ElevenLabs.Studio.Projects.IPronunciationDictionariesClient PronunciationDictionaries { get; }
     public IContentClient Content { get; }
-    public ElevenLabs.Studio.Projects.ISnapshotsClient Snapshots { get; }
     public IChaptersClient Chapters { get; }
+    public ElevenLabs.Studio.Projects.ISnapshotsClient Snapshots { get; }
 
     /// <summary>
     /// Sets service-level configuration for every method on this client.

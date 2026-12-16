@@ -44,6 +44,19 @@ using OneOf;
 namespace ElevenLabs.Studio.Projects;
 
 [Serializable]
+public record ConvertChaptersRequest
+{
+    [JsonIgnore]
+    public string? XiApiKey { get; set; }
+
+    /// <inheritdoc />
+    public override string ToString()
+    {
+        return JsonUtils.Serialize(this);
+    }
+}
+
+[Serializable]
 public record ListChaptersRequest
 {
     [JsonIgnore]
@@ -103,19 +116,6 @@ public record UpdateChaptersRequest
 
 [Serializable]
 public record DeleteChaptersRequest
-{
-    [JsonIgnore]
-    public string? XiApiKey { get; set; }
-
-    /// <inheritdoc />
-    public override string ToString()
-    {
-        return JsonUtils.Serialize(this);
-    }
-}
-
-[Serializable]
-public record ConvertChaptersRequest
 {
     [JsonIgnore]
     public string? XiApiKey { get; set; }

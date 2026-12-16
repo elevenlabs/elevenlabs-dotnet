@@ -21,7 +21,7 @@ public class ResellerWorkspaceUsageTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"channels\":[{\"channel\":\"phone\",\"quantity\":7.67}],\"llm_tokens\":[{\"charge_type\":\"llm_input_tokens\",\"quantity\":5.85}],\"workspace_id\":\"workspace_id\",\"business_name\":\"business_name\",\"phone_numbers\":[\"phone_numbers\"],\"receptionists\":[{\"channels\":[{\"channel\":\"phone\",\"quantity\":7.67}],\"llm_tokens\":[{\"charge_type\":\"llm_input_tokens\",\"quantity\":5.85}],\"agent_id\":\"agent_id\"}]}";
+            "{\"channels\":[{\"channel\":\"phone\",\"quantity\":7.67}],\"llm_tokens\":[{\"charge_type\":\"llm_input_tokens\",\"model\":\"gpt-4o-mini\",\"quantity\":5.85}],\"workspace_id\":\"workspace_id\",\"business_name\":\"business_name\",\"metadata\":{\"key\":\"metadata\"},\"phone_numbers\":[\"phone_numbers\"],\"receptionists\":[{\"channels\":[{\"channel\":\"phone\",\"quantity\":7.67}],\"llm_tokens\":[{\"charge_type\":\"llm_input_tokens\",\"model\":\"gpt-4o-mini\",\"quantity\":5.85}],\"agent_id\":\"agent_id\"}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerWorkspaceUsage>(wire);
         var serialized = TestJson.Serialize(instance);

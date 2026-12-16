@@ -12,6 +12,8 @@ public readonly record struct ModelId1 : IStringEnum
 
     public static readonly ModelId1 DubbingV2 = new(Values.DubbingV2);
 
+    public static readonly ModelId1 DubbingV25 = new(Values.DubbingV25);
+
     public ModelId1(string value)
     {
         Value = value;
@@ -109,5 +111,7 @@ public readonly record struct ModelId1 : IStringEnum
         public const string DubbingV1 = "dubbing_v1";
 
         public const string DubbingV2 = "dubbing_v2";
+
+        public const string DubbingV25 = "dubbing_v2.5";
     }
 }

@@ -21,7 +21,7 @@ public class ConversationInitiationClientDataConversationConfigOverrideTtsSuppor
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"label\":\"label\",\"voice_id\":\"voice_id\",\"description\":\"description\",\"language\":\"language\",\"model_family\":\"turbo\",\"optimize_streaming_latency\":3,\"stability\":0.07,\"speed\":0.84,\"similarity_boost\":0.06,\"clone_strength\":0.03,\"gain_db\":7.18}";
+            "{\"label\":\"label\",\"voice_id\":\"voice_id\",\"description\":\"description\",\"language\":\"language\",\"model_family\":\"turbo\",\"optimize_streaming_latency\":2,\"stability\":0.09,\"speed\":0.8,\"similarity_boost\":0.58,\"clone_strength\":0.86,\"gain_db\":2.9}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ConversationInitiationClientDataConversationConfigOverrideTtsSupportedVoicesItem>(

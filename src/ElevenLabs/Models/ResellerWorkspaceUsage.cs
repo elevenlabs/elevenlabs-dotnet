@@ -64,6 +64,10 @@ public record ResellerWorkspaceUsage : IJsonOnDeserialized
     [JsonPropertyName("business_name")]
     public required string BusinessName { get; set; }
 
+    /// <value>Your own key-value pairs for the workspace.</value>
+    [JsonPropertyName("metadata")]
+    public Dictionary<string, string>? Metadata { get; set; }
+
     /// <value>Numbers assigned to the business's receptionists now.</value>
     [JsonPropertyName("phone_numbers")]
     public IEnumerable<string> PhoneNumbers { get; set; } = new List<string>();
@@ -114,6 +118,7 @@ public record ResellerWorkspaceUsage : IJsonOnDeserialized
             && ValueEquality.AreEqual(LlmTokens, other.LlmTokens)
             && ValueEquality.AreEqual(WorkspaceId, other.WorkspaceId)
             && ValueEquality.AreEqual(BusinessName, other.BusinessName)
+            && ValueEquality.AreEqual(Metadata, other.Metadata)
             && ValueEquality.AreEqual(PhoneNumbers, other.PhoneNumbers)
             && ValueEquality.AreEqual(Receptionists, other.Receptionists)
             && AdditionalProperties.Equals(other.AdditionalProperties);
@@ -129,6 +134,7 @@ public record ResellerWorkspaceUsage : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(LlmTokens);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(WorkspaceId);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(BusinessName);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Metadata);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(PhoneNumbers);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Receptionists);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();

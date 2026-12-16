@@ -4,7 +4,7 @@ using global::System.Text.Json.Serialization;
 
 namespace ElevenLabs;
 
-/// <summary>Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.</summary>
+/// <summary>Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.</summary>
 [JsonConverter(typeof(VoiceDesignRequestModelModelId.VoiceDesignRequestModelModelIdSerializer))]
 [Serializable]
 public readonly record struct VoiceDesignRequestModelModelId : IStringEnum
@@ -14,6 +14,8 @@ public readonly record struct VoiceDesignRequestModelModelId : IStringEnum
     );
 
     public static readonly VoiceDesignRequestModelModelId ElevenTtvV3 = new(Values.ElevenTtvV3);
+
+    public static readonly VoiceDesignRequestModelModelId ElevenTtvV4 = new(Values.ElevenTtvV4);
 
     public VoiceDesignRequestModelModelId(string value)
     {
@@ -115,5 +117,7 @@ public readonly record struct VoiceDesignRequestModelModelId : IStringEnum
         public const string ElevenMultilingualTtvV2 = "eleven_multilingual_ttv_v2";
 
         public const string ElevenTtvV3 = "eleven_ttv_v3";
+
+        public const string ElevenTtvV4 = "eleven_ttv_v4";
     }
 }

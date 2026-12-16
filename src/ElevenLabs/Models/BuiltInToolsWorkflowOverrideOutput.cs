@@ -78,7 +78,7 @@ public record BuiltInToolsWorkflowOverrideOutput : IJsonOnDeserialized
     [JsonPropertyName("play_keypad_touch_tone")]
     public SystemToolConfigOutput? PlayKeypadTouchTone { get; set; }
 
-    /// <value>The voicemail detection tool</value>
+    /// <value>The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both.</value>
     [JsonPropertyName("voicemail_detection")]
     public SystemToolConfigOutput? VoicemailDetection { get; set; }
 

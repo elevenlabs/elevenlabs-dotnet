@@ -90,6 +90,10 @@ public record VoiceRemixRequestModel : IJsonOnDeserialized
     [JsonPropertyName("prompt_strength")]
     public double? PromptStrength { get; set; }
 
+    /// <value>Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.</value>
+    [JsonPropertyName("model_id")]
+    public VoiceRemixRequestModelModelId? ModelId { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -137,6 +141,7 @@ public record VoiceRemixRequestModel : IJsonOnDeserialized
             && ValueEquality.AreEqual(RemixingSessionId, other.RemixingSessionId)
             && ValueEquality.AreEqual(RemixingSessionIterationId, other.RemixingSessionIterationId)
             && ValueEquality.AreEqual(PromptStrength, other.PromptStrength)
+            && ValueEquality.AreEqual(ModelId, other.ModelId)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -156,6 +161,7 @@ public record VoiceRemixRequestModel : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(RemixingSessionId);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(RemixingSessionIterationId);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(PromptStrength);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(ModelId);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

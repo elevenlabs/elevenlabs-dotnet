@@ -21,7 +21,7 @@ public class SendTextTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"text\":\"text\",\"try_trigger_generation\":true,\"voice_settings\":{\"stability\":0.5,\"similarity_boost\":0.75,\"style\":4.4,\"use_speaker_boost\":true,\"speed\":1},\"generation_config\":{\"chunk_length_schedule\":[5]},\"flush\":false}";
+            "{\"text\":\"text\",\"try_trigger_generation\":true,\"voice_settings\":{\"stability\":0.5,\"similarity_boost\":0.75,\"style\":5.76,\"use_speaker_boost\":true,\"speed\":1},\"generation_config\":{\"chunk_length_schedule\":[4]},\"flush\":true}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SendText>(wire);
         var serialized = TestJson.Serialize(instance);

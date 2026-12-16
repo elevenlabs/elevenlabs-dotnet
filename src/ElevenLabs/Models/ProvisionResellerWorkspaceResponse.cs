@@ -56,6 +56,10 @@ public record ProvisionResellerWorkspaceResponse : IJsonOnDeserialized
     [JsonPropertyName("business_name")]
     public required string BusinessName { get; set; }
 
+    /// <value>Your own key-value pairs for the workspace.</value>
+    [JsonPropertyName("metadata")]
+    public Dictionary<string, string>? Metadata { get; set; }
+
     [JsonPropertyName("billing_tier")]
     public string? BillingTier { get; set; }
 
@@ -91,10 +95,6 @@ public record ProvisionResellerWorkspaceResponse : IJsonOnDeserialized
     /// <value>When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.</value>
     [JsonPropertyName("onboarding_completed_at_unix")]
     public int? OnboardingCompletedAtUnix { get; set; }
-
-    /// <value>Your own key-value pairs for the workspace.</value>
-    [JsonPropertyName("metadata")]
-    public Dictionary<string, string>? Metadata { get; set; }
 
     [JsonPropertyName("member_results")]
     public IEnumerable<TeamInviteResult>? MemberResults { get; set; }
@@ -138,6 +138,7 @@ public record ProvisionResellerWorkspaceResponse : IJsonOnDeserialized
         return true
             && ValueEquality.AreEqual(WorkspaceId, other.WorkspaceId)
             && ValueEquality.AreEqual(BusinessName, other.BusinessName)
+            && ValueEquality.AreEqual(Metadata, other.Metadata)
             && ValueEquality.AreEqual(BillingTier, other.BillingTier)
             && ValueEquality.AreEqual(ReceptionistCount, other.ReceptionistCount)
             && ValueEquality.AreEqual(CallsLast30Days, other.CallsLast30Days)
@@ -148,7 +149,6 @@ public record ProvisionResellerWorkspaceResponse : IJsonOnDeserialized
             && ValueEquality.AreEqual(HasPaymentIssue, other.HasPaymentIssue)
             && ValueEquality.AreEqual(OwnerEmail, other.OwnerEmail)
             && ValueEquality.AreEqual(OnboardingCompletedAtUnix, other.OnboardingCompletedAtUnix)
-            && ValueEquality.AreEqual(Metadata, other.Metadata)
             && ValueEquality.AreEqual(MemberResults, other.MemberResults)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
@@ -161,6 +161,7 @@ public record ProvisionResellerWorkspaceResponse : IJsonOnDeserialized
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(WorkspaceId);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(BusinessName);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Metadata);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(BillingTier);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ReceptionistCount);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CallsLast30Days);
@@ -171,7 +172,6 @@ public record ProvisionResellerWorkspaceResponse : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(HasPaymentIssue);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(OwnerEmail);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(OnboardingCompletedAtUnix);
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Metadata);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(MemberResults);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;

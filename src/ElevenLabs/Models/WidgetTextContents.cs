@@ -62,7 +62,7 @@ public record WidgetTextContents : IJsonOnDeserialized
     [JsonPropertyName("start_chat")]
     public string? StartChat { get; set; }
 
-    /// <value>Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order ot start the next one.</value>
+    /// <value>Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order to start the next one.</value>
     [JsonPropertyName("new_call")]
     public string? NewCall { get; set; }
 

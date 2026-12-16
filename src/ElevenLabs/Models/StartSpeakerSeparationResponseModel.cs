@@ -50,7 +50,7 @@ public record StartSpeakerSeparationResponseModel : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
-    /// <value>The status of the start speaker seperation request. If the request was successful, the status will be 'ok'. Otherwise an error message with status 500 will be returned.</value>
+    /// <value>The status of the start speaker separation request. If the request was successful, the status will be 'ok'. Otherwise an error message with status 500 will be returned.</value>
     [JsonPropertyName("status")]
     public required string Status { get; set; }
 
