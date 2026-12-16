@@ -21,7 +21,7 @@ public class ScribeSessionTimeLimitExceededErrorTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"session_time_limit_exceeded\",\"error\":\"error\",\"channel_index\":7}";
+            "{\"message_type\":\"session_time_limit_exceeded\",\"error\":\"error\",\"channel_index\":9}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ScribeSessionTimeLimitExceededError>(
             wire

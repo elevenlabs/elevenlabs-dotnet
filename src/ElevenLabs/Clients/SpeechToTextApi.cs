@@ -94,7 +94,7 @@ public partial class SpeechToTextApi
             {
                 new KeyValuePair<string, string?>("X-Fern-Language", "C#"),
                 new KeyValuePair<string, string?>("X-Fern-SDK-Name", "ElevenLabs"),
-                new KeyValuePair<string, string?>("X-Fern-SDK-Version", "1.3.1"),
+                new KeyValuePair<string, string?>("X-Fern-SDK-Version", "1.4.0"),
             },
             (_, _, _) =>
                 Task.FromResult<IReadOnlyDictionary<string, string>>(
@@ -119,7 +119,7 @@ public partial class SpeechToTextApi
             );
         }
         var uri = new UriBuilder(_options.BaseUrl);
-        var query = new ElevenLabs.Core.QueryStringBuilder.Builder(capacity: 26)
+        var query = new ElevenLabs.Core.QueryStringBuilder.Builder(capacity: 28)
             .AddDeepObject("model_id", _options.ModelId)
             .Add("token", _options.Token)
             .Add("audio_format", _options.AudioFormat)
@@ -128,6 +128,8 @@ public partial class SpeechToTextApi
             .Add("language_code", _options.LanguageCode)
             .Add("secondary_languages", _options.SecondaryLanguages)
             .AddDeepObject("commit_strategy", _options.CommitStrategy)
+            .Add("end_of_turn_threshold", _options.EndOfTurnThreshold)
+            .Add("eager_end_of_turn_threshold", _options.EagerEndOfTurnThreshold)
             .Add("vad_threshold", _options.VadThreshold)
             .Add("vad_silence_threshold_secs", _options.VadSilenceThresholdSecs)
             .Add("min_speech_duration_ms", _options.MinSpeechDurationMs)
@@ -430,6 +432,10 @@ public partial class SpeechToTextApi
         public IEnumerable<string> SecondaryLanguages { get; set; } = new List<string>();
 
         public SpeechToTextRealtimeCommitStrategy? CommitStrategy { get; set; }
+
+        public double? EndOfTurnThreshold { get; set; }
+
+        public double? EagerEndOfTurnThreshold { get; set; }
 
         public double? VadThreshold { get; set; }
 

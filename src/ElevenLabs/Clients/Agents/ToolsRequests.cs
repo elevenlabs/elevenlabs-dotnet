@@ -157,6 +157,9 @@ public record GetDependentAgentsToolsRequest
     public int? PageSize { get; set; }
 
     [JsonIgnore]
+    public bool? IncludeBranches { get; set; }
+
+    [JsonIgnore]
     public string? XiApiKey { get; set; }
 
     /// <inheritdoc />

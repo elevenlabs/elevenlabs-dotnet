@@ -53,7 +53,11 @@ public record ResellerLlmTokenUsage : IJsonOnDeserialized
     [JsonPropertyName("charge_type")]
     public required LlmChargeType ChargeType { get; set; }
 
-    /// <value>Tokens, summed across models.</value>
+    /// <value>The LLM, as on your usage invoice; null for resellers not billed per model.</value>
+    [JsonPropertyName("model")]
+    public Llm? Model { get; set; }
+
+    /// <value>Tokens.</value>
     [JsonPropertyName("quantity")]
     public required double Quantity { get; set; }
 
@@ -95,6 +99,7 @@ public record ResellerLlmTokenUsage : IJsonOnDeserialized
         // a valid expression.
         return true
             && ValueEquality.AreEqual(ChargeType, other.ChargeType)
+            && ValueEquality.AreEqual(Model, other.Model)
             && ValueEquality.AreEqual(Quantity, other.Quantity)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
@@ -106,6 +111,7 @@ public record ResellerLlmTokenUsage : IJsonOnDeserialized
         {
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ChargeType);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Model);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Quantity);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;

@@ -55,15 +55,25 @@ namespace ElevenLabs.Services;
 /// </summary>
 internal class ChaptersService : BaseService
 {
+    private RequestConfig? _convertAsyncConfig;
     private RequestConfig? _listAsyncConfig;
     private RequestConfig? _createAsyncConfig;
     private RequestConfig? _getAsyncConfig;
     private RequestConfig? _updateAsyncConfig;
     private RequestConfig? _deleteAsyncConfig;
-    private RequestConfig? _convertAsyncConfig;
 
     internal ChaptersService(global::ElevenLabs.Http.Client httpClient)
         : base(httpClient) { }
+
+    /// <summary>
+    /// Sets method-level configuration for <c>ConvertAsync</c>.
+    /// Method-level config overrides service-level config but is overridden by per-request config.
+    /// </summary>
+    public ChaptersService SetConvertAsyncConfig(RequestConfig config)
+    {
+        _convertAsyncConfig = config;
+        return this;
+    }
 
     /// <summary>
     /// Sets method-level configuration for <c>ListAsync</c>.
@@ -115,14 +125,68 @@ internal class ChaptersService : BaseService
         return this;
     }
 
-    /// <summary>
-    /// Sets method-level configuration for <c>ConvertAsync</c>.
-    /// Method-level config overrides service-level config but is overridden by per-request config.
-    /// </summary>
-    public ChaptersService SetConvertAsyncConfig(RequestConfig config)
+    /// <summary>Starts conversion of a specific chapter.</summary>
+    /// <param name="projectId">The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.</param>
+    /// <param name="chapterId">The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.</param>
+    /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.ConvertChapterResponseModel> ConvertAsync(
+        string projectId,
+        string chapterId,
+        string? xiApiKey = null,
+        RequestConfig? requestConfig = null,
+        CancellationToken cancellationToken = default
+    )
     {
-        _convertAsyncConfig = config;
-        return this;
+        if (projectId is null)
+            throw new ArgumentNullException(nameof(projectId));
+        if (chapterId is null)
+            throw new ArgumentNullException(nameof(chapterId));
+
+        var resolvedConfig = GetResolvedConfig(_convertAsyncConfig, requestConfig);
+
+        var request = new RequestBuilder(
+            HttpMethod.Post,
+            "v1/studio/projects/{project_id}/chapters/{chapter_id}/convert"
+        )
+            .SetPathParameter("project_id", projectId)
+            .SetPathParameter("chapter_id", chapterId)
+            .SetOptionalHeader("xi-api-key", xiApiKey)
+            .Build();
+
+        var response = await ExecuteAsync(request, resolvedConfig, cancellationToken)
+            .ConfigureAwait(false);
+
+        // Standard deserialization
+        // Read the body first so a decode failure can report the bytes that caused it.
+        var responseBody = await response
+            .Content
+#if NET5_0_OR_GREATER
+            .ReadAsStringAsync(cancellationToken)
+#else
+        .ReadAsStringAsync()
+#endif
+            .ConfigureAwait(false);
+        global::ElevenLabs.ConvertChapterResponseModel result;
+        try
+        {
+            result =
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.ConvertChapterResponseModel>(
+                    responseBody,
+                    _jsonSerializerOptions
+                )!;
+        }
+        catch (global::System.Text.Json.JsonException exception)
+        {
+            throw new ElevenLabs.ElevenLabsClientApiException(
+                "Failed to deserialize response",
+                (int)response.StatusCode,
+                responseBody,
+                exception,
+                rawResponse: ElevenLabs.Core.RawResponseFactory.FromHttpResponseMessage(response)
+            );
+        }
+
+        return result;
     }
 
     /// <summary>Returns a list of a Studio project's chapters.</summary>
@@ -422,70 +486,6 @@ internal class ChaptersService : BaseService
         {
             result =
                 global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.DeleteChapterResponseModel>(
-                    responseBody,
-                    _jsonSerializerOptions
-                )!;
-        }
-        catch (global::System.Text.Json.JsonException exception)
-        {
-            throw new ElevenLabs.ElevenLabsClientApiException(
-                "Failed to deserialize response",
-                (int)response.StatusCode,
-                responseBody,
-                exception,
-                rawResponse: ElevenLabs.Core.RawResponseFactory.FromHttpResponseMessage(response)
-            );
-        }
-
-        return result;
-    }
-
-    /// <summary>Starts conversion of a specific chapter.</summary>
-    /// <param name="projectId">The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.</param>
-    /// <param name="chapterId">The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.</param>
-    /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
-    public async global::System.Threading.Tasks.Task<global::ElevenLabs.ConvertChapterResponseModel> ConvertAsync(
-        string projectId,
-        string chapterId,
-        string? xiApiKey = null,
-        RequestConfig? requestConfig = null,
-        CancellationToken cancellationToken = default
-    )
-    {
-        if (projectId is null)
-            throw new ArgumentNullException(nameof(projectId));
-        if (chapterId is null)
-            throw new ArgumentNullException(nameof(chapterId));
-
-        var resolvedConfig = GetResolvedConfig(_convertAsyncConfig, requestConfig);
-
-        var request = new RequestBuilder(
-            HttpMethod.Post,
-            "v1/studio/projects/{project_id}/chapters/{chapter_id}/convert"
-        )
-            .SetPathParameter("project_id", projectId)
-            .SetPathParameter("chapter_id", chapterId)
-            .SetOptionalHeader("xi-api-key", xiApiKey)
-            .Build();
-
-        var response = await ExecuteAsync(request, resolvedConfig, cancellationToken)
-            .ConfigureAwait(false);
-
-        // Standard deserialization
-        // Read the body first so a decode failure can report the bytes that caused it.
-        var responseBody = await response
-            .Content
-#if NET5_0_OR_GREATER
-            .ReadAsStringAsync(cancellationToken)
-#else
-        .ReadAsStringAsync()
-#endif
-            .ConfigureAwait(false);
-        global::ElevenLabs.ConvertChapterResponseModel result;
-        try
-        {
-            result =
-                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.ConvertChapterResponseModel>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;

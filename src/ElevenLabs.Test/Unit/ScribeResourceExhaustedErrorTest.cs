@@ -21,7 +21,7 @@ public class ScribeResourceExhaustedErrorTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"resource_exhausted\",\"error\":\"error\",\"channel_index\":4}";
+            "{\"message_type\":\"resource_exhausted\",\"error\":\"error\",\"channel_index\":8}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ScribeResourceExhaustedError>(wire);
         var serialized = TestJson.Serialize(instance);

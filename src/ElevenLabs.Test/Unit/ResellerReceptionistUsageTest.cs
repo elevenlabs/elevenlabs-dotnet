@@ -21,7 +21,7 @@ public class ResellerReceptionistUsageTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"channels\":[{\"channel\":\"phone\",\"quantity\":7.67}],\"llm_tokens\":[{\"charge_type\":\"llm_input_tokens\",\"quantity\":5.85}],\"agent_id\":\"agent_id\"}";
+            "{\"channels\":[{\"channel\":\"phone\",\"quantity\":7.67}],\"llm_tokens\":[{\"charge_type\":\"llm_input_tokens\",\"model\":\"gpt-4o-mini\",\"quantity\":5.85}],\"agent_id\":\"agent_id\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerReceptionistUsage>(wire);
         var serialized = TestJson.Serialize(instance);

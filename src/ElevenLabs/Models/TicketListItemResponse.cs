@@ -63,7 +63,7 @@ public record TicketListItemResponse : IJsonOnDeserialized
     public TicketPriority? Priority { get; set; }
 
     [JsonPropertyName("requester")]
-    public required TicketRequesterResponse Requester { get; set; }
+    public TicketRequesterResponse? Requester { get; set; }
 
     [JsonPropertyName("assignee")]
     public TicketListItemResponseAssignee? Assignee { get; set; }

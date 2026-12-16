@@ -8,38 +8,38 @@ using global::System.Text.Json.Serialization;
 
 namespace ElevenLabs.CustomerSupport;
 
-[JsonConverter(typeof(Requester.JsonConverter))]
+[JsonConverter(typeof(CreateTicketRequestRequester.JsonConverter))]
 [Serializable]
-public record Requester
+public record CreateTicketRequestRequester
 {
-    internal Requester(string type, object? value)
+    internal CreateTicketRequestRequester(string type, object? value)
     {
         Type = type;
         Value = value;
     }
 
     /// <summary>
-    /// Create an instance of Requester with <see cref="Requester.Email"/>.
+    /// Create an instance of CreateTicketRequestRequester with <see cref="CreateTicketRequestRequester.Email"/>.
     /// </summary>
-    public Requester(Requester.Email value)
+    public CreateTicketRequestRequester(CreateTicketRequestRequester.Email value)
     {
         Type = "email";
         Value = value.Value;
     }
 
     /// <summary>
-    /// Create an instance of Requester with <see cref="Requester.Slack"/>.
+    /// Create an instance of CreateTicketRequestRequester with <see cref="CreateTicketRequestRequester.Slack"/>.
     /// </summary>
-    public Requester(Requester.Slack value)
+    public CreateTicketRequestRequester(CreateTicketRequestRequester.Slack value)
     {
         Type = "slack";
         Value = value.Value;
     }
 
     /// <summary>
-    /// Create an instance of Requester with <see cref="Requester.UserId"/>.
+    /// Create an instance of CreateTicketRequestRequester with <see cref="CreateTicketRequestRequester.UserId"/>.
     /// </summary>
-    public Requester(Requester.UserId value)
+    public CreateTicketRequestRequester(CreateTicketRequestRequester.UserId value)
     {
         Type = "user_id";
         Value = value.Value;
@@ -78,7 +78,9 @@ public record Requester
     public global::ElevenLabs.TicketRequesterByEmailRequest AsEmail() =>
         IsEmail
             ? (global::ElevenLabs.TicketRequesterByEmailRequest)Value!
-            : throw new global::System.Exception("Requester.Type is not 'email'");
+            : throw new global::System.Exception(
+                "CreateTicketRequestRequester.Type is not 'email'"
+            );
 
     /// <summary>
     /// Returns the value as a <see cref="global::ElevenLabs.TicketRequesterBySlackRequest"/> if <see cref="Type"/> is 'slack', otherwise throws an exception.
@@ -87,7 +89,9 @@ public record Requester
     public global::ElevenLabs.TicketRequesterBySlackRequest AsSlack() =>
         IsSlack
             ? (global::ElevenLabs.TicketRequesterBySlackRequest)Value!
-            : throw new global::System.Exception("Requester.Type is not 'slack'");
+            : throw new global::System.Exception(
+                "CreateTicketRequestRequester.Type is not 'slack'"
+            );
 
     /// <summary>
     /// Returns the value as a <see cref="global::ElevenLabs.TicketRequesterByUserIdRequest"/> if <see cref="Type"/> is 'user_id', otherwise throws an exception.
@@ -96,7 +100,9 @@ public record Requester
     public global::ElevenLabs.TicketRequesterByUserIdRequest AsUserId() =>
         IsUserId
             ? (global::ElevenLabs.TicketRequesterByUserIdRequest)Value!
-            : throw new global::System.Exception("Requester.Type is not 'user_id'");
+            : throw new global::System.Exception(
+                "CreateTicketRequestRequester.Type is not 'user_id'"
+            );
 
     public T Match<T>(
         Func<global::ElevenLabs.TicketRequesterByEmailRequest, T> onEmail,
@@ -182,19 +188,25 @@ public record Requester
 
     public override string ToString() => JsonUtils.Serialize(this);
 
-    public static implicit operator Requester(Requester.Email value) => new(value);
+    public static implicit operator CreateTicketRequestRequester(
+        CreateTicketRequestRequester.Email value
+    ) => new(value);
 
-    public static implicit operator Requester(Requester.Slack value) => new(value);
+    public static implicit operator CreateTicketRequestRequester(
+        CreateTicketRequestRequester.Slack value
+    ) => new(value);
 
-    public static implicit operator Requester(Requester.UserId value) => new(value);
+    public static implicit operator CreateTicketRequestRequester(
+        CreateTicketRequestRequester.UserId value
+    ) => new(value);
 
     [Serializable]
-    internal sealed class JsonConverter : JsonConverter<Requester>
+    internal sealed class JsonConverter : JsonConverter<CreateTicketRequestRequester>
     {
         public override bool CanConvert(global::System.Type typeToConvert) =>
-            typeof(Requester).IsAssignableFrom(typeToConvert);
+            typeof(CreateTicketRequestRequester).IsAssignableFrom(typeToConvert);
 
-        public override Requester Read(
+        public override CreateTicketRequestRequester Read(
             ref Utf8JsonReader reader,
             global::System.Type typeToConvert,
             JsonSerializerOptions options
@@ -243,12 +255,12 @@ public record Requester
                     ),
                 _ => json.Deserialize<object?>(options),
             };
-            return new Requester(discriminator, value);
+            return new CreateTicketRequestRequester(discriminator, value);
         }
 
         public override void Write(
             Utf8JsonWriter writer,
-            Requester value,
+            CreateTicketRequestRequester value,
             JsonSerializerOptions options
         )
         {
@@ -264,7 +276,7 @@ public record Requester
             json.WriteTo(writer, options);
         }
 
-        public override Requester ReadAsPropertyName(
+        public override CreateTicketRequestRequester ReadAsPropertyName(
             ref Utf8JsonReader reader,
             global::System.Type typeToConvert,
             JsonSerializerOptions options
@@ -273,12 +285,12 @@ public record Requester
             var stringValue =
                 reader.GetString()
                 ?? throw new JsonException("The JSON property name could not be read as a string.");
-            return new Requester(stringValue, stringValue);
+            return new CreateTicketRequestRequester(stringValue, stringValue);
         }
 
         public override void WriteAsPropertyName(
             Utf8JsonWriter writer,
-            Requester value,
+            CreateTicketRequestRequester value,
             JsonSerializerOptions options
         )
         {
@@ -301,7 +313,7 @@ public record Requester
 
         public override string ToString() => Value.ToString() ?? "null";
 
-        public static implicit operator Requester.Email(
+        public static implicit operator CreateTicketRequestRequester.Email(
             global::ElevenLabs.TicketRequesterByEmailRequest value
         ) => new(value);
     }
@@ -321,7 +333,7 @@ public record Requester
 
         public override string ToString() => Value.ToString() ?? "null";
 
-        public static implicit operator Requester.Slack(
+        public static implicit operator CreateTicketRequestRequester.Slack(
             global::ElevenLabs.TicketRequesterBySlackRequest value
         ) => new(value);
     }
@@ -341,7 +353,7 @@ public record Requester
 
         public override string ToString() => Value.ToString() ?? "null";
 
-        public static implicit operator Requester.UserId(
+        public static implicit operator CreateTicketRequestRequester.UserId(
             global::ElevenLabs.TicketRequesterByUserIdRequest value
         ) => new(value);
     }

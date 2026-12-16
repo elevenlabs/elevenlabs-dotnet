@@ -52,6 +52,17 @@ public record TicketPriorityChangedEventResponseAuthor
     }
 
     /// <summary>
+    /// Create an instance of TicketPriorityChangedEventResponseAuthor with <see cref="TicketPriorityChangedEventResponseAuthor.ThirdParty"/>.
+    /// </summary>
+    public TicketPriorityChangedEventResponseAuthor(
+        TicketPriorityChangedEventResponseAuthor.ThirdParty value
+    )
+    {
+        Type = "third_party";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Discriminant value
     /// </summary>
     [JsonPropertyName("type")]
@@ -76,6 +87,11 @@ public record TicketPriorityChangedEventResponseAuthor
     /// Returns true if <see cref="Type"/> is "requester"
     /// </summary>
     public bool IsRequester => Type == "requester";
+
+    /// <summary>
+    /// Returns true if <see cref="Type"/> is "third_party"
+    /// </summary>
+    public bool IsThirdParty => Type == "third_party";
 
     /// <summary>
     /// Returns the value as a <see cref="global::ElevenLabs.TicketEventAiAgentAuthorResponse"/> if <see cref="Type"/> is 'ai_agent', otherwise throws an exception.
@@ -110,10 +126,22 @@ public record TicketPriorityChangedEventResponseAuthor
                 "TicketPriorityChangedEventResponseAuthor.Type is not 'requester'"
             );
 
+    /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.TicketEventThirdPartyAuthorResponse"/> if <see cref="Type"/> is 'third_party', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="Type"/> is not 'third_party'.</exception>
+    public global::ElevenLabs.TicketEventThirdPartyAuthorResponse AsThirdParty() =>
+        IsThirdParty
+            ? (global::ElevenLabs.TicketEventThirdPartyAuthorResponse)Value!
+            : throw new global::System.Exception(
+                "TicketPriorityChangedEventResponseAuthor.Type is not 'third_party'"
+            );
+
     public T Match<T>(
         Func<global::ElevenLabs.TicketEventAiAgentAuthorResponse, T> onAiAgent,
         Func<global::ElevenLabs.TicketEventHumanAgentAuthorResponse, T> onHumanAgent,
         Func<global::ElevenLabs.TicketEventRequesterAuthorResponse, T> onRequester,
+        Func<global::ElevenLabs.TicketEventThirdPartyAuthorResponse, T> onThirdParty,
         Func<string, object?, T> onUnknown_
     )
     {
@@ -122,6 +150,7 @@ public record TicketPriorityChangedEventResponseAuthor
             "ai_agent" => onAiAgent(AsAiAgent()),
             "human_agent" => onHumanAgent(AsHumanAgent()),
             "requester" => onRequester(AsRequester()),
+            "third_party" => onThirdParty(AsThirdParty()),
             _ => onUnknown_(Type, Value),
         };
     }
@@ -130,6 +159,7 @@ public record TicketPriorityChangedEventResponseAuthor
         Action<global::ElevenLabs.TicketEventAiAgentAuthorResponse> onAiAgent,
         Action<global::ElevenLabs.TicketEventHumanAgentAuthorResponse> onHumanAgent,
         Action<global::ElevenLabs.TicketEventRequesterAuthorResponse> onRequester,
+        Action<global::ElevenLabs.TicketEventThirdPartyAuthorResponse> onThirdParty,
         Action<string, object?> onUnknown_
     )
     {
@@ -143,6 +173,9 @@ public record TicketPriorityChangedEventResponseAuthor
                 break;
             case "requester":
                 onRequester(AsRequester());
+                break;
+            case "third_party":
+                onThirdParty(AsThirdParty());
                 break;
             default:
                 onUnknown_(Type, Value);
@@ -192,6 +225,20 @@ public record TicketPriorityChangedEventResponseAuthor
         return false;
     }
 
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.TicketEventThirdPartyAuthorResponse"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsThirdParty(out global::ElevenLabs.TicketEventThirdPartyAuthorResponse? value)
+    {
+        if (Type == "third_party")
+        {
+            value = (global::ElevenLabs.TicketEventThirdPartyAuthorResponse)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
     public override string ToString() => JsonUtils.Serialize(this);
 
     public static implicit operator TicketPriorityChangedEventResponseAuthor(
@@ -204,6 +251,10 @@ public record TicketPriorityChangedEventResponseAuthor
 
     public static implicit operator TicketPriorityChangedEventResponseAuthor(
         TicketPriorityChangedEventResponseAuthor.Requester value
+    ) => new(value);
+
+    public static implicit operator TicketPriorityChangedEventResponseAuthor(
+        TicketPriorityChangedEventResponseAuthor.ThirdParty value
     ) => new(value);
 
     [Serializable]
@@ -260,6 +311,13 @@ public record TicketPriorityChangedEventResponseAuthor
                         ?? throw new JsonException(
                             "Failed to deserialize global::ElevenLabs.TicketEventRequesterAuthorResponse"
                         ),
+                "third_party" =>
+                    json.Deserialize<global::ElevenLabs.TicketEventThirdPartyAuthorResponse?>(
+                        options
+                    )
+                        ?? throw new JsonException(
+                            "Failed to deserialize global::ElevenLabs.TicketEventThirdPartyAuthorResponse"
+                        ),
                 _ => json.Deserialize<object?>(options),
             };
             return new TicketPriorityChangedEventResponseAuthor(discriminator, value);
@@ -277,6 +335,7 @@ public record TicketPriorityChangedEventResponseAuthor
                     "ai_agent" => JsonSerializer.SerializeToNode(value.Value, options),
                     "human_agent" => JsonSerializer.SerializeToNode(value.Value, options),
                     "requester" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "third_party" => JsonSerializer.SerializeToNode(value.Value, options),
                     _ => JsonSerializer.SerializeToNode(value.Value, options),
                 } ?? new JsonObject();
             json["type"] = value.Type;
@@ -362,6 +421,26 @@ public record TicketPriorityChangedEventResponseAuthor
 
         public static implicit operator TicketPriorityChangedEventResponseAuthor.Requester(
             global::ElevenLabs.TicketEventRequesterAuthorResponse value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for third_party
+    /// </summary>
+    [Serializable]
+    public struct ThirdParty
+    {
+        public ThirdParty(global::ElevenLabs.TicketEventThirdPartyAuthorResponse value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.TicketEventThirdPartyAuthorResponse Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator TicketPriorityChangedEventResponseAuthor.ThirdParty(
+            global::ElevenLabs.TicketEventThirdPartyAuthorResponse value
         ) => new(value);
     }
 }

@@ -21,7 +21,7 @@ public class ScribeQuotaExceededErrorTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"quota_exceeded\",\"error\":\"error\",\"channel_index\":1}";
+            "{\"message_type\":\"quota_exceeded\",\"error\":\"error\",\"channel_index\":4}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ScribeQuotaExceededError>(wire);
         var serialized = TestJson.Serialize(instance);

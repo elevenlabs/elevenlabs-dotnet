@@ -449,11 +449,13 @@ internal class ToolsService : BaseService
     /// <param name="toolId">ID of the requested tool.</param>
     /// <param name="cursor">Used for fetching next page. Cursor is returned in the response.</param>
     /// <param name="pageSize">How many documents to return at maximum. Can not exceed 100, defaults to 30.</param>
+    /// <param name="includeBranches">Whether to also return the branches that reference this tool. Set this to false for a faster response if you only need the agents.</param>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
     public async global::System.Threading.Tasks.Task<global::ElevenLabs.GetToolDependentAgentsResponseModel> GetDependentAgentsAsync(
         string toolId,
         string? cursor = null,
         long? pageSize = 30,
+        bool? includeBranches = true,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
         CancellationToken cancellationToken = default
@@ -471,6 +473,7 @@ internal class ToolsService : BaseService
             .SetPathParameter("tool_id", toolId)
             .SetOptionalQueryParameter("cursor", cursor)
             .SetOptionalQueryParameter("page_size", pageSize)
+            .SetOptionalQueryParameter("include_branches", includeBranches)
             .SetOptionalHeader("xi-api-key", xiApiKey)
             .Build();
 

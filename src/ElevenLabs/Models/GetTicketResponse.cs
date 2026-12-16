@@ -66,7 +66,7 @@ public record GetTicketResponse : IJsonOnDeserialized
     public TicketPriority? Priority { get; set; }
 
     [JsonPropertyName("requester")]
-    public required TicketRequesterResponse Requester { get; set; }
+    public TicketRequesterResponse? Requester { get; set; }
 
     [JsonPropertyName("tag_ids")]
     public IEnumerable<string> TagIds { get; set; } = new List<string>();

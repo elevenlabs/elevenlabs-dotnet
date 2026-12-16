@@ -21,7 +21,7 @@ public class ResellerWorkspacesUsageResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"start_unix\":8,\"end_unix\":5,\"workspaces\":[{\"channels\":[{\"channel\":\"phone\",\"quantity\":7.67}],\"llm_tokens\":[{\"charge_type\":\"llm_input_tokens\",\"quantity\":5.85}],\"workspace_id\":\"workspace_id\",\"business_name\":\"business_name\",\"phone_numbers\":[\"phone_numbers\"],\"receptionists\":[{\"channels\":[{\"channel\":\"phone\",\"quantity\":7.67}],\"llm_tokens\":[{\"charge_type\":\"llm_input_tokens\",\"quantity\":5.85}],\"agent_id\":\"agent_id\"}]}],\"next_cursor\":\"next_cursor\",\"has_more\":true}";
+            "{\"start_unix\":8,\"end_unix\":5,\"workspaces\":[{\"channels\":[{\"channel\":\"phone\",\"quantity\":7.67}],\"llm_tokens\":[{\"charge_type\":\"llm_input_tokens\",\"model\":\"gpt-4o-mini\",\"quantity\":5.85}],\"workspace_id\":\"workspace_id\",\"business_name\":\"business_name\",\"metadata\":{\"key\":\"metadata\"},\"phone_numbers\":[\"phone_numbers\"],\"receptionists\":[{\"channels\":[{\"channel\":\"phone\",\"quantity\":7.67}],\"llm_tokens\":[{\"charge_type\":\"llm_input_tokens\",\"model\":\"gpt-4o-mini\",\"quantity\":5.85}],\"agent_id\":\"agent_id\"}]}],\"next_cursor\":\"next_cursor\",\"has_more\":true}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerWorkspacesUsageResponse>(
             wire

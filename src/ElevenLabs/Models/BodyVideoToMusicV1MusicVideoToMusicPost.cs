@@ -82,6 +82,14 @@ public record BodyVideoToMusicV1MusicVideoToMusicPost : IJsonOnDeserialized
     [JsonPropertyName("use_audio_as_reference")]
     public bool? UseAudioAsReference { get; set; }
 
+    /// <value>The ID of the finetune to use for the generation</value>
+    [JsonPropertyName("finetune_id")]
+    public string? FinetuneId { get; set; }
+
+    /// <value>How strongly the finetune influences the generation, where 1 is the strongest..</value>
+    [JsonPropertyName("finetune_strength")]
+    public double? FinetuneStrength { get; set; }
+
     /// <value>Whether to sign the generated song with C2PA. Applicable only for mp3 files.</value>
     [JsonPropertyName("sign_with_c2pa")]
     public bool? SignWithC2Pa { get; set; }
@@ -130,6 +138,8 @@ public record BodyVideoToMusicV1MusicVideoToMusicPost : IJsonOnDeserialized
             && ValueEquality.AreEqual(AddSfx, other.AddSfx)
             && ValueEquality.AreEqual(SeparateTracks, other.SeparateTracks)
             && ValueEquality.AreEqual(UseAudioAsReference, other.UseAudioAsReference)
+            && ValueEquality.AreEqual(FinetuneId, other.FinetuneId)
+            && ValueEquality.AreEqual(FinetuneStrength, other.FinetuneStrength)
             && ValueEquality.AreEqual(SignWithC2Pa, other.SignWithC2Pa)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
@@ -147,6 +157,8 @@ public record BodyVideoToMusicV1MusicVideoToMusicPost : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AddSfx);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SeparateTracks);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(UseAudioAsReference);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(FinetuneId);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(FinetuneStrength);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SignWithC2Pa);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;

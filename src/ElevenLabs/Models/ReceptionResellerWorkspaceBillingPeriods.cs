@@ -56,6 +56,10 @@ public record ReceptionResellerWorkspaceBillingPeriods : IJsonOnDeserialized
     [JsonPropertyName("business_name")]
     public required string BusinessName { get; set; }
 
+    /// <value>Your own key-value pairs for the workspace.</value>
+    [JsonPropertyName("metadata")]
+    public Dictionary<string, string>? Metadata { get; set; }
+
     /// <value>Closed periods, newest first.</value>
     [JsonPropertyName("periods")]
     public IEnumerable<ReceptionResellerBillingPeriod> Periods { get; set; } =
@@ -100,6 +104,7 @@ public record ReceptionResellerWorkspaceBillingPeriods : IJsonOnDeserialized
         return true
             && ValueEquality.AreEqual(WorkspaceId, other.WorkspaceId)
             && ValueEquality.AreEqual(BusinessName, other.BusinessName)
+            && ValueEquality.AreEqual(Metadata, other.Metadata)
             && ValueEquality.AreEqual(Periods, other.Periods)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
@@ -112,6 +117,7 @@ public record ReceptionResellerWorkspaceBillingPeriods : IJsonOnDeserialized
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(WorkspaceId);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(BusinessName);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Metadata);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Periods);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;

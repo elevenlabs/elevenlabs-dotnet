@@ -21,7 +21,7 @@ public class VoicemailDetectionToolConfigTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"system_tool_type\":\"voicemail_detection\",\"voicemail_message\":\"voicemail_message\"}";
+            "{\"system_tool_type\":\"voicemail_detection\",\"voicemail_message\":\"voicemail_message\",\"follow_up_tool_id\":\"follow_up_tool_id\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.VoicemailDetectionToolConfig>(wire);
         var serialized = TestJson.Serialize(instance);

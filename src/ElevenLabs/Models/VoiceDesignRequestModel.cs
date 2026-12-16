@@ -54,7 +54,7 @@ public record VoiceDesignRequestModel : IJsonOnDeserialized
     [JsonPropertyName("voice_description")]
     public required string VoiceDescription { get; set; }
 
-    /// <value>Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.</value>
+    /// <value>Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.</value>
     [JsonPropertyName("model_id")]
     public VoiceDesignRequestModelModelId? ModelId { get; set; }
 

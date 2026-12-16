@@ -51,7 +51,7 @@ public record CreateTicketRequest : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     [JsonPropertyName("requester")]
-    public required Requester Requester { get; set; }
+    public CreateTicketRequestRequester? Requester { get; set; }
 
     [JsonPropertyName("author")]
     public required CreateTicketRequestAuthor Author { get; set; }

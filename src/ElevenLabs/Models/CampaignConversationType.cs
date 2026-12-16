@@ -16,6 +16,8 @@ public readonly record struct CampaignConversationType : IStringEnum
 
     public static readonly CampaignConversationType Redirect = new(Values.Redirect);
 
+    public static readonly CampaignConversationType Inbound = new(Values.Inbound);
+
     public CampaignConversationType(string value)
     {
         Value = value;
@@ -119,5 +121,7 @@ public readonly record struct CampaignConversationType : IStringEnum
         public const string Callback = "callback";
 
         public const string Redirect = "redirect";
+
+        public const string Inbound = "inbound";
     }
 }

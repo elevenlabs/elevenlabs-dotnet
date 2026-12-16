@@ -77,6 +77,12 @@ public record SessionStartedConfig : IJsonOnDeserialized
     [JsonPropertyName("vad_silence_threshold_secs")]
     public double? VadSilenceThresholdSecs { get; set; }
 
+    [JsonPropertyName("end_of_turn_threshold")]
+    public double? EndOfTurnThreshold { get; set; }
+
+    [JsonPropertyName("eager_end_of_turn_threshold")]
+    public double? EagerEndOfTurnThreshold { get; set; }
+
     [JsonPropertyName("vad_threshold")]
     public double? VadThreshold { get; set; }
 
@@ -168,6 +174,8 @@ public record SessionStartedConfig : IJsonOnDeserialized
             && ValueEquality.AreEqual(TimestampsGranularity, other.TimestampsGranularity)
             && ValueEquality.AreEqual(VadCommitStrategy, other.VadCommitStrategy)
             && ValueEquality.AreEqual(VadSilenceThresholdSecs, other.VadSilenceThresholdSecs)
+            && ValueEquality.AreEqual(EndOfTurnThreshold, other.EndOfTurnThreshold)
+            && ValueEquality.AreEqual(EagerEndOfTurnThreshold, other.EagerEndOfTurnThreshold)
             && ValueEquality.AreEqual(VadThreshold, other.VadThreshold)
             && ValueEquality.AreEqual(MinSpeechDurationMs, other.MinSpeechDurationMs)
             && ValueEquality.AreEqual(MinSilenceDurationMs, other.MinSilenceDurationMs)
@@ -201,6 +209,8 @@ public record SessionStartedConfig : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(TimestampsGranularity);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(VadCommitStrategy);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(VadSilenceThresholdSecs);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(EndOfTurnThreshold);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(EagerEndOfTurnThreshold);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(VadThreshold);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(MinSpeechDurationMs);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(MinSilenceDurationMs);

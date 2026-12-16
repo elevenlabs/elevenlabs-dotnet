@@ -254,6 +254,7 @@ public partial class ToolsClient
                         toolId,
                         request.Cursor,
                         request.PageSize,
+                        request.IncludeBranches,
                         request.XiApiKey,
                         cancellationToken: cancellationToken
                     )

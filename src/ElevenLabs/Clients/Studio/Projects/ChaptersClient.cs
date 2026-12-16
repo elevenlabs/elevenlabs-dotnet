@@ -73,6 +73,16 @@ public partial class ChaptersClient
     }
 
     /// <summary>
+    /// Sets method-level configuration for <c>ConvertAsync</c>.
+    /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
+    /// </summary>
+    public IChaptersClient SetConvertAsyncConfig(global::ElevenLabs.Config.RequestConfig config)
+    {
+        _service.SetConvertAsyncConfig(config);
+        return this;
+    }
+
+    /// <summary>
     /// Sets method-level configuration for <c>ListAsync</c>.
     /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
     /// </summary>
@@ -122,15 +132,26 @@ public partial class ChaptersClient
         return this;
     }
 
-    /// <summary>
-    /// Sets method-level configuration for <c>ConvertAsync</c>.
-    /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
-    /// </summary>
-    public IChaptersClient SetConvertAsyncConfig(global::ElevenLabs.Config.RequestConfig config)
-    {
-        _service.SetConvertAsyncConfig(config);
-        return this;
-    }
+    /// <summary>Starts conversion of a specific chapter.</summary>
+    public WithRawResponseTask<ConvertChapterResponseModel> ConvertAsync(
+        string projectId,
+        string chapterId,
+        ConvertChaptersRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    ) =>
+        new WithRawResponseTask<ConvertChapterResponseModel>(
+            WithRawResponseAdapter.Wrap(
+                options,
+                () =>
+                    _service.ConvertAsync(
+                        projectId,
+                        chapterId,
+                        request.XiApiKey,
+                        cancellationToken: cancellationToken
+                    )
+            )
+        );
 
     /// <summary>Returns a list of a Studio project's chapters.</summary>
     public WithRawResponseTask<GetChaptersResponse> ListAsync(
@@ -227,27 +248,6 @@ public partial class ChaptersClient
                 options,
                 () =>
                     _service.DeleteAsync(
-                        projectId,
-                        chapterId,
-                        request.XiApiKey,
-                        cancellationToken: cancellationToken
-                    )
-            )
-        );
-
-    /// <summary>Starts conversion of a specific chapter.</summary>
-    public WithRawResponseTask<ConvertChapterResponseModel> ConvertAsync(
-        string projectId,
-        string chapterId,
-        ConvertChaptersRequest request,
-        RequestOptions? options = null,
-        CancellationToken cancellationToken = default
-    ) =>
-        new WithRawResponseTask<ConvertChapterResponseModel>(
-            WithRawResponseAdapter.Wrap(
-                options,
-                () =>
-                    _service.ConvertAsync(
                         projectId,
                         chapterId,
                         request.XiApiKey,

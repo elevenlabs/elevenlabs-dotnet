@@ -21,7 +21,7 @@ public class ConversationInitiationClientDataConversationConfigOverrideTtsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"model_id\":\"eleven_turbo_v2\",\"voice_id\":\"voice_id\",\"supported_voices\":[{\"label\":\"label\",\"voice_id\":\"voice_id\",\"description\":\"description\",\"language\":\"language\",\"model_family\":\"turbo\",\"optimize_streaming_latency\":3,\"stability\":0.07,\"speed\":0.84,\"similarity_boost\":0.06,\"clone_strength\":0.03,\"gain_db\":7.18}],\"stability\":1.63,\"speed\":6.78,\"similarity_boost\":9.12,\"clone_strength\":8.02,\"gain_db\":7.07,\"pronunciation_dictionary_locators\":[{\"pronunciation_dictionary_id\":\"pronunciation_dictionary_id\",\"version_id\":\"version_id\"}]}";
+            "{\"model_id\":\"eleven_turbo_v2\",\"voice_id\":\"voice_id\",\"supported_voices\":[{\"label\":\"label\",\"voice_id\":\"voice_id\",\"description\":\"description\",\"language\":\"language\",\"model_family\":\"turbo\",\"optimize_streaming_latency\":2,\"stability\":0.09,\"speed\":0.8,\"similarity_boost\":0.58,\"clone_strength\":0.86,\"gain_db\":2.9}],\"stability\":3.44,\"speed\":9.05,\"similarity_boost\":4.93,\"clone_strength\":4.36,\"gain_db\":9.54,\"pronunciation_dictionary_locators\":[{\"pronunciation_dictionary_id\":\"pronunciation_dictionary_id\",\"version_id\":\"version_id\"}]}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ConversationInitiationClientDataConversationConfigOverrideTts>(

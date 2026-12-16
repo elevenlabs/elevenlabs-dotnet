@@ -58,6 +58,12 @@ public partial interface IChaptersClient
     IChaptersClient SetConfig(global::ElevenLabs.Config.RequestConfig config);
 
     /// <summary>
+    /// Sets method-level configuration for <c>ConvertAsync</c>.
+    /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
+    /// </summary>
+    IChaptersClient SetConvertAsyncConfig(global::ElevenLabs.Config.RequestConfig config);
+
+    /// <summary>
     /// Sets method-level configuration for <c>ListAsync</c>.
     /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
     /// </summary>
@@ -87,11 +93,14 @@ public partial interface IChaptersClient
     /// </summary>
     IChaptersClient SetDeleteAsyncConfig(global::ElevenLabs.Config.RequestConfig config);
 
-    /// <summary>
-    /// Sets method-level configuration for <c>ConvertAsync</c>.
-    /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
-    /// </summary>
-    IChaptersClient SetConvertAsyncConfig(global::ElevenLabs.Config.RequestConfig config);
+    /// <summary>Starts conversion of a specific chapter.</summary>
+    WithRawResponseTask<ConvertChapterResponseModel> ConvertAsync(
+        string projectId,
+        string chapterId,
+        ConvertChaptersRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
 
     /// <summary>Returns a list of a Studio project's chapters.</summary>
     WithRawResponseTask<GetChaptersResponse> ListAsync(
@@ -132,15 +141,6 @@ public partial interface IChaptersClient
         string projectId,
         string chapterId,
         DeleteChaptersRequest request,
-        RequestOptions? options = null,
-        CancellationToken cancellationToken = default
-    );
-
-    /// <summary>Starts conversion of a specific chapter.</summary>
-    WithRawResponseTask<ConvertChapterResponseModel> ConvertAsync(
-        string projectId,
-        string chapterId,
-        ConvertChaptersRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );
