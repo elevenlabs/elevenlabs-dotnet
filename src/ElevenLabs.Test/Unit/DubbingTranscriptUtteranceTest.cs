@@ -21,7 +21,7 @@ public class DubbingTranscriptUtteranceTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"text\":\"text\",\"speaker_id\":\"unknown\",\"start_s\":0.72,\"end_s\":0.05,\"words\":[{\"text\":\"text\",\"word_type\":\"unknown\",\"start_s\":4.43,\"end_s\":0.06,\"characters\":[{\"text\":\"text\",\"start_s\":9.89,\"end_s\":7.63}]}]}";
+            "{\"text\":\"text\",\"speaker_id\":\"unknown\",\"start_s\":7.92,\"end_s\":7.36,\"words\":[{\"text\":\"text\",\"word_type\":\"unknown\",\"start_s\":2.01,\"end_s\":8.36,\"characters\":[{\"text\":\"text\",\"start_s\":1.59,\"end_s\":1.24}]}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DubbingTranscriptUtterance>(wire);
         var serialized = TestJson.Serialize(instance);

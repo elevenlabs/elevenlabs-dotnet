@@ -21,7 +21,7 @@ public class ScribeWarningTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"warning\",\"channel_index\":5,\"warning\":\"warning\"}";
+            "{\"message_type\":\"warning\",\"channel_index\":9,\"warning\":\"warning\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ScribeWarning>(wire);
         var serialized = TestJson.Serialize(instance);

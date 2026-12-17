@@ -20,7 +20,7 @@ public class DubbingTranscriptCharacterTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"text\":\"text\",\"start_s\":9.89,\"end_s\":7.63}";
+        const string wire = "{\"text\":\"text\",\"start_s\":1.59,\"end_s\":1.24}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DubbingTranscriptCharacter>(wire);
         var serialized = TestJson.Serialize(instance);

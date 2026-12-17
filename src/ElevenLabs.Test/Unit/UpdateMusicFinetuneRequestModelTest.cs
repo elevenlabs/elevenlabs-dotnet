@@ -21,7 +21,7 @@ public class UpdateMusicFinetuneRequestModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"name\":\"irure\",\"tags\":[\"tags\"],\"primary_genre\":\"primary_genre\",\"visibility\":\"private\"}";
+            "{\"name\":\"Utculpa\",\"tags\":[\"tags\"],\"primary_genre\":\"primary_genre\",\"visibility\":\"private\"}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Music.UpdateMusicFinetuneRequestModel>(wire);

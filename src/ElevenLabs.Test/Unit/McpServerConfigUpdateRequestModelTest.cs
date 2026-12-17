@@ -21,7 +21,7 @@ public class McpServerConfigUpdateRequestModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"approval_policy\":\"auto_approve_all\",\"force_pre_tool_speech\":true,\"pre_tool_speech\":\"auto\",\"disable_interruptions\":false,\"interruption_mode\":\"allow\",\"tool_call_sound\":\"typing\",\"tool_call_sound_behavior\":\"auto\",\"execution_mode\":\"immediate\",\"response_timeout_secs\":286,\"request_headers\":{\"key\":\"elit l\"},\"request_meta\":{\"key\":\"nondeserunt do\"},\"disable_compression\":true,\"secret_token\":{\"secret_id\":\"secret_id\"},\"auth_connection\":{\"auth_connection_id\":\"auth_connection_id\"}}";
+            "{\"approval_policy\":\"auto_approve_all\",\"force_pre_tool_speech\":false,\"pre_tool_speech\":\"auto\",\"disable_interruptions\":false,\"interruption_mode\":\"allow\",\"tool_call_sound\":\"typing\",\"tool_call_sound_behavior\":\"auto\",\"execution_mode\":\"immediate\",\"large_result_handling\":{\"enabled\":false,\"max_text_result_length\":188954,\"max_voice_result_length\":179005},\"response_timeout_secs\":164,\"request_headers\":{\"key\":\"ex ut eius\"},\"request_meta\":{\"key\":\"velit sed\"},\"disable_compression\":false,\"secret_token\":{\"secret_id\":\"secret_id\"},\"auth_connection\":{\"auth_connection_id\":\"auth_connection_id\"}}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Agents.McpServerConfigUpdateRequestModel>(wire);

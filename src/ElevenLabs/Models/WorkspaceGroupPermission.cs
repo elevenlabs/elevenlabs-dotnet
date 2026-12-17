@@ -108,6 +108,10 @@ public readonly record struct WorkspaceGroupPermission : IStringEnum
         Values.WorkspaceMembersRemove
     );
 
+    public static readonly WorkspaceGroupPermission WorkspaceMembersUpdate = new(
+        Values.WorkspaceMembersUpdate
+    );
+
     public static readonly WorkspaceGroupPermission TermsOfServiceAccept = new(
         Values.TermsOfServiceAccept
     );
@@ -297,6 +301,8 @@ public readonly record struct WorkspaceGroupPermission : IStringEnum
         public const string WorkspaceMembersInvite = "workspace_members_invite";
 
         public const string WorkspaceMembersRemove = "workspace_members_remove";
+
+        public const string WorkspaceMembersUpdate = "workspace_members_update";
 
         public const string TermsOfServiceAccept = "terms_of_service_accept";
 

@@ -20,7 +20,7 @@ public class RecipientDeliveryCountsTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"sent\":4,\"delivered\":1,\"read\":5,\"replied\":0,\"failed\":9}";
+        const string wire = "{\"sent\":4,\"delivered\":3,\"read\":2,\"replied\":4,\"failed\":3}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.RecipientDeliveryCounts>(wire);
         var serialized = TestJson.Serialize(instance);

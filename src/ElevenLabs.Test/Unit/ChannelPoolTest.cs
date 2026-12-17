@@ -21,7 +21,7 @@ public class ChannelPoolTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"channels\":[\"phone\"],\"included_units\":3.41,\"overage_price_per_unit_usd\":5.58}";
+            "{\"channels\":[\"phone\"],\"included_units\":4.24,\"overage_price_per_unit_usd\":1.57}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ChannelPool>(wire);
         var serialized = TestJson.Serialize(instance);

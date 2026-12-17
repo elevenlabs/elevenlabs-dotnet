@@ -20,7 +20,7 @@ public class WordTimestampTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"word\":\"word\",\"start_ms\":5,\"end_ms\":4}";
+        const string wire = "{\"word\":\"word\",\"start_ms\":8,\"end_ms\":2}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.WordTimestamp>(wire);
         var serialized = TestJson.Serialize(instance);

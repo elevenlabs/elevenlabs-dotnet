@@ -40,6 +40,10 @@ public readonly record struct PermissionType : IStringEnum
 
     public static readonly PermissionType DubbingWrite = new(Values.DubbingWrite);
 
+    public static readonly PermissionType LipsyncRead = new(Values.LipsyncRead);
+
+    public static readonly PermissionType LipsyncWrite = new(Values.LipsyncWrite);
+
     public static readonly PermissionType PronunciationDictionariesRead = new(
         Values.PronunciationDictionariesRead
     );
@@ -118,6 +122,10 @@ public readonly record struct PermissionType : IStringEnum
 
     public static readonly PermissionType WorkspaceMembersInvite = new(
         Values.WorkspaceMembersInvite
+    );
+
+    public static readonly PermissionType WorkspaceMembersUpdate = new(
+        Values.WorkspaceMembersUpdate
     );
 
     public static readonly PermissionType WorkspaceMembersRemove = new(
@@ -268,6 +276,10 @@ public readonly record struct PermissionType : IStringEnum
 
         public const string DubbingWrite = "dubbing_write";
 
+        public const string LipsyncRead = "lipsync_read";
+
+        public const string LipsyncWrite = "lipsync_write";
+
         public const string PronunciationDictionariesRead = "pronunciation_dictionaries_read";
 
         public const string PronunciationDictionariesWrite = "pronunciation_dictionaries_write";
@@ -329,6 +341,8 @@ public readonly record struct PermissionType : IStringEnum
         public const string WorkspaceMembersRead = "workspace_members_read";
 
         public const string WorkspaceMembersInvite = "workspace_members_invite";
+
+        public const string WorkspaceMembersUpdate = "workspace_members_update";
 
         public const string WorkspaceMembersRemove = "workspace_members_remove";
 

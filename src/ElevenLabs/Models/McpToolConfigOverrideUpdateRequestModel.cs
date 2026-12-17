@@ -79,6 +79,10 @@ public record McpToolConfigOverrideUpdateRequestModel : IJsonOnDeserialized
     [JsonPropertyName("execution_mode")]
     public ToolExecutionMode? ExecutionMode { get; set; }
 
+    /// <value>If set, replaces the server's whole large_result_handling setting for this tool.</value>
+    [JsonPropertyName("large_result_handling")]
+    public LargeResultHandling? LargeResultHandling { get; set; }
+
     /// <value>If set, overrides the server's response timeout for this MCP tool.</value>
     [JsonPropertyName("response_timeout_secs")]
     public int? ResponseTimeoutSecs { get; set; }
@@ -142,6 +146,7 @@ public record McpToolConfigOverrideUpdateRequestModel : IJsonOnDeserialized
             && ValueEquality.AreEqual(ToolCallSound, other.ToolCallSound)
             && ValueEquality.AreEqual(ToolCallSoundBehavior, other.ToolCallSoundBehavior)
             && ValueEquality.AreEqual(ExecutionMode, other.ExecutionMode)
+            && ValueEquality.AreEqual(LargeResultHandling, other.LargeResultHandling)
             && ValueEquality.AreEqual(ResponseTimeoutSecs, other.ResponseTimeoutSecs)
             && ValueEquality.AreEqual(Assignments, other.Assignments)
             && ValueEquality.AreEqual(InputOverrides, other.InputOverrides)
@@ -162,6 +167,7 @@ public record McpToolConfigOverrideUpdateRequestModel : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ToolCallSound);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ToolCallSoundBehavior);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ExecutionMode);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LargeResultHandling);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ResponseTimeoutSecs);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Assignments);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(InputOverrides);

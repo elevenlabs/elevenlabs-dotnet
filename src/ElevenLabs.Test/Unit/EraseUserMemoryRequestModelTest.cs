@@ -20,7 +20,7 @@ public class EraseUserMemoryRequestModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"user_id\":\"user_id\",\"opt_out\":true}";
+        const string wire = "{\"user_id\":\"user_id\",\"opt_out\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.Agents.EraseUserMemoryRequestModel>(
             wire

@@ -21,7 +21,7 @@ public class SubtitlingCommittedSubtitleTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"committed_subtitle\",\"cue_index\":1,\"lines\":[\"lines\"],\"start_ms\":5,\"end_ms\":0}";
+            "{\"message_type\":\"committed_subtitle\",\"cue_index\":10,\"lines\":[\"lines\"],\"start_ms\":9,\"end_ms\":3}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SubtitlingCommittedSubtitle>(wire);
         var serialized = TestJson.Serialize(instance);

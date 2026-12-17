@@ -109,6 +109,30 @@ public readonly record struct ReceptionUpdateAgentInfoRequestCurrency : IStringE
 
     public static readonly ReceptionUpdateAgentInfoRequestCurrency Gel = new(Values.Gel);
 
+    public static readonly ReceptionUpdateAgentInfoRequestCurrency Uyu = new(Values.Uyu);
+
+    public static readonly ReceptionUpdateAgentInfoRequestCurrency Crc = new(Values.Crc);
+
+    public static readonly ReceptionUpdateAgentInfoRequestCurrency Gtq = new(Values.Gtq);
+
+    public static readonly ReceptionUpdateAgentInfoRequestCurrency Bob = new(Values.Bob);
+
+    public static readonly ReceptionUpdateAgentInfoRequestCurrency Pyg = new(Values.Pyg);
+
+    public static readonly ReceptionUpdateAgentInfoRequestCurrency Mad = new(Values.Mad);
+
+    public static readonly ReceptionUpdateAgentInfoRequestCurrency Jod = new(Values.Jod);
+
+    public static readonly ReceptionUpdateAgentInfoRequestCurrency Bhd = new(Values.Bhd);
+
+    public static readonly ReceptionUpdateAgentInfoRequestCurrency Omr = new(Values.Omr);
+
+    public static readonly ReceptionUpdateAgentInfoRequestCurrency Zmw = new(Values.Zmw);
+
+    public static readonly ReceptionUpdateAgentInfoRequestCurrency Mkd = new(Values.Mkd);
+
+    public static readonly ReceptionUpdateAgentInfoRequestCurrency Npr = new(Values.Npr);
+
     public ReceptionUpdateAgentInfoRequestCurrency(string value)
     {
         Value = value;
@@ -305,5 +329,29 @@ public readonly record struct ReceptionUpdateAgentInfoRequestCurrency : IStringE
         public const string Pkr = "PKR";
 
         public const string Gel = "GEL";
+
+        public const string Uyu = "UYU";
+
+        public const string Crc = "CRC";
+
+        public const string Gtq = "GTQ";
+
+        public const string Bob = "BOB";
+
+        public const string Pyg = "PYG";
+
+        public const string Mad = "MAD";
+
+        public const string Jod = "JOD";
+
+        public const string Bhd = "BHD";
+
+        public const string Omr = "OMR";
+
+        public const string Zmw = "ZMW";
+
+        public const string Mkd = "MKD";
+
+        public const string Npr = "NPR";
     }
 }

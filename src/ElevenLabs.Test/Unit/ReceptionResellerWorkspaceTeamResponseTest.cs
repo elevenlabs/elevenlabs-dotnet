@@ -21,7 +21,7 @@ public class ReceptionResellerWorkspaceTeamResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"members\":[{\"user_id\":\"Xr8bG2kQ9PZt4vLmN1aY6cDe3Hf2\",\"email\":\"jane@example.com\",\"first_name\":\"first_name\",\"is_owner\":true,\"is_admin\":false,\"picture_url\":\"picture_url\",\"is_suspended\":false}],\"invites\":[{\"email\":\"sam@example.com\",\"seat_type\":\"workspace_admin\",\"inviting_user_email\":\"inviting_user_email\",\"created_at_unix\":10}],\"max_team_members\":7,\"seats_used\":5}";
+            "{\"members\":[{\"user_id\":\"Xr8bG2kQ9PZt4vLmN1aY6cDe3Hf2\",\"email\":\"jane@example.com\",\"first_name\":\"first_name\",\"is_owner\":true,\"is_admin\":true,\"picture_url\":\"picture_url\",\"is_suspended\":true}],\"invites\":[{\"email\":\"sam@example.com\",\"seat_type\":\"workspace_admin\",\"inviting_user_email\":\"inviting_user_email\",\"created_at_unix\":7}],\"max_team_members\":5,\"seats_used\":1}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ReceptionResellerWorkspaceTeamResponse>(wire);

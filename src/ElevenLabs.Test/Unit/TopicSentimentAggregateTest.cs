@@ -21,7 +21,7 @@ public class TopicSentimentAggregateTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"sentiment\":{\"count\":6,\"sum\":3.03,\"min\":2.8,\"max\":7.19},\"frustration\":{\"count\":6,\"sum\":3.03,\"min\":2.8,\"max\":7.19},\"positive_count\":9,\"neutral_count\":1,\"negative_count\":0}";
+            "{\"sentiment\":{\"count\":3,\"sum\":2.44,\"min\":1.77,\"max\":3.1},\"frustration\":{\"count\":3,\"sum\":2.44,\"min\":1.77,\"max\":3.1},\"positive_count\":6,\"neutral_count\":3,\"negative_count\":7}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TopicSentimentAggregate>(wire);
         var serialized = TestJson.Serialize(instance);

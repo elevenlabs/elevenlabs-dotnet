@@ -21,7 +21,7 @@ public class ReceptionResellerBillingPeriodTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"billing_cycle_id\":\"billing_cycle_id\",\"billing_period\":\"monthly_period\",\"start_unix\":8,\"end_unix\":3,\"closed_by\":\"new_subscription\",\"tier\":{\"tier_id\":\"tier_id\",\"tier_name\":\"tier_name\",\"credits\":5.52,\"channel_pools\":[{\"channels\":[\"phone\"],\"included_units\":7.54}]},\"counters\":{\"credits_used\":7.83,\"overage_credits\":8.68,\"channel_pools\":[{\"channels\":[\"phone\"],\"units_used\":0.45}]}}";
+            "{\"billing_cycle_id\":\"billing_cycle_id\",\"billing_period\":\"monthly_period\",\"start_unix\":3,\"end_unix\":2,\"closed_by\":\"new_subscription\",\"tier\":{\"tier_id\":\"tier_id\",\"tier_name\":\"tier_name\",\"credits\":6.39,\"channel_pools\":[{\"channels\":[\"phone\"],\"included_units\":2.64}]},\"counters\":{\"credits_used\":1.98,\"overage_credits\":3.58,\"channel_pools\":[{\"channels\":[\"phone\"],\"units_used\":9.69}]}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ReceptionResellerBillingPeriod>(
             wire

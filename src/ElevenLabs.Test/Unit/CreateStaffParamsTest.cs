@@ -20,7 +20,7 @@ public class CreateStaffParamsTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"smb_tool_type\":\"create_staff\",\"per_resource_timezones\":true}";
+        const string wire = "{\"smb_tool_type\":\"create_staff\",\"per_resource_timezones\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.CreateStaffParams>(wire);
         var serialized = TestJson.Serialize(instance);

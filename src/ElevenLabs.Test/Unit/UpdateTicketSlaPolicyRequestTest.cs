@@ -21,7 +21,7 @@ public class UpdateTicketSlaPolicyRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"name\":\"name\",\"description\":\"description\",\"targets\":[{\"metric\":\"first_response\",\"priority\":\"low\",\"duration_secs\":4}],\"archived\":false}";
+            "{\"name\":\"name\",\"description\":\"description\",\"targets\":[{\"metric\":\"first_response\",\"priority\":\"low\",\"duration_secs\":6}],\"archived\":true}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.CustomerSupport.UpdateTicketSlaPolicyRequest>(

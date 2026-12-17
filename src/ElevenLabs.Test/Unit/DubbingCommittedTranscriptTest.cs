@@ -21,7 +21,7 @@ public class DubbingCommittedTranscriptTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"committed_transcript\",\"text\":\"text\",\"segment_id\":\"segment_id\",\"start_s\":9.26,\"end_s\":7.69,\"speaker_id\":\"speaker_id\"}";
+            "{\"message_type\":\"committed_transcript\",\"text\":\"text\",\"segment_id\":\"segment_id\",\"start_s\":5.25,\"end_s\":9.6,\"speaker_id\":\"speaker_id\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DubbingCommittedTranscript>(wire);
         var serialized = TestJson.Serialize(instance);

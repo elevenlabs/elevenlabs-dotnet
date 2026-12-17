@@ -21,7 +21,7 @@ public class RealtimeConversationGroupsResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"conversation_groups\":[{\"id\":\"id\",\"title\":\"title\",\"description\":\"description\",\"access_info\":{\"is_creator\":false,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"},\"sharing\":{\"people_count\":2,\"shared_with_everyone\":false,\"everyone_role\":\"admin\"},\"created_at_unix_secs\":6}],\"next_cursor\":\"next_cursor\",\"has_more\":false}";
+            "{\"conversation_groups\":[{\"id\":\"id\",\"title\":\"title\",\"description\":\"description\",\"access_info\":{\"is_creator\":false,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"},\"sharing\":{\"people_count\":8,\"shared_with_everyone\":false,\"everyone_role\":\"admin\"},\"created_at_unix_secs\":8}],\"next_cursor\":\"next_cursor\",\"has_more\":true}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.RealtimeConversationGroupsResponseModel>(wire);

@@ -54,7 +54,7 @@ public record AgentCallLimits : IJsonOnDeserialized
     [JsonPropertyName("agent_concurrency_limit")]
     public int? AgentConcurrencyLimit { get; set; }
 
-    /// <value>The maximum number of conversations per day</value>
+    /// <value>The maximum number of conversations per day. -1 indicates that there is no maximum</value>
     [JsonPropertyName("daily_limit")]
     public int? DailyLimit { get; set; }
 

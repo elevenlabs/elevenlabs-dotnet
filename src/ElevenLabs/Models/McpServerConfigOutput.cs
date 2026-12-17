@@ -128,6 +128,10 @@ public record McpServerConfigOutput : IJsonOnDeserialized
     [JsonPropertyName("execution_mode")]
     public ToolExecutionMode? ExecutionMode { get; set; }
 
+    /// <value>How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview and reads the parts it needs; with enabled false, it always gets the whole result. A new server that leaves this out gets enabled true. Applies to every tool from this MCP server unless overridden per tool.</value>
+    [JsonPropertyName("large_result_handling")]
+    public LargeResultHandling? LargeResultHandling { get; set; }
+
     /// <value>The maximum time in seconds to wait for each MCP tool call to complete. Must be between 5 and 300 seconds (inclusive).</value>
     [JsonPropertyName("response_timeout_secs")]
     public int? ResponseTimeoutSecs { get; set; }
@@ -194,6 +198,7 @@ public record McpServerConfigOutput : IJsonOnDeserialized
             && ValueEquality.AreEqual(ToolCallSound, other.ToolCallSound)
             && ValueEquality.AreEqual(ToolCallSoundBehavior, other.ToolCallSoundBehavior)
             && ValueEquality.AreEqual(ExecutionMode, other.ExecutionMode)
+            && ValueEquality.AreEqual(LargeResultHandling, other.LargeResultHandling)
             && ValueEquality.AreEqual(ResponseTimeoutSecs, other.ResponseTimeoutSecs)
             && ValueEquality.AreEqual(ToolConfigOverrides, other.ToolConfigOverrides)
             && ValueEquality.AreEqual(DisableCompression, other.DisableCompression)
@@ -223,6 +228,7 @@ public record McpServerConfigOutput : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ToolCallSound);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ToolCallSoundBehavior);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ExecutionMode);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LargeResultHandling);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ResponseTimeoutSecs);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ToolConfigOverrides);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(DisableCompression);

@@ -84,6 +84,10 @@ public record McpServerConfigUpdateRequestModel : IJsonOnDeserialized
     [JsonPropertyName("execution_mode")]
     public ToolExecutionMode? ExecutionMode { get; set; }
 
+    /// <value>If set, changes how the agent receives large results from the tools of this MCP server.</value>
+    [JsonPropertyName("large_result_handling")]
+    public LargeResultHandling? LargeResultHandling { get; set; }
+
     /// <value>The maximum time in seconds to wait for each MCP tool call to complete.</value>
     [JsonPropertyName("response_timeout_secs")]
     public int? ResponseTimeoutSecs { get; set; }
@@ -167,6 +171,7 @@ public record McpServerConfigUpdateRequestModel : IJsonOnDeserialized
             && ValueEquality.AreEqual(ToolCallSound, other.ToolCallSound)
             && ValueEquality.AreEqual(ToolCallSoundBehavior, other.ToolCallSoundBehavior)
             && ValueEquality.AreEqual(ExecutionMode, other.ExecutionMode)
+            && ValueEquality.AreEqual(LargeResultHandling, other.LargeResultHandling)
             && ValueEquality.AreEqual(ResponseTimeoutSecs, other.ResponseTimeoutSecs)
             && ValueEquality.AreEqual(RequestHeaders, other.RequestHeaders)
             && ValueEquality.AreEqual(RequestMeta, other.RequestMeta)
@@ -190,6 +195,7 @@ public record McpServerConfigUpdateRequestModel : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ToolCallSound);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ToolCallSoundBehavior);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ExecutionMode);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LargeResultHandling);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ResponseTimeoutSecs);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(RequestHeaders);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(RequestMeta);

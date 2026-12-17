@@ -21,7 +21,7 @@ public class SubtitleOrderItemRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"kind\":\"subtitles\",\"media_ids\":[\"prodmedia_ouovm1tk2ia6vh8jlaex67t608\"],\"source_language\":\"source_language\",\"destination_languages\":[\"destination_languages\"],\"cue_options\":{\"min_duration_ms\":1000,\"max_duration_ms\":7000,\"max_lines_per_cue\":2,\"max_chars_per_line\":42,\"max_chars_per_s\":17,\"min_gap_between_cues_frames\":1},\"sdh\":false,\"instructions\":\"instructions\"}";
+            "{\"kind\":\"subtitles\",\"media_ids\":[\"prodmedia_p42vqjk180vfetxnfh6c7w0tak\"],\"source_language\":\"source_language\",\"destination_languages\":[\"destination_languages\"],\"cue_options\":{\"min_duration_ms\":1000,\"max_duration_ms\":7000,\"max_lines_per_cue\":2,\"max_chars_per_line\":42,\"max_chars_per_s\":19,\"min_gap_between_cues_frames\":5},\"sdh\":true,\"instructions\":\"instructions\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SubtitleOrderItemRequest>(wire);
         var serialized = TestJson.Serialize(instance);

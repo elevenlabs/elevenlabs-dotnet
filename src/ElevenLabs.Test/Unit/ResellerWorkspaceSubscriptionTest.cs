@@ -21,7 +21,7 @@ public class ResellerWorkspaceSubscriptionTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"tier_id\":\"tier_id\",\"subscription_price_usd\":1.67,\"billing_period\":\"monthly_period\",\"billing_period_end_unix\":1,\"cancel_at_unix\":2,\"pending_downgrade_tier\":\"pending_downgrade_tier\",\"pending_downgrade_at_unix\":1}";
+            "{\"tier_id\":\"tier_id\",\"subscription_price_usd\":5.45,\"billing_period\":\"monthly_period\",\"billing_period_end_unix\":8,\"cancel_at_unix\":1,\"pending_downgrade_tier\":\"pending_downgrade_tier\",\"pending_downgrade_at_unix\":10}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerWorkspaceSubscription>(wire);
         var serialized = TestJson.Serialize(instance);

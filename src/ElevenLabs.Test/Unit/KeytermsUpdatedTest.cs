@@ -21,7 +21,7 @@ public class KeytermsUpdatedTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"keyterms_updated\",\"channel_index\":1,\"keyterm_count\":7}";
+            "{\"message_type\":\"keyterms_updated\",\"channel_index\":8,\"keyterm_count\":2}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.KeytermsUpdated>(wire);
         var serialized = TestJson.Serialize(instance);

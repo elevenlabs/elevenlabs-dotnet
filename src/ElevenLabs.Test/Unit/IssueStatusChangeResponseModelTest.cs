@@ -21,7 +21,7 @@ public class IssueStatusChangeResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"status\":\"open\",\"changed_by_user_id\":\"changed_by_user_id\",\"changed_at_unix_secs\":8}";
+            "{\"status\":\"open\",\"changed_by_user_id\":\"changed_by_user_id\",\"changed_at_unix_secs\":7}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.IssueStatusChangeResponseModel>(
             wire

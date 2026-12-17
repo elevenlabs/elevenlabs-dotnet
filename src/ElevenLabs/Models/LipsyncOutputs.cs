@@ -43,22 +43,17 @@ using global::System.Text.Json.Serialization;
 
 namespace ElevenLabs;
 
-/// <summary>
-/// List scheduled group sessions for a group service in a date range.
-///
-/// Group services are scheduled in advance (e.g. yoga classes, workshops) and
-/// callers register against an existing session. Use this for group services;
-/// use ``check_service_availability`` for appointment / rental services.
-/// </summary>
+/// <summary>Signed, time-limited download URLs for a lipsync job's outputs.</summary>
 [Serializable]
-public record ListGroupSessionsParams : IJsonOnDeserialized
+public record LipsyncOutputs : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
-    [JsonPropertyName("smb_tool_type")]
-    public ListGroupSessionsParamsSmbToolType? SmbToolType { get; set; }
+    /// <value>Signed URL for the lipsynced video, in MP4. The link is valid for at least one hour after it is issued; re-read the job for a fresh one.</value>
+    [JsonPropertyName("synced_video")]
+    public string? SyncedVideo { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
@@ -75,7 +70,7 @@ public record ListGroupSessionsParams : IJsonOnDeserialized
     /// it is a transient deserialization sink whose contents are copied into
     /// AdditionalProperties, which IS compared here.
     /// </remarks>
-    public virtual bool Equals(ListGroupSessionsParams? other)
+    public virtual bool Equals(LipsyncOutputs? other)
     {
         if (other is null)
         {
@@ -97,7 +92,7 @@ public record ListGroupSessionsParams : IJsonOnDeserialized
         // large collections. Anchored on `true` so a model with no declared properties still emits
         // a valid expression.
         return true
-            && ValueEquality.AreEqual(SmbToolType, other.SmbToolType)
+            && ValueEquality.AreEqual(SyncedVideo, other.SyncedVideo)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -107,7 +102,7 @@ public record ListGroupSessionsParams : IJsonOnDeserialized
         unchecked
         {
             var hash = 17;
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(SmbToolType);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(SyncedVideo);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

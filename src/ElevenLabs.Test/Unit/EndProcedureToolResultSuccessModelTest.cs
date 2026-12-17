@@ -21,7 +21,7 @@ public class EndProcedureToolResultSuccessModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"result_type\":\"end_procedure_success\",\"status\":\"success\",\"procedure_id\":\"procedure_id\",\"procedure_name\":\"procedure_name\",\"message\":\"message\"}";
+            "{\"result_type\":\"end_procedure_success\",\"status\":\"success\",\"procedure_id\":\"procedure_id\",\"procedure_name\":\"procedure_name\",\"completion_behavior\":\"continue\",\"message\":\"message\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.EndProcedureToolResultSuccessModel>(
             wire

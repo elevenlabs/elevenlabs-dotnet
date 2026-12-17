@@ -21,7 +21,7 @@ public class OpenAiAudioConfigOutputTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"input\":{\"format\":{\"type\":\"audio/pcm\",\"rate\":24000},\"transcription\":{\"language\":\"language\"},\"turn_detection\":{\"type\":\"semantic_vad\",\"eagerness\":\"low\",\"create_response\":true,\"interrupt_response\":true,\"threshold\":9.36,\"prefix_padding_ms\":10,\"silence_duration_ms\":2,\"turn_timeout\":-1},\"pacing\":\"realtime\"},\"output\":{\"format\":{\"type\":\"audio/pcm\"},\"voice\":\"default\"}}";
+            "{\"input\":{\"format\":{\"type\":\"audio/pcm\",\"rate\":24000},\"transcription\":{\"language\":\"language\"},\"turn_detection\":{\"type\":\"semantic_vad\",\"eagerness\":\"low\",\"create_response\":true,\"interrupt_response\":true,\"threshold\":6.4,\"prefix_padding_ms\":3,\"silence_duration_ms\":3,\"turn_timeout\":-1},\"pacing\":\"realtime\"},\"output\":{\"format\":{\"type\":\"audio/pcm\"},\"voice\":\"default\"}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.OpenAiAudioConfigOutput>(wire);
         var serialized = TestJson.Serialize(instance);

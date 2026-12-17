@@ -21,7 +21,7 @@ public class ReceptionStaffResourceTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"groups\":[{\"label\":\"labori\",\"rank\":2}],\"ungrouped_rank\":6,\"name\":\"in volu\",\"description\":\"eiusmod m\",\"is_active\":true,\"email\":\"jane@example.com\",\"phone\":\"autelaboris\",\"sms_notifications_opted_in\":false,\"photo_url\":\"https://male-coal.com/\",\"location_id\":\"location_id\",\"working_hours\":{\"hours\":{\"key\":[{\"start_hour\":9,\"start_minute\":3,\"end_hour\":17,\"end_minute\":30}]},\"timezone\":\"timezone\"},\"display_on_booking_page\":true,\"customer_facing_name\":\"aliqua l\",\"id\":\"staff_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"created_at_unix\":5,\"updated_at_unix\":0}";
+            "{\"groups\":[{\"label\":\"tempor labore\",\"rank\":10}],\"ungrouped_rank\":1,\"name\":\"enim Duis\",\"description\":\"consequat adipi\",\"is_active\":true,\"email\":\"jane@example.com\",\"phone\":\"dolore deseru\",\"sms_notifications_opted_in\":true,\"photo_url\":\"https://male-coal.com/\",\"location_id\":\"location_id\",\"working_hours\":{\"hours\":{\"key\":[{\"start_hour\":9,\"start_minute\":4,\"end_hour\":17,\"end_minute\":30}]},\"timezone\":\"timezone\"},\"display_on_booking_page\":true,\"customer_facing_name\":\"aliqua Except\",\"id\":\"staff_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"created_at_unix\":1,\"updated_at_unix\":7}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ReceptionStaffResource>(wire);
         var serialized = TestJson.Serialize(instance);

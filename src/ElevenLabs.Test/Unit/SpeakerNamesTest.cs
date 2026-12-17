@@ -21,7 +21,7 @@ public class SpeakerNamesTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"speaker_names\",\"channel_index\":9,\"speaker_names\":{\"key\":\"speaker_names\"}}";
+            "{\"message_type\":\"speaker_names\",\"channel_index\":10,\"speaker_names\":{\"key\":\"speaker_names\"}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SpeakerNames>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -84,7 +84,7 @@ public partial class TranslationApi
             {
                 new KeyValuePair<string, string?>("X-Fern-Language", "C#"),
                 new KeyValuePair<string, string?>("X-Fern-SDK-Name", "ElevenLabs"),
-                new KeyValuePair<string, string?>("X-Fern-SDK-Version", "1.4.0"),
+                new KeyValuePair<string, string?>("X-Fern-SDK-Version", "1.5.0"),
             },
             (_, _, _) =>
                 Task.FromResult<IReadOnlyDictionary<string, string>>(

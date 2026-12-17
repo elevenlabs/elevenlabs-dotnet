@@ -21,7 +21,7 @@ public class IssuePriorityChangeResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"priority\":\"low\",\"changed_by_user_id\":\"changed_by_user_id\",\"changed_at_unix_secs\":2}";
+            "{\"priority\":\"low\",\"changed_by_user_id\":\"changed_by_user_id\",\"changed_at_unix_secs\":8}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.IssuePriorityChangeResponseModel>(
             wire

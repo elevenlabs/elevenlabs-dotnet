@@ -21,7 +21,7 @@ public class GetPronunciationDictionariesMetadataResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"pronunciation_dictionaries\":[{\"id\":\"id\",\"latest_version_id\":\"latest_version_id\",\"latest_version_rules_num\":5,\"name\":\"name\",\"permission_on_resource\":\"admin\",\"created_by\":\"created_by\",\"creation_time_unix\":10,\"archived_time_unix\":6,\"description\":\"description\"}],\"next_cursor\":\"next_cursor\",\"has_more\":true}";
+            "{\"pronunciation_dictionaries\":[{\"id\":\"id\",\"latest_version_id\":\"latest_version_id\",\"latest_version_rules_num\":4,\"name\":\"name\",\"permission_on_resource\":\"admin\",\"created_by\":\"created_by\",\"creation_time_unix\":7,\"archived_time_unix\":0,\"description\":\"description\"}],\"next_cursor\":\"next_cursor\",\"has_more\":false}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.GetPronunciationDictionariesMetadataResponseModel>(

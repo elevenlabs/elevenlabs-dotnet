@@ -21,7 +21,7 @@ public class ResellerTierEconomicsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"monthly_price_usd\":99,\"annual_price_usd\":7.33,\"included_minutes_per_month\":300,\"channel_pools\":[{\"channels\":[\"phone\"],\"included_units\":3.41,\"overage_price_per_unit_usd\":5.58}],\"overage_price_per_minute_usd\":6.13,\"max_phone_numbers\":2,\"concurrent_calls\":3,\"max_active_locations\":1,\"max_customer_facing_agents\":1,\"max_team_members\":5,\"assistant_daily_messages\":100}";
+            "{\"monthly_price_usd\":99,\"annual_price_usd\":0.32,\"included_minutes_per_month\":300,\"channel_pools\":[{\"channels\":[\"phone\"],\"included_units\":4.24,\"overage_price_per_unit_usd\":1.57}],\"overage_price_per_minute_usd\":4.44,\"max_phone_numbers\":2,\"concurrent_calls\":3,\"max_active_locations\":1,\"max_customer_facing_agents\":1,\"max_team_members\":5,\"assistant_daily_messages\":100}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerTierEconomics>(wire);
         var serialized = TestJson.Serialize(instance);

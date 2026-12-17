@@ -51,7 +51,7 @@ public record DubbingRegenerateResponse : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
-    /// <value>The segments this re-dub re-synthesizes: those with edits to apply.</value>
+    /// <value>The segments this re-dub re-synthesizes: those with edits to apply and those named in `segment_ids`.</value>
     [JsonPropertyName("regenerated_segment_ids")]
     public IEnumerable<string> RegeneratedSegmentIds { get; set; } = new List<string>();
 

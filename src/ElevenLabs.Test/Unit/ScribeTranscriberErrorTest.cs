@@ -21,7 +21,7 @@ public class ScribeTranscriberErrorTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"transcriber_error\",\"error\":\"error\",\"channel_index\":10}";
+            "{\"message_type\":\"transcriber_error\",\"error\":\"error\",\"channel_index\":0}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ScribeTranscriberError>(wire);
         var serialized = TestJson.Serialize(instance);

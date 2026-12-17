@@ -21,7 +21,7 @@ public class GetKnowledgeBaseTextResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"id\":\"id\",\"name\":\"name\",\"metadata\":{\"created_at_unix_secs\":8,\"last_updated_at_unix_secs\":7,\"size_bytes\":4},\"supported_usages\":[\"prompt\"],\"access_info\":{\"is_creator\":false,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"},\"folder_parent_id\":\"folder_parent_id\",\"chunking_override\":{\"max_chunk_size\":10,\"overlap_percentage\":6,\"custom_separators\":[\"custom_separators\"]},\"folder_path\":[{\"id\":\"id\",\"name\":\"name\"}],\"type\":\"text\",\"extracted_inner_html\":\"extracted_inner_html\",\"content_format\":\"html\"}";
+            "{\"id\":\"id\",\"name\":\"name\",\"metadata\":{\"created_at_unix_secs\":10,\"last_updated_at_unix_secs\":4,\"size_bytes\":9},\"supported_usages\":[\"prompt\"],\"access_info\":{\"is_creator\":false,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"},\"folder_parent_id\":\"folder_parent_id\",\"chunking_override\":{\"max_chunk_size\":0,\"overlap_percentage\":1,\"custom_separators\":[\"custom_separators\"]},\"folder_path\":[{\"id\":\"id\",\"name\":\"name\"}],\"type\":\"text\",\"extracted_inner_html\":\"extracted_inner_html\",\"content_format\":\"html\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.GetKnowledgeBaseTextResponseModel>(
             wire

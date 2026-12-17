@@ -21,7 +21,7 @@ public class AttentionViewTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"attention_id\":\"attention_id\",\"campaign_id\":\"campaign_id\",\"reason\":\"reason\",\"detail\":\"detail\",\"status\":\"open\",\"retryable\":true,\"resolution\":\"resolution\",\"created_at_unix\":6,\"updated_at_unix\":7}";
+            "{\"attention_id\":\"attention_id\",\"campaign_id\":\"campaign_id\",\"reason\":\"reason\",\"detail\":\"detail\",\"status\":\"open\",\"retryable\":false,\"resolution\":\"resolution\",\"created_at_unix\":4,\"updated_at_unix\":8}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AttentionView>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -21,7 +21,7 @@ public class LlmInputOutputTokensUsageTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"input\":{\"tokens\":10,\"price\":8.98},\"input_cache_read\":{\"tokens\":10,\"price\":8.98},\"input_cache_write\":{\"tokens\":10,\"price\":8.98},\"output_total\":{\"tokens\":10,\"price\":8.98},\"output_total_reasoning_portion\":{\"tokens\":10,\"price\":8.98}}";
+            "{\"input\":{\"tokens\":6,\"price\":1.7},\"input_cache_read\":{\"tokens\":6,\"price\":1.7},\"input_cache_write\":{\"tokens\":6,\"price\":1.7},\"output_total\":{\"tokens\":6,\"price\":1.7},\"output_total_reasoning_portion\":{\"tokens\":6,\"price\":1.7}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.LlmInputOutputTokensUsage>(wire);
         var serialized = TestJson.Serialize(instance);

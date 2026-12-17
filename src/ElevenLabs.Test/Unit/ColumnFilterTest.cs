@@ -20,8 +20,7 @@ public class ColumnFilterTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire =
-            "{\"column\":\"column\",\"operation\":\"in\",\"values\":[\"cupidatat \"]}";
+        const string wire = "{\"column\":\"column\",\"operation\":\"in\",\"values\":[\"id aut\"]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ColumnFilter>(wire);
         var serialized = TestJson.Serialize(instance);

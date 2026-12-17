@@ -21,7 +21,7 @@ public class WhatsAppCallPermissionRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"state\":\"blocked\",\"requested_at_unix\":1,\"responded_at_unix\":1,\"permanent\":false,\"granted_by_user_call\":true}";
+            "{\"state\":\"blocked\",\"requested_at_unix\":8,\"responded_at_unix\":8,\"permanent\":true,\"granted_by_user_call\":true}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.WhatsAppCallPermissionRequest>(wire);
         var serialized = TestJson.Serialize(instance);

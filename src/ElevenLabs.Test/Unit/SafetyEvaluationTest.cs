@@ -21,7 +21,7 @@ public class SafetyEvaluationTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"is_unsafe\":false,\"llm_reason\":\"llm_reason\",\"safety_prompt_version\":7,\"matched_rule_id\":[\"sexual_minors\"]}";
+            "{\"is_unsafe\":false,\"llm_reason\":\"llm_reason\",\"safety_prompt_version\":0,\"matched_rule_id\":[\"sexual_minors\"]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SafetyEvaluation>(wire);
         var serialized = TestJson.Serialize(instance);

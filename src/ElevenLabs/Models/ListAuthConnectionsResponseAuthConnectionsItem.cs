@@ -108,6 +108,17 @@ public record ListAuthConnectionsResponseAuthConnectionsItem
     }
 
     /// <summary>
+    /// Create an instance of ListAuthConnectionsResponseAuthConnectionsItem with <see cref="ListAuthConnectionsResponseAuthConnectionsItem.Oauth2PasswordGrant"/>.
+    /// </summary>
+    public ListAuthConnectionsResponseAuthConnectionsItem(
+        ListAuthConnectionsResponseAuthConnectionsItem.Oauth2PasswordGrant value
+    )
+    {
+        AuthType = "oauth2_password_grant";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Create an instance of ListAuthConnectionsResponseAuthConnectionsItem with <see cref="ListAuthConnectionsResponseAuthConnectionsItem.PrivateKeyJwt"/>.
     /// </summary>
     public ListAuthConnectionsResponseAuthConnectionsItem(
@@ -212,6 +223,11 @@ public record ListAuthConnectionsResponseAuthConnectionsItem
     /// Returns true if <see cref="AuthType"/> is "oauth2_jwt"
     /// </summary>
     public bool IsOauth2Jwt => AuthType == "oauth2_jwt";
+
+    /// <summary>
+    /// Returns true if <see cref="AuthType"/> is "oauth2_password_grant"
+    /// </summary>
+    public bool IsOauth2PasswordGrant => AuthType == "oauth2_password_grant";
 
     /// <summary>
     /// Returns true if <see cref="AuthType"/> is "private_key_jwt"
@@ -327,6 +343,17 @@ public record ListAuthConnectionsResponseAuthConnectionsItem
             );
 
     /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.OAuth2PasswordGrantResponse"/> if <see cref="AuthType"/> is 'oauth2_password_grant', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="AuthType"/> is not 'oauth2_password_grant'.</exception>
+    public global::ElevenLabs.OAuth2PasswordGrantResponse AsOauth2PasswordGrant() =>
+        IsOauth2PasswordGrant
+            ? (global::ElevenLabs.OAuth2PasswordGrantResponse)Value!
+            : throw new global::System.Exception(
+                "ListAuthConnectionsResponseAuthConnectionsItem.AuthType is not 'oauth2_password_grant'"
+            );
+
+    /// <summary>
     /// Returns the value as a <see cref="global::ElevenLabs.PrivateKeyJwtResponse"/> if <see cref="AuthType"/> is 'private_key_jwt', otherwise throws an exception.
     /// </summary>
     /// <exception cref="Exception">Thrown when <see cref="AuthType"/> is not 'private_key_jwt'.</exception>
@@ -396,6 +423,7 @@ public record ListAuthConnectionsResponseAuthConnectionsItem
         Func<global::ElevenLabs.MtlsAuthResponse, T> onMtls,
         Func<global::ElevenLabs.OAuth2ClientCredsResponse, T> onOauth2ClientCredentials,
         Func<global::ElevenLabs.OAuth2JwtResponse, T> onOauth2Jwt,
+        Func<global::ElevenLabs.OAuth2PasswordGrantResponse, T> onOauth2PasswordGrant,
         Func<global::ElevenLabs.PrivateKeyJwtResponse, T> onPrivateKeyJwt,
         Func<global::ElevenLabs.RefreshTokenAuthResponse, T> onRefreshTokenAuth,
         Func<global::ElevenLabs.SlackBotAuthResponse, T> onSlackBotAuth,
@@ -418,6 +446,7 @@ public record ListAuthConnectionsResponseAuthConnectionsItem
             "mtls" => onMtls(AsMtls()),
             "oauth2_client_credentials" => onOauth2ClientCredentials(AsOauth2ClientCredentials()),
             "oauth2_jwt" => onOauth2Jwt(AsOauth2Jwt()),
+            "oauth2_password_grant" => onOauth2PasswordGrant(AsOauth2PasswordGrant()),
             "private_key_jwt" => onPrivateKeyJwt(AsPrivateKeyJwt()),
             "refresh_token_auth" => onRefreshTokenAuth(AsRefreshTokenAuth()),
             "slack_bot_auth" => onSlackBotAuth(AsSlackBotAuth()),
@@ -436,6 +465,7 @@ public record ListAuthConnectionsResponseAuthConnectionsItem
         Action<global::ElevenLabs.MtlsAuthResponse> onMtls,
         Action<global::ElevenLabs.OAuth2ClientCredsResponse> onOauth2ClientCredentials,
         Action<global::ElevenLabs.OAuth2JwtResponse> onOauth2Jwt,
+        Action<global::ElevenLabs.OAuth2PasswordGrantResponse> onOauth2PasswordGrant,
         Action<global::ElevenLabs.PrivateKeyJwtResponse> onPrivateKeyJwt,
         Action<global::ElevenLabs.RefreshTokenAuthResponse> onRefreshTokenAuth,
         Action<global::ElevenLabs.SlackBotAuthResponse> onSlackBotAuth,
@@ -469,6 +499,9 @@ public record ListAuthConnectionsResponseAuthConnectionsItem
                 break;
             case "oauth2_jwt":
                 onOauth2Jwt(AsOauth2Jwt());
+                break;
+            case "oauth2_password_grant":
+                onOauth2PasswordGrant(AsOauth2PasswordGrant());
                 break;
             case "private_key_jwt":
                 onPrivateKeyJwt(AsPrivateKeyJwt());
@@ -610,6 +643,20 @@ public record ListAuthConnectionsResponseAuthConnectionsItem
     }
 
     /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.OAuth2PasswordGrantResponse"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsOauth2PasswordGrant(out global::ElevenLabs.OAuth2PasswordGrantResponse? value)
+    {
+        if (AuthType == "oauth2_password_grant")
+        {
+            value = (global::ElevenLabs.OAuth2PasswordGrantResponse)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
     /// Attempts to cast the value to a <see cref="global::ElevenLabs.PrivateKeyJwtResponse"/> and returns true if successful.
     /// </summary>
     public bool TryAsPrivateKeyJwt(out global::ElevenLabs.PrivateKeyJwtResponse? value)
@@ -714,6 +761,10 @@ public record ListAuthConnectionsResponseAuthConnectionsItem
     ) => new(value);
 
     public static implicit operator ListAuthConnectionsResponseAuthConnectionsItem(
+        ListAuthConnectionsResponseAuthConnectionsItem.Oauth2PasswordGrant value
+    ) => new(value);
+
+    public static implicit operator ListAuthConnectionsResponseAuthConnectionsItem(
         ListAuthConnectionsResponseAuthConnectionsItem.PrivateKeyJwt value
     ) => new(value);
 
@@ -809,6 +860,11 @@ public record ListAuthConnectionsResponseAuthConnectionsItem
                     ?? throw new JsonException(
                         "Failed to deserialize global::ElevenLabs.OAuth2JwtResponse"
                     ),
+                "oauth2_password_grant" =>
+                    json.Deserialize<global::ElevenLabs.OAuth2PasswordGrantResponse?>(options)
+                        ?? throw new JsonException(
+                            "Failed to deserialize global::ElevenLabs.OAuth2PasswordGrantResponse"
+                        ),
                 "private_key_jwt" => json.Deserialize<global::ElevenLabs.PrivateKeyJwtResponse?>(
                     options
                 )
@@ -867,6 +923,7 @@ public record ListAuthConnectionsResponseAuthConnectionsItem
                         options
                     ),
                     "oauth2_jwt" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "oauth2_password_grant" => JsonSerializer.SerializeToNode(value.Value, options),
                     "private_key_jwt" => JsonSerializer.SerializeToNode(value.Value, options),
                     "refresh_token_auth" => JsonSerializer.SerializeToNode(value.Value, options),
                     "slack_bot_auth" => JsonSerializer.SerializeToNode(value.Value, options),
@@ -1061,6 +1118,26 @@ public record ListAuthConnectionsResponseAuthConnectionsItem
 
         public static implicit operator ListAuthConnectionsResponseAuthConnectionsItem.Oauth2Jwt(
             global::ElevenLabs.OAuth2JwtResponse value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for oauth2_password_grant
+    /// </summary>
+    [Serializable]
+    public struct Oauth2PasswordGrant
+    {
+        public Oauth2PasswordGrant(global::ElevenLabs.OAuth2PasswordGrantResponse value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.OAuth2PasswordGrantResponse Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator ListAuthConnectionsResponseAuthConnectionsItem.Oauth2PasswordGrant(
+            global::ElevenLabs.OAuth2PasswordGrantResponse value
         ) => new(value);
     }
 
