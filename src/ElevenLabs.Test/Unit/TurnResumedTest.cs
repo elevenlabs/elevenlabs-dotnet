@@ -21,7 +21,7 @@ public class TurnResumedTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"turn_resumed\",\"channel_index\":0,\"text\":\"text\"}";
+            "{\"message_type\":\"turn_resumed\",\"channel_index\":10,\"text\":\"text\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TurnResumed>(wire);
         var serialized = TestJson.Serialize(instance);

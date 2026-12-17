@@ -4,17 +4,15 @@ using global::System.Text.Json.Serialization;
 
 namespace ElevenLabs;
 
-[JsonConverter(
-    typeof(ListGroupSessionsParamsSmbToolType.ListGroupSessionsParamsSmbToolTypeSerializer)
-)]
+[JsonConverter(typeof(EndProcedureCompletionBehavior.EndProcedureCompletionBehaviorSerializer))]
 [Serializable]
-public readonly record struct ListGroupSessionsParamsSmbToolType : IStringEnum
+public readonly record struct EndProcedureCompletionBehavior : IStringEnum
 {
-    public static readonly ListGroupSessionsParamsSmbToolType ListGroupSessions = new(
-        Values.ListGroupSessions
-    );
+    public static readonly EndProcedureCompletionBehavior Continue = new(Values.Continue);
 
-    public ListGroupSessionsParamsSmbToolType(string value)
+    public static readonly EndProcedureCompletionBehavior EndTurn = new(Values.EndTurn);
+
+    public EndProcedureCompletionBehavior(string value)
     {
         Value = value;
     }
@@ -27,9 +25,9 @@ public readonly record struct ListGroupSessionsParamsSmbToolType : IStringEnum
     /// <summary>
     /// Create a string enum with the given value.
     /// </summary>
-    public static ListGroupSessionsParamsSmbToolType FromCustom(string value)
+    public static EndProcedureCompletionBehavior FromCustom(string value)
     {
-        return new ListGroupSessionsParamsSmbToolType(value);
+        return new EndProcedureCompletionBehavior(value);
     }
 
     public bool Equals(string? other)
@@ -45,20 +43,20 @@ public readonly record struct ListGroupSessionsParamsSmbToolType : IStringEnum
         return Value;
     }
 
-    public static bool operator ==(ListGroupSessionsParamsSmbToolType value1, string value2) =>
+    public static bool operator ==(EndProcedureCompletionBehavior value1, string value2) =>
         value1.Value.Equals(value2);
 
-    public static bool operator !=(ListGroupSessionsParamsSmbToolType value1, string value2) =>
+    public static bool operator !=(EndProcedureCompletionBehavior value1, string value2) =>
         !value1.Value.Equals(value2);
 
-    public static explicit operator string(ListGroupSessionsParamsSmbToolType value) => value.Value;
+    public static explicit operator string(EndProcedureCompletionBehavior value) => value.Value;
 
-    public static explicit operator ListGroupSessionsParamsSmbToolType(string value) => new(value);
+    public static explicit operator EndProcedureCompletionBehavior(string value) => new(value);
 
-    internal class ListGroupSessionsParamsSmbToolTypeSerializer
-        : JsonConverter<ListGroupSessionsParamsSmbToolType>
+    internal class EndProcedureCompletionBehaviorSerializer
+        : JsonConverter<EndProcedureCompletionBehavior>
     {
-        public override ListGroupSessionsParamsSmbToolType Read(
+        public override EndProcedureCompletionBehavior Read(
             ref Utf8JsonReader reader,
             global::System.Type typeToConvert,
             JsonSerializerOptions options
@@ -69,19 +67,19 @@ public readonly record struct ListGroupSessionsParamsSmbToolType : IStringEnum
                 ?? throw new global::System.Exception(
                     "The JSON value could not be read as a string."
                 );
-            return new ListGroupSessionsParamsSmbToolType(stringValue);
+            return new EndProcedureCompletionBehavior(stringValue);
         }
 
         public override void Write(
             Utf8JsonWriter writer,
-            ListGroupSessionsParamsSmbToolType value,
+            EndProcedureCompletionBehavior value,
             JsonSerializerOptions options
         )
         {
             writer.WriteStringValue(value.Value);
         }
 
-        public override ListGroupSessionsParamsSmbToolType ReadAsPropertyName(
+        public override EndProcedureCompletionBehavior ReadAsPropertyName(
             ref Utf8JsonReader reader,
             global::System.Type typeToConvert,
             JsonSerializerOptions options
@@ -92,12 +90,12 @@ public readonly record struct ListGroupSessionsParamsSmbToolType : IStringEnum
                 ?? throw new global::System.Exception(
                     "The JSON property name could not be read as a string."
                 );
-            return new ListGroupSessionsParamsSmbToolType(stringValue);
+            return new EndProcedureCompletionBehavior(stringValue);
         }
 
         public override void WriteAsPropertyName(
             Utf8JsonWriter writer,
-            ListGroupSessionsParamsSmbToolType value,
+            EndProcedureCompletionBehavior value,
             JsonSerializerOptions options
         )
         {
@@ -111,6 +109,8 @@ public readonly record struct ListGroupSessionsParamsSmbToolType : IStringEnum
     [Serializable]
     public static class Values
     {
-        public const string ListGroupSessions = "list_group_sessions";
+        public const string Continue = "continue";
+
+        public const string EndTurn = "end_turn";
     }
 }

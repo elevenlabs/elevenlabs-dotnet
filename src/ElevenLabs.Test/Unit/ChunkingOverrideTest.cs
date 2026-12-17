@@ -21,7 +21,7 @@ public class ChunkingOverrideTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"max_chunk_size\":10,\"overlap_percentage\":6,\"custom_separators\":[\"custom_separators\"]}";
+            "{\"max_chunk_size\":0,\"overlap_percentage\":1,\"custom_separators\":[\"custom_separators\"]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ChunkingOverride>(wire);
         var serialized = TestJson.Serialize(instance);

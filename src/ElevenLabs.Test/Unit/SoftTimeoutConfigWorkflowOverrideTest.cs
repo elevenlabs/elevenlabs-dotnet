@@ -21,7 +21,7 @@ public class SoftTimeoutConfigWorkflowOverrideTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"timeout_seconds\":0.5,\"message\":\"message\",\"additional_soft_timeout_messages\":[\"additional_soft_timeout_messages\"],\"use_llm_generated_message\":true,\"randomize_fillers\":true,\"max_soft_timeouts_per_generation\":2,\"pause_after_filler\":true,\"llm_generated_message_prompt_override\":\"llm_generated_message_prompt_override\",\"disable_until_first_user_message\":false}";
+            "{\"timeout_seconds\":1.54,\"message\":\"message\",\"additional_soft_timeout_messages\":[\"additional_soft_timeout_messages\"],\"use_llm_generated_message\":true,\"randomize_fillers\":true,\"max_soft_timeouts_per_generation\":3,\"pause_after_filler\":true,\"llm_generated_message_prompt_override\":\"llm_generated_message_prompt_override\",\"disable_until_first_user_message\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SoftTimeoutConfigWorkflowOverride>(
             wire

@@ -21,7 +21,7 @@ public class PostCallWebhookDeliveryTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"status\":\"delivered\",\"reason\":\"not_configured\",\"http_status_code\":3,\"webhook_id\":\"webhook_id\",\"attempts\":2,\"updated_at_unix_secs\":2}";
+            "{\"status\":\"delivered\",\"reason\":\"not_configured\",\"http_status_code\":1,\"webhook_id\":\"webhook_id\",\"attempts\":7,\"updated_at_unix_secs\":7}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PostCallWebhookDelivery>(wire);
         var serialized = TestJson.Serialize(instance);

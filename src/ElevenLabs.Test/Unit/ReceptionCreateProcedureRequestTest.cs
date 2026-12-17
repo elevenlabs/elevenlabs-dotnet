@@ -21,7 +21,7 @@ public class ReceptionCreateProcedureRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"name\":\"nisi d\",\"trigger\":\"Lorem volupta\",\"body\":\"1. Ask for the caller's name and order number.\\n2. Look up the order and read back its status.\"}";
+            "{\"name\":\"ex aliquip in\",\"trigger\":\"Lorem\",\"body\":\"1. Ask for the caller's name and order number.\\n2. Look up the order and read back its status.\"}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Reception.Receptionists.ReceptionCreateProcedureRequest>(

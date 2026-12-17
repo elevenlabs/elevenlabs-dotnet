@@ -20,7 +20,7 @@ public class AgentDeploymentResponseTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"traffic_percentage_branch_id_map\":{\"key\":8.37}}";
+        const string wire = "{\"traffic_percentage_branch_id_map\":{\"key\":4.47}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AgentDeploymentResponse>(wire);
         var serialized = TestJson.Serialize(instance);

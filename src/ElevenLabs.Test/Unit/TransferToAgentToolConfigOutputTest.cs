@@ -21,7 +21,7 @@ public class TransferToAgentToolConfigOutputTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"system_tool_type\":\"transfer_to_agent\",\"transfers\":[{\"agent_id\":\"agent_id\",\"branch_id\":\"branch_id\",\"node_id\":\"node_id\",\"condition\":\"condition\",\"delay_ms\":8,\"transfer_message\":\"transfer_message\",\"enable_transferred_agent_first_message\":false,\"is_workflow_node_transfer\":false,\"preserve_client_tts_overrides\":true,\"preserve_voice_settings\":true}]}";
+            "{\"system_tool_type\":\"transfer_to_agent\",\"transfers\":[{\"agent_id\":\"agent_id\",\"branch_id\":\"branch_id\",\"node_id\":\"node_id\",\"condition\":\"condition\",\"delay_ms\":10,\"transfer_message\":\"transfer_message\",\"enable_transferred_agent_first_message\":false,\"is_workflow_node_transfer\":false,\"preserve_client_tts_overrides\":true,\"preserve_voice_settings\":true}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TransferToAgentToolConfigOutput>(
             wire

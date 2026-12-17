@@ -109,6 +109,30 @@ public readonly record struct ReceptionAgentInfoResponseCurrency : IStringEnum
 
     public static readonly ReceptionAgentInfoResponseCurrency Gel = new(Values.Gel);
 
+    public static readonly ReceptionAgentInfoResponseCurrency Uyu = new(Values.Uyu);
+
+    public static readonly ReceptionAgentInfoResponseCurrency Crc = new(Values.Crc);
+
+    public static readonly ReceptionAgentInfoResponseCurrency Gtq = new(Values.Gtq);
+
+    public static readonly ReceptionAgentInfoResponseCurrency Bob = new(Values.Bob);
+
+    public static readonly ReceptionAgentInfoResponseCurrency Pyg = new(Values.Pyg);
+
+    public static readonly ReceptionAgentInfoResponseCurrency Mad = new(Values.Mad);
+
+    public static readonly ReceptionAgentInfoResponseCurrency Jod = new(Values.Jod);
+
+    public static readonly ReceptionAgentInfoResponseCurrency Bhd = new(Values.Bhd);
+
+    public static readonly ReceptionAgentInfoResponseCurrency Omr = new(Values.Omr);
+
+    public static readonly ReceptionAgentInfoResponseCurrency Zmw = new(Values.Zmw);
+
+    public static readonly ReceptionAgentInfoResponseCurrency Mkd = new(Values.Mkd);
+
+    public static readonly ReceptionAgentInfoResponseCurrency Npr = new(Values.Npr);
+
     public ReceptionAgentInfoResponseCurrency(string value)
     {
         Value = value;
@@ -303,5 +327,29 @@ public readonly record struct ReceptionAgentInfoResponseCurrency : IStringEnum
         public const string Pkr = "PKR";
 
         public const string Gel = "GEL";
+
+        public const string Uyu = "UYU";
+
+        public const string Crc = "CRC";
+
+        public const string Gtq = "GTQ";
+
+        public const string Bob = "BOB";
+
+        public const string Pyg = "PYG";
+
+        public const string Mad = "MAD";
+
+        public const string Jod = "JOD";
+
+        public const string Bhd = "BHD";
+
+        public const string Omr = "OMR";
+
+        public const string Zmw = "ZMW";
+
+        public const string Mkd = "MKD";
+
+        public const string Npr = "NPR";
     }
 }

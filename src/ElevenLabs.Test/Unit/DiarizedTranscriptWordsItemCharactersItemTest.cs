@@ -20,7 +20,7 @@ public class DiarizedTranscriptWordsItemCharactersItemTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"text\":\"text\",\"start\":1.68,\"end\":4.39}";
+        const string wire = "{\"text\":\"text\",\"start\":0.24,\"end\":9.26}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.DiarizedTranscriptWordsItemCharactersItem>(

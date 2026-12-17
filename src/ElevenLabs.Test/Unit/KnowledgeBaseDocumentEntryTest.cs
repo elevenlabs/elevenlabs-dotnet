@@ -21,7 +21,7 @@ public class KnowledgeBaseDocumentEntryTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"type\":\"document\",\"document_id\":\"document_id\",\"content\":\"content\",\"truncated\":true}";
+            "{\"type\":\"document\",\"document_id\":\"document_id\",\"content\":\"content\",\"truncated\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.KnowledgeBaseDocumentEntry>(wire);
         var serialized = TestJson.Serialize(instance);

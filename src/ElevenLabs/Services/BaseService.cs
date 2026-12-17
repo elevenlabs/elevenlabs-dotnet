@@ -500,23 +500,27 @@ internal class BaseService
         {
             // A resumable SSE stream reconnects transparently on a mid-stream drop (Last-Event-ID);
             // otherwise the response is parsed once by StreamUtils.
-            var lines = resumable
-                ? global::ElevenLabs.Core.SseReconnectHelper.EnumerateWithReconnectAsync(
-                    response,
-                    ReconnectAsync,
-                    null,
-                    false,
-                    streamTerminator,
-                    eventDiscriminator,
-                    streamToken
+            var lines =
+                resumable
+                && global::ElevenLabs.Core.RetryableRequestContent.IsRetryable(
+                    request.HttpRequestMessage
                 )
-                : StreamUtils.StreamResponseDataAsync(
-                    response,
-                    isSse,
-                    streamTerminator,
-                    eventDiscriminator,
-                    streamToken
-                );
+                    ? global::ElevenLabs.Core.SseReconnectHelper.EnumerateWithReconnectAsync(
+                        response,
+                        ReconnectAsync,
+                        null,
+                        false,
+                        streamTerminator,
+                        eventDiscriminator,
+                        streamToken
+                    )
+                    : StreamUtils.StreamResponseDataAsync(
+                        response,
+                        isSse,
+                        streamTerminator,
+                        eventDiscriminator,
+                        streamToken
+                    );
             await foreach (var line in lines.ConfigureAwait(false))
             {
                 if (string.IsNullOrWhiteSpace(line))

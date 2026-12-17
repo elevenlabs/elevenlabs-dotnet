@@ -21,7 +21,7 @@ public class ReceptionCreateProductRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"pricing_mode\":\"fixed\",\"intake_questions\":[{\"id\":\"intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"label\":\"proident\",\"kind\":\"text\",\"options\":[\"magna\"],\"required\":false,\"is_active\":true}],\"groups\":[{\"label\":\"labori\",\"rank\":2}],\"ungrouped_rank\":6,\"name\":\"ut con\",\"description\":\"non es\",\"price\":5.17,\"is_active\":true,\"orderable\":true,\"allowed_fulfillment_types\":[\"pickup\"],\"location_ids\":[\"location_ids\"],\"track_quantity\":true}";
+            "{\"pricing_mode\":\"fixed\",\"intake_questions\":[{\"id\":\"intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"label\":\"nostrud\",\"kind\":\"text\",\"options\":[\"culpa\"],\"required\":false,\"is_active\":true}],\"groups\":[{\"label\":\"tempor labore\",\"rank\":10}],\"ungrouped_rank\":6,\"name\":\"elitExce\",\"description\":\"Duis consecte\",\"price\":0.86,\"is_active\":true,\"orderable\":true,\"allowed_fulfillment_types\":[\"pickup\"],\"location_ids\":[\"location_ids\"],\"track_quantity\":false}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Reception.ReceptionCreateProductRequest>(wire);

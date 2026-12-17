@@ -62,7 +62,7 @@ public record VoiceDesignRequest : IJsonOnDeserialized
     [JsonPropertyName("auto_generate_text")]
     public bool? AutoGenerateText { get; set; }
 
-    /// <value>Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.</value>
+    /// <value>Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.</value>
     [JsonPropertyName("loudness")]
     public double? Loudness { get; set; }
 
@@ -74,7 +74,7 @@ public record VoiceDesignRequest : IJsonOnDeserialized
     [JsonPropertyName("seed")]
     public int? Seed { get; set; }
 
-    /// <value>Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.</value>
+    /// <value>Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.</value>
     [JsonPropertyName("guidance_scale")]
     public double? GuidanceScale { get; set; }
 

@@ -21,7 +21,7 @@ public class CreateOAuth2ClientCredsRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"name\":\"name\",\"auth_type\":\"oauth2_client_credentials\",\"provider\":\"provider\",\"client_id\":\"client_id\",\"token_url\":\"token_url\",\"scopes\":[\"scopes\"],\"extra_params\":{\"key\":\"extra_params\"},\"basic_auth_in_header\":true,\"client_secret\":\"client_secret\",\"custom_headers\":{\"key\":\"custom_headers\"}}";
+            "{\"name\":\"name\",\"auth_type\":\"oauth2_client_credentials\",\"provider\":\"provider\",\"client_id\":\"client_id\",\"token_url\":\"token_url\",\"scopes\":[\"scopes\"],\"extra_params\":{\"key\":\"extra_params\"},\"basic_auth_in_header\":false,\"client_secret\":\"client_secret\",\"custom_headers\":{\"key\":\"custom_headers\"}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.CreateOAuth2ClientCredsRequest>(
             wire

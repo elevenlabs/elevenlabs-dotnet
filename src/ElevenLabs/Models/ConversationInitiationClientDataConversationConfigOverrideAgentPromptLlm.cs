@@ -231,6 +231,12 @@ public readonly record struct ConversationInitiationClientDataConversationConfig
     public static readonly ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm DeepseekV41Flash =
         new(Values.DeepseekV41Flash);
 
+    public static readonly ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm DeepseekV41Flash1214 =
+        new(Values.DeepseekV41Flash1214);
+
+    public static readonly ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm Qwen435Ba3B =
+        new(Values.Qwen435Ba3B);
+
     public static readonly ConversationInitiationClientDataConversationConfigOverrideAgentPromptLlm Nemotron35SuperVlNvfp4 =
         new(Values.Nemotron35SuperVlNvfp4);
 
@@ -613,6 +619,10 @@ public readonly record struct ConversationInitiationClientDataConversationConfig
         public const string Glm52 = "glm-52";
 
         public const string DeepseekV41Flash = "deepseek-v41-flash";
+
+        public const string DeepseekV41Flash1214 = "deepseek-v41-flash-1214";
+
+        public const string Qwen435Ba3B = "qwen4-35b-a3b";
 
         public const string Nemotron35SuperVlNvfp4 = "nemotron-35-super-vl-nvfp4";
 

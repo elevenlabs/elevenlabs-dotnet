@@ -21,7 +21,7 @@ public class WhatsAppOpeningMessageTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"template_name\":\"template_name\",\"wamid\":\"wamid\",\"sent_at_unix\":9,\"delivered_at_unix\":3,\"read_at_unix\":0,\"replied_at_unix\":2,\"failed_at_unix\":9,\"error_code\":\"error_code\",\"pricing_category\":\"pricing_category\",\"billable\":true}";
+            "{\"template_name\":\"template_name\",\"wamid\":\"wamid\",\"sent_at_unix\":8,\"delivered_at_unix\":0,\"read_at_unix\":2,\"replied_at_unix\":5,\"failed_at_unix\":1,\"error_code\":\"error_code\",\"pricing_category\":\"pricing_category\",\"billable\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.WhatsAppOpeningMessage>(wire);
         var serialized = TestJson.Serialize(instance);

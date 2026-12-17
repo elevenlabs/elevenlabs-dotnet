@@ -21,7 +21,7 @@ public class InitialiseContextVoiceSettingsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"stability\":0.5,\"similarity_boost\":0.75,\"style\":9.61,\"use_speaker_boost\":true,\"speed\":1}";
+            "{\"stability\":0.5,\"similarity_boost\":0.75,\"style\":0.38,\"use_speaker_boost\":true,\"speed\":1}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.InitialiseContextVoiceSettings>(
             wire

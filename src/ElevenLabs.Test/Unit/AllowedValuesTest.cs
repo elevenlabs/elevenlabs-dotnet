@@ -20,7 +20,7 @@ public class AllowedValuesTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"dynamic_variable\":\"dynamic_variable\",\"skip_if_missing\":true}";
+        const string wire = "{\"dynamic_variable\":\"dynamic_variable\",\"skip_if_missing\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AllowedValues>(wire);
         var serialized = TestJson.Serialize(instance);

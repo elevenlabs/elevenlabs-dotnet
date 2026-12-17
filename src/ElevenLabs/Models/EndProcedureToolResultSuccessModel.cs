@@ -62,6 +62,9 @@ public record EndProcedureToolResultSuccessModel : IJsonOnDeserialized
     [JsonPropertyName("procedure_name")]
     public required string ProcedureName { get; set; }
 
+    [JsonPropertyName("completion_behavior")]
+    public EndProcedureCompletionBehavior? CompletionBehavior { get; set; }
+
     [JsonPropertyName("message")]
     public string? Message { get; set; }
 
@@ -106,6 +109,7 @@ public record EndProcedureToolResultSuccessModel : IJsonOnDeserialized
             && ValueEquality.AreEqual(Status, other.Status)
             && ValueEquality.AreEqual(ProcedureId, other.ProcedureId)
             && ValueEquality.AreEqual(ProcedureName, other.ProcedureName)
+            && ValueEquality.AreEqual(CompletionBehavior, other.CompletionBehavior)
             && ValueEquality.AreEqual(Message, other.Message)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
@@ -120,6 +124,7 @@ public record EndProcedureToolResultSuccessModel : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Status);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ProcedureId);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ProcedureName);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(CompletionBehavior);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Message);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;

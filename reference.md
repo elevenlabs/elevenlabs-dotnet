@@ -1222,6 +1222,34 @@ Regenerate Dubbing Target
 - `projectId` (required)
 - `languageId` (required)
 
+## LipsyncService
+
+### `CreateAsync`
+
+`POST /v1/lipsync`
+
+Create Lipsync Job
+
+### `GetAsync`
+
+`GET /v1/lipsync/{lipsync_id}`
+
+Get Lipsync Job
+
+**Parameters:**
+
+- `lipsyncId` (required)
+
+### `DeleteAsync`
+
+`DELETE /v1/lipsync/{lipsync_id}`
+
+Delete Lipsync Job
+
+**Parameters:**
+
+- `lipsyncId` (required)
+
 ## DubbingService
 
 ### `ListAsync`

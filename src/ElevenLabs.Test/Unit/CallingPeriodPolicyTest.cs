@@ -21,7 +21,7 @@ public class CallingPeriodPolicyTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"weekdays\":[5],\"intervals\":[{\"start\":\"18:22\",\"end\":\"24:00\"}]}";
+            "{\"weekdays\":[10],\"intervals\":[{\"start\":\"00:44\",\"end\":\"05:08\"}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.CallingPeriodPolicy>(wire);
         var serialized = TestJson.Serialize(instance);

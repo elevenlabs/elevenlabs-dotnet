@@ -21,7 +21,7 @@ public class ListResponseAgentDeploymentHistoryItem_Test
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"meta\":{\"total\":7,\"page\":1,\"page_size\":0},\"results\":[{\"id\":\"id\",\"traffic_percentage_branch_id_map\":{\"key\":9.2},\"deployed_at_unix_secs\":8,\"is_active\":false,\"source\":\"manual\",\"access_info\":{\"is_creator\":false,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"}}]}";
+            "{\"meta\":{\"total\":8,\"page\":5,\"page_size\":6},\"results\":[{\"id\":\"id\",\"traffic_percentage_branch_id_map\":{\"key\":7.47},\"deployed_at_unix_secs\":3,\"is_active\":true,\"source\":\"manual\",\"access_info\":{\"is_creator\":false,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"}}]}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ListResponseAgentDeploymentHistoryItem_>(wire);

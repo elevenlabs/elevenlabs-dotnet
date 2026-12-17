@@ -21,7 +21,7 @@ public class ReceptionCreateAssetRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"groups\":[{\"label\":\"labori\",\"rank\":2}],\"ungrouped_rank\":0,\"name\":\"elit eu \",\"description\":\"consecte\",\"is_active\":true,\"available_hours\":{\"hours\":{\"key\":[{\"start_hour\":9,\"start_minute\":3,\"end_hour\":17,\"end_minute\":30}]},\"timezone\":\"timezone\"},\"photo_url\":\"https://male-coal.com/\",\"location_id\":\"location_id\",\"customer_facing_name\":\"est repr\"}";
+            "{\"groups\":[{\"label\":\"tempor labore\",\"rank\":10}],\"ungrouped_rank\":3,\"name\":\"cillum occ\",\"description\":\"esse cu\",\"is_active\":true,\"available_hours\":{\"hours\":{\"key\":[{\"start_hour\":9,\"start_minute\":4,\"end_hour\":17,\"end_minute\":30}]},\"timezone\":\"timezone\"},\"photo_url\":\"https://male-coal.com/\",\"location_id\":\"location_id\",\"customer_facing_name\":\"ipsum id dese\"}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Reception.ReceptionCreateAssetRequest>(wire);

@@ -21,7 +21,7 @@ public class PromptAgentApiModelOverrideConfigTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"prompt\":false,\"llm\":false,\"reasoning_effort\":false,\"tool_ids\":false,\"tool_ids_strict\":true,\"native_mcp_server_ids\":false,\"knowledge_base\":false}";
+            "{\"prompt\":false,\"llm\":false,\"reasoning_effort\":false,\"tool_ids\":false,\"tool_ids_strict\":true,\"native_mcp_server_ids\":false,\"knowledge_base\":true}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PromptAgentApiModelOverrideConfig>(
             wire

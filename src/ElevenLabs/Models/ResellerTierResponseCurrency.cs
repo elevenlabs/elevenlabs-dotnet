@@ -107,6 +107,30 @@ public readonly record struct ResellerTierResponseCurrency : IStringEnum
 
     public static readonly ResellerTierResponseCurrency Gel = new(Values.Gel);
 
+    public static readonly ResellerTierResponseCurrency Uyu = new(Values.Uyu);
+
+    public static readonly ResellerTierResponseCurrency Crc = new(Values.Crc);
+
+    public static readonly ResellerTierResponseCurrency Gtq = new(Values.Gtq);
+
+    public static readonly ResellerTierResponseCurrency Bob = new(Values.Bob);
+
+    public static readonly ResellerTierResponseCurrency Pyg = new(Values.Pyg);
+
+    public static readonly ResellerTierResponseCurrency Mad = new(Values.Mad);
+
+    public static readonly ResellerTierResponseCurrency Jod = new(Values.Jod);
+
+    public static readonly ResellerTierResponseCurrency Bhd = new(Values.Bhd);
+
+    public static readonly ResellerTierResponseCurrency Omr = new(Values.Omr);
+
+    public static readonly ResellerTierResponseCurrency Zmw = new(Values.Zmw);
+
+    public static readonly ResellerTierResponseCurrency Mkd = new(Values.Mkd);
+
+    public static readonly ResellerTierResponseCurrency Npr = new(Values.Npr);
+
     public ResellerTierResponseCurrency(string value)
     {
         Value = value;
@@ -301,5 +325,29 @@ public readonly record struct ResellerTierResponseCurrency : IStringEnum
         public const string Pkr = "PKR";
 
         public const string Gel = "GEL";
+
+        public const string Uyu = "UYU";
+
+        public const string Crc = "CRC";
+
+        public const string Gtq = "GTQ";
+
+        public const string Bob = "BOB";
+
+        public const string Pyg = "PYG";
+
+        public const string Mad = "MAD";
+
+        public const string Jod = "JOD";
+
+        public const string Bhd = "BHD";
+
+        public const string Omr = "OMR";
+
+        public const string Zmw = "ZMW";
+
+        public const string Mkd = "MKD";
+
+        public const string Npr = "NPR";
     }
 }

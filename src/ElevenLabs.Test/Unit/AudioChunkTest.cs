@@ -21,7 +21,7 @@ public class AudioChunkTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"audio\":\"audio\",\"alignment\":{\"chars\":[\"chars\"],\"char_start_times_ms\":[10],\"char_durations_ms\":[2]},\"normalized_alignment\":{\"chars\":[\"chars\"],\"char_start_times_ms\":[10],\"char_durations_ms\":[7]}}";
+            "{\"audio\":\"audio\",\"alignment\":{\"chars\":[\"chars\"],\"char_start_times_ms\":[1],\"char_durations_ms\":[8]},\"normalized_alignment\":{\"chars\":[\"chars\"],\"char_start_times_ms\":[3],\"char_durations_ms\":[4]}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AudioChunk>(wire);
         var serialized = TestJson.Serialize(instance);

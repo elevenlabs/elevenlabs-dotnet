@@ -56,6 +56,9 @@ public record EndProcedureToolConfig : IJsonOnDeserialized
     [JsonPropertyName("procedures")]
     public Dictionary<string, EndProcedureToolConfigProcedures>? Procedures { get; set; }
 
+    [JsonPropertyName("completion_behavior")]
+    public EndProcedureCompletionBehavior? CompletionBehavior { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -95,6 +98,7 @@ public record EndProcedureToolConfig : IJsonOnDeserialized
         return true
             && ValueEquality.AreEqual(SystemToolType, other.SystemToolType)
             && ValueEquality.AreEqual(Procedures, other.Procedures)
+            && ValueEquality.AreEqual(CompletionBehavior, other.CompletionBehavior)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -106,6 +110,7 @@ public record EndProcedureToolConfig : IJsonOnDeserialized
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(SystemToolType);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Procedures);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(CompletionBehavior);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

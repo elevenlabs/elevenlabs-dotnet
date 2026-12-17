@@ -21,7 +21,7 @@ public class ConversationConfigWorkflowOverrideInputTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"text_only\":false,\"max_duration_seconds\":2,\"client_events\":[\"conversation_initiation_metadata\"],\"file_input\":{\"enabled\":false,\"max_files_in_memory\":5,\"max_files_per_conversation\":3},\"monitoring_enabled\":false,\"monitoring_events\":[\"conversation_initiation_metadata\"],\"dtmf_input_settings\":{\"dtmf_input_timeout\":2,\"hash_terminator\":true,\"redact_input\":false},\"background_sound\":{\"source_type\":\"preset\",\"source_id\":\"office2\",\"volume\":0.07,\"crossfade_loop\":true},\"source_attribution\":true}";
+            "{\"text_only\":false,\"max_duration_seconds\":6,\"client_events\":[\"conversation_initiation_metadata\"],\"file_input\":{\"enabled\":true,\"max_files_in_memory\":9,\"max_files_per_conversation\":6},\"monitoring_enabled\":true,\"monitoring_events\":[\"conversation_initiation_metadata\"],\"dtmf_input_settings\":{\"dtmf_input_timeout\":2,\"hash_terminator\":true,\"redact_input\":false},\"background_sound\":{\"source_type\":\"preset\",\"source_id\":\"office2\",\"volume\":7.51,\"crossfade_loop\":true},\"source_attribution\":true}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ConversationConfigWorkflowOverrideInput>(wire);

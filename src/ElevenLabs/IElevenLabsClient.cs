@@ -24,6 +24,7 @@ public partial interface IElevenLabsClient
     public IStudioClient Studio { get; }
     public ElevenLabs.IPronunciationDictionariesClient PronunciationDictionaries { get; }
     public IAudioNativeClient AudioNative { get; }
+    public ILipsyncClient Lipsync { get; }
     public ISpeechToTextClient SpeechToText { get; }
     public IModelsClient Models { get; }
     public IContentProvenanceClient ContentProvenance { get; }

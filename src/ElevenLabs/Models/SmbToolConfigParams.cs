@@ -514,15 +514,6 @@ public record SmbToolConfigParams
     }
 
     /// <summary>
-    /// Create an instance of SmbToolConfigParams with <see cref="SmbToolConfigParams.ListGroupSessions"/>.
-    /// </summary>
-    public SmbToolConfigParams(SmbToolConfigParams.ListGroupSessions value)
-    {
-        SmbToolType = "list_group_sessions";
-        Value = value.Value;
-    }
-
-    /// <summary>
     /// Create an instance of SmbToolConfigParams with <see cref="SmbToolConfigParams.ListHolidays"/>.
     /// </summary>
     public SmbToolConfigParams(SmbToolConfigParams.ListHolidays value)
@@ -1214,11 +1205,6 @@ public record SmbToolConfigParams
     /// Returns true if <see cref="SmbToolType"/> is "list_customer_facing_agents"
     /// </summary>
     public bool IsListCustomerFacingAgents => SmbToolType == "list_customer_facing_agents";
-
-    /// <summary>
-    /// Returns true if <see cref="SmbToolType"/> is "list_group_sessions"
-    /// </summary>
-    public bool IsListGroupSessions => SmbToolType == "list_group_sessions";
 
     /// <summary>
     /// Returns true if <see cref="SmbToolType"/> is "list_holidays"
@@ -2051,17 +2037,6 @@ public record SmbToolConfigParams
             );
 
     /// <summary>
-    /// Returns the value as a <see cref="global::ElevenLabs.ListGroupSessionsParams"/> if <see cref="SmbToolType"/> is 'list_group_sessions', otherwise throws an exception.
-    /// </summary>
-    /// <exception cref="Exception">Thrown when <see cref="SmbToolType"/> is not 'list_group_sessions'.</exception>
-    public global::ElevenLabs.ListGroupSessionsParams AsListGroupSessions() =>
-        IsListGroupSessions
-            ? (global::ElevenLabs.ListGroupSessionsParams)Value!
-            : throw new global::System.Exception(
-                "SmbToolConfigParams.SmbToolType is not 'list_group_sessions'"
-            );
-
-    /// <summary>
     /// Returns the value as a <see cref="global::ElevenLabs.ListHolidaysParams"/> if <see cref="SmbToolType"/> is 'list_holidays', otherwise throws an exception.
     /// </summary>
     /// <exception cref="Exception">Thrown when <see cref="SmbToolType"/> is not 'list_holidays'.</exception>
@@ -2621,7 +2596,6 @@ public record SmbToolConfigParams
         Func<global::ElevenLabs.ListClientInteractionsParams, T> onListClientInteractions,
         Func<global::ElevenLabs.ListClientsParams, T> onListClients,
         Func<global::ElevenLabs.ListCustomerFacingAgentsParams, T> onListCustomerFacingAgents,
-        Func<global::ElevenLabs.ListGroupSessionsParams, T> onListGroupSessions,
         Func<global::ElevenLabs.ListHolidaysParams, T> onListHolidays,
         Func<global::ElevenLabs.ListKnowledgeGapsParams, T> onListKnowledgeGaps,
         Func<global::ElevenLabs.ListLocationsParams, T> onListLocations,
@@ -2746,7 +2720,6 @@ public record SmbToolConfigParams
             "list_customer_facing_agents" => onListCustomerFacingAgents(
                 AsListCustomerFacingAgents()
             ),
-            "list_group_sessions" => onListGroupSessions(AsListGroupSessions()),
             "list_holidays" => onListHolidays(AsListHolidays()),
             "list_knowledge_gaps" => onListKnowledgeGaps(AsListKnowledgeGaps()),
             "list_locations" => onListLocations(AsListLocations()),
@@ -2860,7 +2833,6 @@ public record SmbToolConfigParams
         Action<global::ElevenLabs.ListClientInteractionsParams> onListClientInteractions,
         Action<global::ElevenLabs.ListClientsParams> onListClients,
         Action<global::ElevenLabs.ListCustomerFacingAgentsParams> onListCustomerFacingAgents,
-        Action<global::ElevenLabs.ListGroupSessionsParams> onListGroupSessions,
         Action<global::ElevenLabs.ListHolidaysParams> onListHolidays,
         Action<global::ElevenLabs.ListKnowledgeGapsParams> onListKnowledgeGaps,
         Action<global::ElevenLabs.ListLocationsParams> onListLocations,
@@ -3075,9 +3047,6 @@ public record SmbToolConfigParams
                 break;
             case "list_customer_facing_agents":
                 onListCustomerFacingAgents(AsListCustomerFacingAgents());
-                break;
-            case "list_group_sessions":
-                onListGroupSessions(AsListGroupSessions());
                 break;
             case "list_holidays":
                 onListHolidays(AsListHolidays());
@@ -4021,20 +3990,6 @@ public record SmbToolConfigParams
     }
 
     /// <summary>
-    /// Attempts to cast the value to a <see cref="global::ElevenLabs.ListGroupSessionsParams"/> and returns true if successful.
-    /// </summary>
-    public bool TryAsListGroupSessions(out global::ElevenLabs.ListGroupSessionsParams? value)
-    {
-        if (SmbToolType == "list_group_sessions")
-        {
-            value = (global::ElevenLabs.ListGroupSessionsParams)Value!;
-            return true;
-        }
-        value = null;
-        return false;
-    }
-
-    /// <summary>
     /// Attempts to cast the value to a <see cref="global::ElevenLabs.ListHolidaysParams"/> and returns true if successful.
     /// </summary>
     public bool TryAsListHolidays(out global::ElevenLabs.ListHolidaysParams? value)
@@ -4878,10 +4833,6 @@ public record SmbToolConfigParams
         SmbToolConfigParams.ListCustomerFacingAgents value
     ) => new(value);
 
-    public static implicit operator SmbToolConfigParams(
-        SmbToolConfigParams.ListGroupSessions value
-    ) => new(value);
-
     public static implicit operator SmbToolConfigParams(SmbToolConfigParams.ListHolidays value) =>
         new(value);
 
@@ -5363,11 +5314,6 @@ public record SmbToolConfigParams
                         ?? throw new JsonException(
                             "Failed to deserialize global::ElevenLabs.ListCustomerFacingAgentsParams"
                         ),
-                "list_group_sessions" =>
-                    json.Deserialize<global::ElevenLabs.ListGroupSessionsParams?>(options)
-                        ?? throw new JsonException(
-                            "Failed to deserialize global::ElevenLabs.ListGroupSessionsParams"
-                        ),
                 "list_holidays" => json.Deserialize<global::ElevenLabs.ListHolidaysParams?>(options)
                     ?? throw new JsonException(
                         "Failed to deserialize global::ElevenLabs.ListHolidaysParams"
@@ -5723,7 +5669,6 @@ public record SmbToolConfigParams
                         value.Value,
                         options
                     ),
-                    "list_group_sessions" => JsonSerializer.SerializeToNode(value.Value, options),
                     "list_holidays" => JsonSerializer.SerializeToNode(value.Value, options),
                     "list_knowledge_gaps" => JsonSerializer.SerializeToNode(value.Value, options),
                     "list_locations" => JsonSerializer.SerializeToNode(value.Value, options),
@@ -6930,26 +6875,6 @@ public record SmbToolConfigParams
 
         public static implicit operator SmbToolConfigParams.ListCustomerFacingAgents(
             global::ElevenLabs.ListCustomerFacingAgentsParams value
-        ) => new(value);
-    }
-
-    /// <summary>
-    /// Discriminated union type for list_group_sessions
-    /// </summary>
-    [Serializable]
-    public struct ListGroupSessions
-    {
-        public ListGroupSessions(global::ElevenLabs.ListGroupSessionsParams value)
-        {
-            Value = value;
-        }
-
-        internal global::ElevenLabs.ListGroupSessionsParams Value { get; set; }
-
-        public override string ToString() => Value.ToString() ?? "null";
-
-        public static implicit operator SmbToolConfigParams.ListGroupSessions(
-            global::ElevenLabs.ListGroupSessionsParams value
         ) => new(value);
     }
 

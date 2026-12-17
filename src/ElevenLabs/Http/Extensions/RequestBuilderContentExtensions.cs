@@ -33,6 +33,12 @@ internal static class RequestBuilderContentExtensions
         MediaTypeHeaderValue mediaType
     ) => content is null ? builder : builder.SetContentAsBinary(content, mediaType);
 
+    internal static RequestBuilder SetOptionalContentAsBinary(
+        this RequestBuilder builder,
+        global::System.IO.Stream? content,
+        MediaTypeHeaderValue mediaType
+    ) => content is null ? builder : builder.SetContentAsBinary(content, mediaType);
+
     internal static RequestBuilder SetOptionalUrlEncodedContent(
         this RequestBuilder builder,
         object? content,

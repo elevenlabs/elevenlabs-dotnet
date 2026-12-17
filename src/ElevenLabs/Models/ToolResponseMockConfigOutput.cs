@@ -43,6 +43,11 @@ using global::System.Text.Json.Serialization;
 
 namespace ElevenLabs;
 
+/// <summary>
+/// For the escalate system tool in a simulation, `is_error` picks the outcome
+/// (false: handed over, true: failed) and `mock_result` is ignored. An exact
+/// condition on `escalation_rule` limits the mock to that rule.
+/// </summary>
 [Serializable]
 public record ToolResponseMockConfigOutput : IJsonOnDeserialized
 {

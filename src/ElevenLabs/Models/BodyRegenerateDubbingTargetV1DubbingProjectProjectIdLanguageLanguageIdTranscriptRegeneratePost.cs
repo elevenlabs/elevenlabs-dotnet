@@ -51,6 +51,10 @@ public record BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLangua
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
+    /// <value>Segments to re-dub even though they have not been edited, for a fresh take. Billed like edited segments. Edited segments are re-dubbed either way.</value>
+    [JsonPropertyName("segment_ids")]
+    public IEnumerable<string>? SegmentIds { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -89,7 +93,9 @@ public record BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLangua
         // the cheap scalar comparisons short-circuit ahead of it matters for Distinct/HashSet over
         // large collections. Anchored on `true` so a model with no declared properties still emits
         // a valid expression.
-        return true && AdditionalProperties.Equals(other.AdditionalProperties);
+        return true
+            && ValueEquality.AreEqual(SegmentIds, other.SegmentIds)
+            && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
     /// <inheritdoc />
@@ -98,6 +104,7 @@ public record BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLangua
         unchecked
         {
             var hash = 17;
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(SegmentIds);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

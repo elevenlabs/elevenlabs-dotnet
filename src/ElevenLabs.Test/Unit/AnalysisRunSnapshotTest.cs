@@ -21,7 +21,7 @@ public class AnalysisRunSnapshotTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"price\":5.13,\"charge\":2,\"price_per_feature\":{\"key\":2.01},\"charge_per_feature\":{\"key\":7}}";
+            "{\"price\":9.52,\"charge\":10,\"price_per_feature\":{\"key\":7.51},\"charge_per_feature\":{\"key\":1}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AnalysisRunSnapshot>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -20,7 +20,7 @@ public class ConversationPingPingEventTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"event_id\":0,\"ping_ms\":7}";
+        const string wire = "{\"event_id\":6,\"ping_ms\":5}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ConversationPingPingEvent>(wire);
         var serialized = TestJson.Serialize(instance);

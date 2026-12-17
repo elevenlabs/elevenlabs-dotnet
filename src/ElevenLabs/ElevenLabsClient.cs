@@ -27,6 +27,7 @@ public partial class ElevenLabsClient : IElevenLabsClient
     public IStudioClient Studio { get; }
     public ElevenLabs.IPronunciationDictionariesClient PronunciationDictionaries { get; }
     public IAudioNativeClient AudioNative { get; }
+    public ILipsyncClient Lipsync { get; }
     public ISpeechToTextClient SpeechToText { get; }
     public IModelsClient Models { get; }
     public IContentProvenanceClient ContentProvenance { get; }
@@ -107,7 +108,7 @@ public partial class ElevenLabsClient : IElevenLabsClient
             defaultHeaders.Add(
                 new global::System.Collections.Generic.KeyValuePair<string, string?>(
                     "X-Fern-SDK-Version",
-                    "1.4.0"
+                    "1.5.0"
                 )
             );
         }
@@ -162,6 +163,7 @@ public partial class ElevenLabsClient : IElevenLabsClient
         Studio = new StudioClient(_httpClient);
         PronunciationDictionaries = new ElevenLabs.PronunciationDictionariesClient(_httpClient);
         AudioNative = new AudioNativeClient(_httpClient);
+        Lipsync = new LipsyncClient(_httpClient);
         SpeechToText = new SpeechToTextClient(_httpClient);
         Models = new ModelsClient(_httpClient);
         ContentProvenance = new ContentProvenanceClient(_httpClient);

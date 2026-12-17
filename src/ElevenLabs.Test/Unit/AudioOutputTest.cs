@@ -21,7 +21,7 @@ public class AudioOutputTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"audio\":\"audio\",\"is_final\":false,\"normalized_alignment\":{\"chars\":[\"chars\"],\"char_start_times_ms\":[6],\"char_durations_ms\":[4]},\"alignment\":{\"chars\":[\"chars\"],\"char_start_times_ms\":[10],\"char_durations_ms\":[6]}}";
+            "{\"audio\":\"audio\",\"is_final\":false,\"normalized_alignment\":{\"chars\":[\"chars\"],\"char_start_times_ms\":[5],\"char_durations_ms\":[8]},\"alignment\":{\"chars\":[\"chars\"],\"char_start_times_ms\":[4],\"char_durations_ms\":[0]}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AudioOutput>(wire);
         var serialized = TestJson.Serialize(instance);

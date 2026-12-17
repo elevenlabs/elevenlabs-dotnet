@@ -21,7 +21,7 @@ public class WorkspaceApiKeyResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"name\":\"name\",\"hint\":\"hint\",\"key_id\":\"key_id\",\"service_account_user_id\":\"service_account_user_id\",\"created_at_unix\":2,\"is_disabled\":false,\"permissions\":[\"text_to_speech\"],\"disable_reason\":\"trial_ended\",\"character_limit\":4,\"character_count\":5,\"hashed_xi_api_key\":\"hashed_xi_api_key\",\"allowed_ips\":[\"allowed_ips\"],\"third_party_disable_allowed\":true,\"platform_limits\":{\"credits\":{\"limit\":1,\"usage\":1},\"pvc\":{\"limit\":10},\"concurrency\":{\"limit\":10},\"dubbing_concurrency\":{\"limit\":10},\"music_concurrency\":{\"limit\":10}},\"expires_at_unix\":7}";
+            "{\"name\":\"name\",\"hint\":\"hint\",\"key_id\":\"key_id\",\"service_account_user_id\":\"service_account_user_id\",\"created_at_unix\":7,\"is_disabled\":true,\"permissions\":[\"text_to_speech\"],\"disable_reason\":\"trial_ended\",\"character_limit\":8,\"character_count\":1,\"hashed_xi_api_key\":\"hashed_xi_api_key\",\"allowed_ips\":[\"allowed_ips\"],\"third_party_disable_allowed\":false,\"platform_limits\":{\"credits\":{\"limit\":10,\"usage\":9},\"pvc\":{\"limit\":5},\"concurrency\":{\"limit\":5},\"dubbing_concurrency\":{\"limit\":5},\"music_concurrency\":{\"limit\":5}},\"expires_at_unix\":1}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.WorkspaceApiKeyResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -21,7 +21,7 @@ public class ResellerPeriodTierTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"tier_id\":\"tier_id\",\"tier_name\":\"tier_name\",\"credits\":5.52,\"channel_pools\":[{\"channels\":[\"phone\"],\"included_units\":7.54}]}";
+            "{\"tier_id\":\"tier_id\",\"tier_name\":\"tier_name\",\"credits\":6.39,\"channel_pools\":[{\"channels\":[\"phone\"],\"included_units\":2.64}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerPeriodTier>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -20,7 +20,7 @@ public class AgentMetadataResponseModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"created_at_unix_secs\":5,\"updated_at_unix_secs\":10}";
+        const string wire = "{\"created_at_unix_secs\":0,\"updated_at_unix_secs\":0}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AgentMetadataResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

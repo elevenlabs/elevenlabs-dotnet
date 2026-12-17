@@ -3,7 +3,7 @@ using NUnit.Framework;
 namespace ElevenLabs.Tests;
 
 /// <summary>
-/// Round-trip coverage for <c>global::ElevenLabs.ListGroupSessionsParams</c>.
+/// Round-trip coverage for <c>global::ElevenLabs.LipsyncOutputs</c>.
 /// </summary>
 /// <remarks>
 /// Asserts the wire document the model was built from comes back out of it unchanged — not merely
@@ -15,20 +15,20 @@ namespace ElevenLabs.Tests;
 /// compared an instance to itself.
 /// </remarks>
 [TestFixture]
-public class ListGroupSessionsParamsTest
+public class LipsyncOutputsTest
 {
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"smb_tool_type\":\"list_group_sessions\"}";
+        const string wire = "{\"synced_video\":\"synced_video\"}";
 
-        var instance = TestJson.Deserialize<global::ElevenLabs.ListGroupSessionsParams>(wire);
+        var instance = TestJson.Deserialize<global::ElevenLabs.LipsyncOutputs>(wire);
         var serialized = TestJson.Serialize(instance);
 
         JsonAssert.AreEquivalent(
             wire,
             serialized,
-            "global::ElevenLabs.ListGroupSessionsParams did not round-trip."
+            "global::ElevenLabs.LipsyncOutputs did not round-trip."
         );
     }
 }

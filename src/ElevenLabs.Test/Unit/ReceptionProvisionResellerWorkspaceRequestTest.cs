@@ -21,7 +21,7 @@ public class ReceptionProvisionResellerWorkspaceRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"business_name\":\"business_name\",\"vertical\":\"salon_barbershop\",\"business_country\":\"ullamco\",\"language\":\"eu al\",\"template_id\":\"template_id\",\"charge_customer\":true,\"subscription\":{\"tier_id\":\"tier_id\",\"billing_period\":\"monthly_period\"},\"phone_number\":\"phone_number\",\"members\":[{\"email\":\"sam@example.com\",\"role\":\"workspace_admin\"}],\"complete_onboarding\":false,\"metadata\":{\"key\":\"metadata\"},\"idempotency_key\":\"idempotency_key\"}";
+            "{\"business_name\":\"business_name\",\"vertical\":\"salon_barbershop\",\"business_country\":\"ullamco commo\",\"language\":\"ex nostrud occa\",\"template_id\":\"template_id\",\"charge_customer\":true,\"subscription\":{\"tier_id\":\"tier_id\",\"billing_period\":\"monthly_period\"},\"phone_number\":\"phone_number\",\"members\":[{\"email\":\"sam@example.com\",\"role\":\"workspace_admin\"}],\"complete_onboarding\":true,\"metadata\":{\"key\":\"metadata\"},\"idempotency_key\":\"idempotency_key\"}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Reception.ReceptionProvisionResellerWorkspaceRequest>(

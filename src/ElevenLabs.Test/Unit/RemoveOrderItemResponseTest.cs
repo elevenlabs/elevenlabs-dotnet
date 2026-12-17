@@ -20,7 +20,7 @@ public class RemoveOrderItemResponseTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"success\":true}";
+        const string wire = "{\"success\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.RemoveOrderItemResponse>(wire);
         var serialized = TestJson.Serialize(instance);

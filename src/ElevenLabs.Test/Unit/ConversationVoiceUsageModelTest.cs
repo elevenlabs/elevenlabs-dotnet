@@ -20,7 +20,7 @@ public class ConversationVoiceUsageModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"voice_id\":\"voice_id\",\"audio_output_seconds\":7.65}";
+        const string wire = "{\"voice_id\":\"voice_id\",\"audio_output_seconds\":2.68}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ConversationVoiceUsageModel>(wire);
         var serialized = TestJson.Serialize(instance);

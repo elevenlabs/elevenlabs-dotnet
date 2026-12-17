@@ -156,6 +156,8 @@ public readonly record struct Llm : IStringEnum
 
     public static readonly Llm DeepseekV41Flash1214 = new(Values.DeepseekV41Flash1214);
 
+    public static readonly Llm Qwen435Ba3B = new(Values.Qwen435Ba3B);
+
     public static readonly Llm Nemotron35SuperVlNvfp4 = new(Values.Nemotron35SuperVlNvfp4);
 
     public static readonly Llm Gemini25FlashPreview092025 = new(Values.Gemini25FlashPreview092025);
@@ -481,6 +483,8 @@ public readonly record struct Llm : IStringEnum
         public const string DeepseekV41Flash = "deepseek-v41-flash";
 
         public const string DeepseekV41Flash1214 = "deepseek-v41-flash-1214";
+
+        public const string Qwen435Ba3B = "qwen4-35b-a3b";
 
         public const string Nemotron35SuperVlNvfp4 = "nemotron-35-super-vl-nvfp4";
 

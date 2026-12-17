@@ -21,7 +21,7 @@ public class KeytermsUpdateRejectedTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"keyterms_update_rejected\",\"channel_index\":8,\"reason\":\"too_many_terms\",\"detail\":\"detail\"}";
+            "{\"message_type\":\"keyterms_update_rejected\",\"channel_index\":0,\"reason\":\"too_many_terms\",\"detail\":\"detail\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.KeytermsUpdateRejected>(wire);
         var serialized = TestJson.Serialize(instance);

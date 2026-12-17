@@ -47,6 +47,17 @@ public record ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPos
     }
 
     /// <summary>
+    /// Create an instance of ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPost with <see cref="ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPost.Oauth2PasswordGrant"/>.
+    /// </summary>
+    public ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPost(
+        ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPost.Oauth2PasswordGrant value
+    )
+    {
+        AuthType = "oauth2_password_grant";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Create an instance of ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPost with <see cref="ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPost.BasicAuth"/>.
     /// </summary>
     public ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPost(
@@ -189,6 +200,11 @@ public record ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPos
     public bool IsRefreshTokenAuth => AuthType == "refresh_token_auth";
 
     /// <summary>
+    /// Returns true if <see cref="AuthType"/> is "oauth2_password_grant"
+    /// </summary>
+    public bool IsOauth2PasswordGrant => AuthType == "oauth2_password_grant";
+
+    /// <summary>
     /// Returns true if <see cref="AuthType"/> is "basic_auth"
     /// </summary>
     public bool IsBasicAuth => AuthType == "basic_auth";
@@ -263,6 +279,17 @@ public record ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPos
             ? (global::ElevenLabs.RefreshTokenAuthResponse)Value!
             : throw new global::System.Exception(
                 "ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPost.AuthType is not 'refresh_token_auth'"
+            );
+
+    /// <summary>
+    /// Returns the value as a <see cref="global::ElevenLabs.OAuth2PasswordGrantResponse"/> if <see cref="AuthType"/> is 'oauth2_password_grant', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="AuthType"/> is not 'oauth2_password_grant'.</exception>
+    public global::ElevenLabs.OAuth2PasswordGrantResponse AsOauth2PasswordGrant() =>
+        IsOauth2PasswordGrant
+            ? (global::ElevenLabs.OAuth2PasswordGrantResponse)Value!
+            : throw new global::System.Exception(
+                "ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPost.AuthType is not 'oauth2_password_grant'"
             );
 
     /// <summary>
@@ -389,6 +416,7 @@ public record ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPos
     public T Match<T>(
         Func<global::ElevenLabs.OAuth2ClientCredsResponse, T> onOauth2ClientCredentials,
         Func<global::ElevenLabs.RefreshTokenAuthResponse, T> onRefreshTokenAuth,
+        Func<global::ElevenLabs.OAuth2PasswordGrantResponse, T> onOauth2PasswordGrant,
         Func<global::ElevenLabs.BasicAuthResponse, T> onBasicAuth,
         Func<global::ElevenLabs.BearerAuthResponse, T> onBearerAuth,
         Func<global::ElevenLabs.OAuth2JwtResponse, T> onOauth2Jwt,
@@ -413,6 +441,7 @@ public record ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPos
         {
             "oauth2_client_credentials" => onOauth2ClientCredentials(AsOauth2ClientCredentials()),
             "refresh_token_auth" => onRefreshTokenAuth(AsRefreshTokenAuth()),
+            "oauth2_password_grant" => onOauth2PasswordGrant(AsOauth2PasswordGrant()),
             "basic_auth" => onBasicAuth(AsBasicAuth()),
             "bearer_auth" => onBearerAuth(AsBearerAuth()),
             "oauth2_jwt" => onOauth2Jwt(AsOauth2Jwt()),
@@ -435,6 +464,7 @@ public record ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPos
     public void Visit(
         Action<global::ElevenLabs.OAuth2ClientCredsResponse> onOauth2ClientCredentials,
         Action<global::ElevenLabs.RefreshTokenAuthResponse> onRefreshTokenAuth,
+        Action<global::ElevenLabs.OAuth2PasswordGrantResponse> onOauth2PasswordGrant,
         Action<global::ElevenLabs.BasicAuthResponse> onBasicAuth,
         Action<global::ElevenLabs.BearerAuthResponse> onBearerAuth,
         Action<global::ElevenLabs.OAuth2JwtResponse> onOauth2Jwt,
@@ -456,6 +486,9 @@ public record ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPos
                 break;
             case "refresh_token_auth":
                 onRefreshTokenAuth(AsRefreshTokenAuth());
+                break;
+            case "oauth2_password_grant":
+                onOauth2PasswordGrant(AsOauth2PasswordGrant());
                 break;
             case "basic_auth":
                 onBasicAuth(AsBasicAuth());
@@ -520,6 +553,20 @@ public record ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPos
         if (AuthType == "refresh_token_auth")
         {
             value = (global::ElevenLabs.RefreshTokenAuthResponse)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="global::ElevenLabs.OAuth2PasswordGrantResponse"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsOauth2PasswordGrant(out global::ElevenLabs.OAuth2PasswordGrantResponse? value)
+    {
+        if (AuthType == "oauth2_password_grant")
+        {
+            value = (global::ElevenLabs.OAuth2PasswordGrantResponse)Value!;
             return true;
         }
         value = null;
@@ -695,6 +742,10 @@ public record ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPos
     ) => new(value);
 
     public static implicit operator ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPost(
+        ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPost.Oauth2PasswordGrant value
+    ) => new(value);
+
+    public static implicit operator ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPost(
         ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPost.BasicAuth value
     ) => new(value);
 
@@ -786,6 +837,11 @@ public record ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPos
                         ?? throw new JsonException(
                             "Failed to deserialize global::ElevenLabs.RefreshTokenAuthResponse"
                         ),
+                "oauth2_password_grant" =>
+                    json.Deserialize<global::ElevenLabs.OAuth2PasswordGrantResponse?>(options)
+                        ?? throw new JsonException(
+                            "Failed to deserialize global::ElevenLabs.OAuth2PasswordGrantResponse"
+                        ),
                 "basic_auth" => json.Deserialize<global::ElevenLabs.BasicAuthResponse?>(options)
                     ?? throw new JsonException(
                         "Failed to deserialize global::ElevenLabs.BasicAuthResponse"
@@ -865,6 +921,7 @@ public record ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPos
                         options
                     ),
                     "refresh_token_auth" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "oauth2_password_grant" => JsonSerializer.SerializeToNode(value.Value, options),
                     "basic_auth" => JsonSerializer.SerializeToNode(value.Value, options),
                     "bearer_auth" => JsonSerializer.SerializeToNode(value.Value, options),
                     "oauth2_jwt" => JsonSerializer.SerializeToNode(value.Value, options),
@@ -950,6 +1007,26 @@ public record ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPos
 
         public static implicit operator ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPost.RefreshTokenAuth(
             global::ElevenLabs.RefreshTokenAuthResponse value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for oauth2_password_grant
+    /// </summary>
+    [Serializable]
+    public struct Oauth2PasswordGrant
+    {
+        public Oauth2PasswordGrant(global::ElevenLabs.OAuth2PasswordGrantResponse value)
+        {
+            Value = value;
+        }
+
+        internal global::ElevenLabs.OAuth2PasswordGrantResponse Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPost.Oauth2PasswordGrant(
+            global::ElevenLabs.OAuth2PasswordGrantResponse value
         ) => new(value);
     }
 

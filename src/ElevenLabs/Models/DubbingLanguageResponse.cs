@@ -70,7 +70,7 @@ public record DubbingLanguageResponse : IJsonOnDeserialized
     [JsonPropertyName("model_id")]
     public string? ModelId { get; set; }
 
-    /// <value>Voice settings applied to every speaker in this language, or null if the defaults apply.</value>
+    /// <value>Voice settings applied to every speaker in this language. Null on V1 models when none were set, where the strength is chosen per language pair.</value>
     [JsonPropertyName("voice_settings")]
     public DubbingVoiceSettings? VoiceSettings { get; set; }
 

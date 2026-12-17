@@ -94,6 +94,10 @@ public record ApiIntegrationWebhookToolConfigInput : IJsonOnDeserialized
     [JsonPropertyName("tool_error_handling_mode")]
     public ToolErrorHandlingMode? ToolErrorHandlingMode { get; set; }
 
+    /// <value>How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.</value>
+    [JsonPropertyName("large_result_handling")]
+    public LargeResultHandling? LargeResultHandling { get; set; }
+
     [JsonPropertyName("dynamic_variables")]
     public DynamicVariablesConfig? DynamicVariables { get; set; }
 
@@ -163,6 +167,7 @@ public record ApiIntegrationWebhookToolConfigInput : IJsonOnDeserialized
             && ValueEquality.AreEqual(ToolCallSound, other.ToolCallSound)
             && ValueEquality.AreEqual(ToolCallSoundBehavior, other.ToolCallSoundBehavior)
             && ValueEquality.AreEqual(ToolErrorHandlingMode, other.ToolErrorHandlingMode)
+            && ValueEquality.AreEqual(LargeResultHandling, other.LargeResultHandling)
             && ValueEquality.AreEqual(DynamicVariables, other.DynamicVariables)
             && ValueEquality.AreEqual(ExecutionMode, other.ExecutionMode)
             && ValueEquality.AreEqual(ToolVersion, other.ToolVersion)
@@ -190,6 +195,7 @@ public record ApiIntegrationWebhookToolConfigInput : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ToolCallSound);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ToolCallSoundBehavior);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ToolErrorHandlingMode);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LargeResultHandling);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(DynamicVariables);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ExecutionMode);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ToolVersion);

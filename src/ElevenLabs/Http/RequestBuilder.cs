@@ -188,6 +188,19 @@ public class RequestBuilder
     }
 
     /// <summary>
+    /// Sets the content of the request as a Binary stream.
+    /// </summary>
+    public RequestBuilder SetContentAsBinary(
+        global::System.IO.Stream content,
+        MediaTypeHeaderValue mediaType
+    )
+    {
+        _content = new StreamContent(content);
+        _content.Headers.ContentType = mediaType;
+        return this;
+    }
+
+    /// <summary>
     /// Sets the content of the request as application/x-www-form-urlencoded.
     /// </summary>
     public RequestBuilder SetUrlEncodedContent(

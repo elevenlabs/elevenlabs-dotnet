@@ -50,7 +50,7 @@ public record VoiceRemixRequestModel : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
-    /// <value>Description of the changes to make to the voice.</value>
+    /// <value>The change to make to the voice, such as 'Make this sound older.'</value>
     [JsonPropertyName("voice_description")]
     public required string VoiceDescription { get; set; }
 
@@ -62,7 +62,7 @@ public record VoiceRemixRequestModel : IJsonOnDeserialized
     [JsonPropertyName("auto_generate_text")]
     public bool? AutoGenerateText { get; set; }
 
-    /// <value>Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.</value>
+    /// <value>Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.</value>
     [JsonPropertyName("loudness")]
     public double? Loudness { get; set; }
 
@@ -70,7 +70,7 @@ public record VoiceRemixRequestModel : IJsonOnDeserialized
     [JsonPropertyName("seed")]
     public int? Seed { get; set; }
 
-    /// <value>Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.</value>
+    /// <value>Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.</value>
     [JsonPropertyName("guidance_scale")]
     public double? GuidanceScale { get; set; }
 
@@ -86,7 +86,7 @@ public record VoiceRemixRequestModel : IJsonOnDeserialized
     [JsonPropertyName("remixing_session_iteration_id")]
     public string? RemixingSessionIterationId { get; set; }
 
-    /// <value>Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.</value>
+    /// <value>How strongly the prompt edits the voice, from 0 (subtle) to 1 (full edit). Higher values follow the prompt more closely but can sound less like the original voice. Defaults to 0.6 with eleven_ttv_v4.</value>
     [JsonPropertyName("prompt_strength")]
     public double? PromptStrength { get; set; }
 

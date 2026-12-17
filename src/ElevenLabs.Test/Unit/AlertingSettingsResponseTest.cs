@@ -21,7 +21,7 @@ public class AlertingSettingsResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"monitor_configs\":{\"key\":{\"enabled\":false,\"threshold\":0.59,\"relative_increase_threshold\":4.34,\"min_failure_count\":4,\"min_history_bucket_count\":10,\"min_sample_count\":8,\"suspect_trigger_threshold\":10,\"auto_resolve_after_inactive_minutes\":5}},\"auto_resolve_after_inactive_minutes\":6,\"environments\":[\"environments\"],\"notifiers\":[{\"type\":\"webhook\",\"webhook_id\":\"webhook_id\"}]}";
+            "{\"monitor_configs\":{\"key\":{\"enabled\":false,\"threshold\":0.77,\"relative_increase_threshold\":6.51,\"min_failure_count\":5,\"min_history_bucket_count\":9,\"min_sample_count\":10,\"suspect_trigger_threshold\":4,\"auto_resolve_after_inactive_minutes\":7}},\"auto_resolve_after_inactive_minutes\":6,\"environments\":[\"environments\"],\"notifiers\":[{\"type\":\"webhook\",\"webhook_id\":\"webhook_id\"}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AlertingSettingsResponse>(wire);
         var serialized = TestJson.Serialize(instance);

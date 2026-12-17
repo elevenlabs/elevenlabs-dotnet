@@ -20,7 +20,7 @@ public class AutoRebaseAttemptTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"outcome\":\"succeeded\",\"attempted_at\":10}";
+        const string wire = "{\"outcome\":\"succeeded\",\"attempted_at\":8}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AutoRebaseAttempt>(wire);
         var serialized = TestJson.Serialize(instance);

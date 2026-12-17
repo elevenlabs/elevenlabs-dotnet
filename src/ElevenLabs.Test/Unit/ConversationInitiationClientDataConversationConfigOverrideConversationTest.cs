@@ -20,7 +20,7 @@ public class ConversationInitiationClientDataConversationConfigOverrideConversat
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"text_only\":true,\"max_duration_seconds\":10}";
+        const string wire = "{\"text_only\":true,\"max_duration_seconds\":0}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ConversationInitiationClientDataConversationConfigOverrideConversation>(
