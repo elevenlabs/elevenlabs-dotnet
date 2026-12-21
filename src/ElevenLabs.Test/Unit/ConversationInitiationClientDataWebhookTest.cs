@@ -20,7 +20,7 @@ public class ConversationInitiationClientDataWebhookTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"url\":\"url\",\"request_headers\":{\"key\":\"consequat v\"}}";
+        const string wire = "{\"url\":\"url\",\"request_headers\":{\"key\":\"voluptate ut\"}}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ConversationInitiationClientDataWebhook>(wire);

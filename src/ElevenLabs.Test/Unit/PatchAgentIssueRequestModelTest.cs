@@ -21,7 +21,7 @@ public class PatchAgentIssueRequestModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"title\":\"title\",\"qa_comment\":\"qa_comment\",\"status\":\"open\",\"assignee_user_id\":\"assignee_user_id\",\"priority\":\"low\"}";
+            "{\"title\":\"title\",\"qa_comment\":\"qa_comment\",\"status\":\"open\",\"assignee_user_id\":\"assignee_user_id\",\"priority\":\"low\",\"labels\":[\"labels\"]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PatchAgentIssueRequestModel>(wire);
         var serialized = TestJson.Serialize(instance);

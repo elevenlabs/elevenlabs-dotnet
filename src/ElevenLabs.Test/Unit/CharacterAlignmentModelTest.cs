@@ -21,7 +21,7 @@ public class CharacterAlignmentModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"characters\":[\"characters\"],\"character_start_times_seconds\":[8.39],\"character_end_times_seconds\":[9.93]}";
+            "{\"characters\":[\"characters\"],\"character_start_times_seconds\":[1.4],\"character_end_times_seconds\":[0.47]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.CharacterAlignmentModel>(wire);
         var serialized = TestJson.Serialize(instance);

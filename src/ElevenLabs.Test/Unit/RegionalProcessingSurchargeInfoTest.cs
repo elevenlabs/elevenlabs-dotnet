@@ -20,7 +20,7 @@ public class RegionalProcessingSurchargeInfoTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"multiplier\":1.83}";
+        const string wire = "{\"multiplier\":1.77}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.RegionalProcessingSurchargeInfo>(
             wire

@@ -21,7 +21,7 @@ public class AgentResponseMetadataStreamedEventTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"agent_response_metadata_event\":{\"metadata\":{\"key\":{}},\"event_id\":7},\"type\":\"agent_response_metadata\"}";
+            "{\"agent_response_metadata_event\":{\"metadata\":{\"key\":{}},\"event_id\":4},\"type\":\"agent_response_metadata\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AgentResponseMetadataStreamedEvent>(
             wire

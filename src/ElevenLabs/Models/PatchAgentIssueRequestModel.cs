@@ -70,6 +70,10 @@ public record PatchAgentIssueRequestModel : IJsonOnDeserialized
     [JsonPropertyName("priority")]
     public AgentIssuePriority? Priority { get; set; }
 
+    /// <value>If provided, replaces the agent issue's labels with this list. Pass an empty list to remove them all. Omit to leave unchanged. Each label is trimmed and must be 1 to 50 characters; duplicates are dropped.</value>
+    [JsonPropertyName("labels")]
+    public IEnumerable<string>? Labels { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -112,6 +116,7 @@ public record PatchAgentIssueRequestModel : IJsonOnDeserialized
             && ValueEquality.AreEqual(Status, other.Status)
             && ValueEquality.AreEqual(AssigneeUserId, other.AssigneeUserId)
             && ValueEquality.AreEqual(Priority, other.Priority)
+            && ValueEquality.AreEqual(Labels, other.Labels)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -126,6 +131,7 @@ public record PatchAgentIssueRequestModel : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Status);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(AssigneeUserId);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Priority);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Labels);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

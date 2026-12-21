@@ -21,7 +21,7 @@ public class AttentionPageResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"attention\":[{\"attention_id\":\"attention_id\",\"campaign_id\":\"campaign_id\",\"reason\":\"reason\",\"detail\":\"detail\",\"status\":\"open\",\"retryable\":false,\"resolution\":\"resolution\",\"created_at_unix\":4,\"updated_at_unix\":8}],\"next_cursor\":\"next_cursor\",\"has_more\":true}";
+            "{\"attention\":[{\"attention_id\":\"attention_id\",\"campaign_id\":\"campaign_id\",\"reason\":\"reason\",\"detail\":\"detail\",\"status\":\"open\",\"retryable\":false,\"resolution\":\"resolution\",\"created_at_unix\":2,\"updated_at_unix\":8}],\"next_cursor\":\"next_cursor\",\"has_more\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AttentionPageResponse>(wire);
         var serialized = TestJson.Serialize(instance);

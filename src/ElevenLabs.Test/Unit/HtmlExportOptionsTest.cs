@@ -21,7 +21,7 @@ public class HtmlExportOptionsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"include_speakers\":true,\"include_timestamps\":true,\"format\":\"html\",\"segment_on_silence_longer_than_s\":7.43,\"max_segment_duration_s\":8.86,\"max_segment_chars\":1}";
+            "{\"include_speakers\":true,\"include_timestamps\":true,\"format\":\"html\",\"segment_on_silence_longer_than_s\":0.8,\"max_segment_duration_s\":4.16,\"max_segment_chars\":10}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.HtmlExportOptions>(wire);
         var serialized = TestJson.Serialize(instance);

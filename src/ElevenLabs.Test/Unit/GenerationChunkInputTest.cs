@@ -21,7 +21,7 @@ public class GenerationChunkInputTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"text\":\"text\",\"duration_ms\":40724,\"positive_styles\":[\"positive_styles\"],\"negative_styles\":[\"negative_styles\"],\"context_adherence\":\"low\",\"conditioning_ref\":{\"song_id\":\"song_id\",\"range\":{\"start_ms\":10,\"end_ms\":1}},\"condition_strength\":\"low\"}";
+            "{\"text\":\"text\",\"duration_ms\":29209,\"positive_styles\":[\"positive_styles\"],\"negative_styles\":[\"negative_styles\"],\"context_adherence\":\"low\",\"conditioning_ref\":{\"song_id\":\"song_id\",\"range\":{\"start_ms\":2,\"end_ms\":9}},\"condition_strength\":\"low\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.GenerationChunkInput>(wire);
         var serialized = TestJson.Serialize(instance);

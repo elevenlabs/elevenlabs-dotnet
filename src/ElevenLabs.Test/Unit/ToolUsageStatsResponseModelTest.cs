@@ -20,7 +20,7 @@ public class ToolUsageStatsResponseModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"total_calls\":0,\"avg_latency_secs\":7.72}";
+        const string wire = "{\"total_calls\":10,\"avg_latency_secs\":0.26}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ToolUsageStatsResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

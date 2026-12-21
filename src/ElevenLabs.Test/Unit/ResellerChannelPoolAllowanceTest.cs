@@ -20,7 +20,7 @@ public class ResellerChannelPoolAllowanceTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"channels\":[\"phone\"],\"included_units\":2.64}";
+        const string wire = "{\"channels\":[\"phone\"],\"included_units\":2}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerChannelPoolAllowance>(wire);
         var serialized = TestJson.Serialize(instance);

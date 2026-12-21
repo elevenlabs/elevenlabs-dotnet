@@ -21,7 +21,7 @@ public class ProjectSnapshotsResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"snapshots\":[{\"project_snapshot_id\":\"project_snapshot_id\",\"project_id\":\"project_id\",\"created_at_unix\":6,\"name\":\"name\",\"audio_upload\":{\"key\":{}},\"zip_upload\":{\"key\":{}}}]}";
+            "{\"snapshots\":[{\"project_snapshot_id\":\"project_snapshot_id\",\"project_id\":\"project_id\",\"created_at_unix\":9,\"name\":\"name\",\"audio_upload\":{\"key\":{}},\"zip_upload\":{\"key\":{}}}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ProjectSnapshotsResponse>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -21,7 +21,7 @@ public class ReceptionLocationResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"name\":\"id ad p\",\"address\":\"sed cillum ut\",\"notes\":\"ullamco\",\"operating_hours\":{\"hours\":{\"key\":[{\"start_hour\":9,\"start_minute\":4,\"end_hour\":17,\"end_minute\":30}]},\"timezone\":\"timezone\"},\"customer_facing_name\":\"irure occ\",\"max_concurrent_appointments\":3,\"id\":\"location_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"deactivated_at_unix\":4,\"deactivation_reason\":\"tier_downgrade\"}";
+            "{\"name\":\"incididunt pari\",\"address\":\"in es\",\"notes\":\"sed cu\",\"operating_hours\":{\"hours\":{\"key\":[{\"start_hour\":9,\"start_minute\":4,\"end_hour\":17,\"end_minute\":30}]},\"timezone\":\"timezone\"},\"customer_facing_name\":\"dolore aliqua l\",\"max_concurrent_appointments\":3,\"id\":\"location_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"deactivated_at_unix\":5,\"deactivation_reason\":\"tier_downgrade\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ReceptionLocationResponse>(wire);
         var serialized = TestJson.Serialize(instance);

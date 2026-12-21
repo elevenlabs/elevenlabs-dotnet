@@ -120,21 +120,21 @@ public partial interface IRealtimeClient
     );
 
     /// <summary>List the realtime conversation groups the current user can view.</summary>
-    WithRawResponseTask<RealtimeConversationGroupsResponseModel> ListConversationGroupsAsync(
+    WithRawResponseTask<ConversationGroupsResponseModel> ListConversationGroupsAsync(
         ListConversationGroupsRealtimeRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );
 
     /// <summary>Create a realtime conversation group owned by the current user.</summary>
-    WithRawResponseTask<RealtimeConversationGroupResponseModel> CreateConversationGroupAsync(
+    WithRawResponseTask<ConversationGroupResponseModel> CreateConversationGroupAsync(
         CreateConversationGroupRealtimeRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );
 
     /// <summary>Get a realtime conversation group by id.</summary>
-    WithRawResponseTask<RealtimeConversationGroupResponseModel> GetConversationGroupAsync(
+    WithRawResponseTask<ConversationGroupResponseModel> GetConversationGroupAsync(
         string conversationGroupId,
         GetConversationGroupRealtimeRequest request,
         RequestOptions? options = null,
@@ -142,7 +142,7 @@ public partial interface IRealtimeClient
     );
 
     /// <summary>Rename or re-describe a realtime conversation group.</summary>
-    WithRawResponseTask<RealtimeConversationGroupResponseModel> UpdateConversationGroupAsync(
+    WithRawResponseTask<ConversationGroupResponseModel> UpdateConversationGroupAsync(
         string conversationGroupId,
         UpdateConversationGroupRealtimeRequest request,
         RequestOptions? options = null,

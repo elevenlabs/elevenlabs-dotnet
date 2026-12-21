@@ -21,7 +21,7 @@ public class LipsyncResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"lipsync_id\":\"lipsync_id\",\"status\":\"preparing\",\"model_id\":\"model_id\",\"reference\":\"reference\",\"duration_s\":9.8,\"outputs\":{\"synced_video\":\"synced_video\"},\"error\":{\"code\":\"code\",\"message\":\"message\",\"retryable\":true},\"created_at\":\"2023-05-03T18:50:58.303Z\",\"completed_at\":\"2023-07-20T21:03:51.582Z\",\"expires_at\":\"2023-07-20T21:03:51.582Z\"}";
+            "{\"lipsync_id\":\"lipsync_id\",\"status\":\"preparing\",\"model_id\":\"model_id\",\"reference\":\"reference\",\"duration_s\":0.51,\"outputs\":{\"synced_video\":\"synced_video\"},\"error\":{\"code\":\"code\",\"message\":\"message\",\"retryable\":true},\"created_at\":\"2023-05-03T18:50:58.303Z\",\"completed_at\":\"2023-07-20T21:03:51.582Z\",\"expires_at\":\"2023-07-20T21:03:51.582Z\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.LipsyncResponse>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -20,7 +20,7 @@ public class ElevenFlashV25VoiceSettingsTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"stability\":0.99,\"similarity_boost\":0.95,\"speed\":1.19}";
+        const string wire = "{\"stability\":0.57,\"similarity_boost\":0.12,\"speed\":0.8}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ElevenFlashV25VoiceSettings>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -91,7 +91,8 @@ public record UpdateAuthConnectionsRequest
         UpdateOAuth2ClientCredsRequest,
         UpdateBasicAuthRequest,
         UpdateBearerAuthRequest,
-        UpdateOAuth2JwtRequest
+        UpdateOAuth2JwtRequest,
+        UpdateMtlsAuthRequest
     > Body { get; set; }
 
     /// <inheritdoc />

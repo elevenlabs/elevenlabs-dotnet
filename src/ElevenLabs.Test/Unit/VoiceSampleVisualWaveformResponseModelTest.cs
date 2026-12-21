@@ -20,7 +20,7 @@ public class VoiceSampleVisualWaveformResponseModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"sample_id\":\"sample_id\",\"visual_waveform\":[7.79]}";
+        const string wire = "{\"sample_id\":\"sample_id\",\"visual_waveform\":[6.73]}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.VoiceSampleVisualWaveformResponseModel>(wire);

@@ -52,7 +52,7 @@ public record LlmLiteralJsonSchemaProperty : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     [JsonPropertyName("type")]
-    public required OneOf<Type12, IEnumerable<string>> Type { get; set; }
+    public required OneOf<Type13, IEnumerable<string>> Type { get; set; }
 
     [JsonPropertyName("description")]
     public required string Description { get; set; }

@@ -59,11 +59,13 @@ public partial class ReceptionistsClient
     {
         _service = new ReceptionistsService(httpClient);
         Rules = new ElevenLabs.Reception.Receptionists.RulesClient(httpClient);
+        Conversations = new ElevenLabs.Reception.Receptionists.ConversationsClient(httpClient);
         Procedures = new ElevenLabs.Reception.Receptionists.ProceduresClient(httpClient);
         TransferRules = new TransferRulesClient(httpClient);
     }
 
     public ElevenLabs.Reception.Receptionists.IRulesClient Rules { get; }
+    public ElevenLabs.Reception.Receptionists.IConversationsClient Conversations { get; }
     public ElevenLabs.Reception.Receptionists.IProceduresClient Procedures { get; }
     public ITransferRulesClient TransferRules { get; }
 

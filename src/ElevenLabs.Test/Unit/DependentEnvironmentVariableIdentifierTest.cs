@@ -3,7 +3,7 @@ using NUnit.Framework;
 namespace ElevenLabs.Tests;
 
 /// <summary>
-/// Round-trip coverage for <c>global::ElevenLabs.RealtimeConversationGroupsResponseModel</c>.
+/// Round-trip coverage for <c>global::ElevenLabs.DependentEnvironmentVariableIdentifier</c>.
 /// </summary>
 /// <remarks>
 /// Asserts the wire document the model was built from comes back out of it unchanged — not merely
@@ -15,22 +15,21 @@ namespace ElevenLabs.Tests;
 /// compared an instance to itself.
 /// </remarks>
 [TestFixture]
-public class RealtimeConversationGroupsResponseModelTest
+public class DependentEnvironmentVariableIdentifierTest
 {
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire =
-            "{\"conversation_groups\":[{\"id\":\"id\",\"title\":\"title\",\"description\":\"description\",\"access_info\":{\"is_creator\":false,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"},\"sharing\":{\"people_count\":8,\"shared_with_everyone\":false,\"everyone_role\":\"admin\"},\"created_at_unix_secs\":8}],\"next_cursor\":\"next_cursor\",\"has_more\":true}";
+        const string wire = "{\"id\":\"id\",\"label\":\"label\"}";
 
         var instance =
-            TestJson.Deserialize<global::ElevenLabs.RealtimeConversationGroupsResponseModel>(wire);
+            TestJson.Deserialize<global::ElevenLabs.DependentEnvironmentVariableIdentifier>(wire);
         var serialized = TestJson.Serialize(instance);
 
         JsonAssert.AreEquivalent(
             wire,
             serialized,
-            "global::ElevenLabs.RealtimeConversationGroupsResponseModel did not round-trip."
+            "global::ElevenLabs.DependentEnvironmentVariableIdentifier did not round-trip."
         );
     }
 }

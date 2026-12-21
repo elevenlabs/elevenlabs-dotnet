@@ -21,7 +21,7 @@ public class AgentConfigOverrideConfigTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"first_message\":true,\"language\":true,\"max_conversation_duration_message\":true,\"prompt\":{\"prompt\":false,\"llm\":false,\"reasoning_effort\":false,\"tool_ids\":false,\"tool_ids_strict\":true,\"native_mcp_server_ids\":false,\"knowledge_base\":true}}";
+            "{\"first_message\":true,\"language\":true,\"max_conversation_duration_message\":false,\"prompt\":{\"prompt\":false,\"llm\":false,\"reasoning_effort\":false,\"tool_ids\":true,\"tool_ids_strict\":false,\"native_mcp_server_ids\":true,\"knowledge_base\":true}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AgentConfigOverrideConfig>(wire);
         var serialized = TestJson.Serialize(instance);

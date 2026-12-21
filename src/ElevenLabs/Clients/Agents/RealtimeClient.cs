@@ -166,12 +166,12 @@ public partial class RealtimeClient
     }
 
     /// <summary>List the realtime conversation groups the current user can view.</summary>
-    public WithRawResponseTask<RealtimeConversationGroupsResponseModel> ListConversationGroupsAsync(
+    public WithRawResponseTask<ConversationGroupsResponseModel> ListConversationGroupsAsync(
         ListConversationGroupsRealtimeRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     ) =>
-        new WithRawResponseTask<RealtimeConversationGroupsResponseModel>(
+        new WithRawResponseTask<ConversationGroupsResponseModel>(
             WithRawResponseAdapter.Wrap(
                 options,
                 () =>
@@ -186,12 +186,12 @@ public partial class RealtimeClient
         );
 
     /// <summary>Create a realtime conversation group owned by the current user.</summary>
-    public WithRawResponseTask<RealtimeConversationGroupResponseModel> CreateConversationGroupAsync(
+    public WithRawResponseTask<ConversationGroupResponseModel> CreateConversationGroupAsync(
         CreateConversationGroupRealtimeRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     ) =>
-        new WithRawResponseTask<RealtimeConversationGroupResponseModel>(
+        new WithRawResponseTask<ConversationGroupResponseModel>(
             WithRawResponseAdapter.Wrap(
                 options,
                 () =>
@@ -204,13 +204,13 @@ public partial class RealtimeClient
         );
 
     /// <summary>Get a realtime conversation group by id.</summary>
-    public WithRawResponseTask<RealtimeConversationGroupResponseModel> GetConversationGroupAsync(
+    public WithRawResponseTask<ConversationGroupResponseModel> GetConversationGroupAsync(
         string conversationGroupId,
         GetConversationGroupRealtimeRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     ) =>
-        new WithRawResponseTask<RealtimeConversationGroupResponseModel>(
+        new WithRawResponseTask<ConversationGroupResponseModel>(
             WithRawResponseAdapter.Wrap(
                 options,
                 () =>
@@ -223,13 +223,13 @@ public partial class RealtimeClient
         );
 
     /// <summary>Rename or re-describe a realtime conversation group.</summary>
-    public WithRawResponseTask<RealtimeConversationGroupResponseModel> UpdateConversationGroupAsync(
+    public WithRawResponseTask<ConversationGroupResponseModel> UpdateConversationGroupAsync(
         string conversationGroupId,
         UpdateConversationGroupRealtimeRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     ) =>
-        new WithRawResponseTask<RealtimeConversationGroupResponseModel>(
+        new WithRawResponseTask<ConversationGroupResponseModel>(
             WithRawResponseAdapter.Wrap(
                 options,
                 () =>

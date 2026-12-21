@@ -21,7 +21,7 @@ public class SpeechToTextWordResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"text\":\"text\",\"start\":2.18,\"end\":6,\"type\":\"word\",\"speaker_id\":\"speaker_id\",\"logprob\":2.5,\"characters\":[{\"text\":\"text\",\"start\":2.77,\"end\":1.5}],\"channel_index\":2}";
+            "{\"text\":\"text\",\"start\":6.85,\"end\":8.57,\"type\":\"word\",\"speaker_id\":\"speaker_id\",\"logprob\":4.21,\"characters\":[{\"text\":\"text\",\"start\":6.37,\"end\":2.63}],\"channel_index\":6}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SpeechToTextWordResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

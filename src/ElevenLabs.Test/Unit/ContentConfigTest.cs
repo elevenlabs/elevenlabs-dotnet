@@ -21,7 +21,7 @@ public class ContentConfigTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"sexual\":{\"is_enabled\":true,\"threshold\":3.68},\"violence\":{\"is_enabled\":true,\"threshold\":3.68},\"harassment\":{\"is_enabled\":true,\"threshold\":3.68},\"self_harm\":{\"is_enabled\":true,\"threshold\":3.68},\"profanity\":{\"is_enabled\":true,\"threshold\":3.68},\"religion_or_politics\":{\"is_enabled\":true,\"threshold\":3.68},\"medical_and_legal_information\":{\"is_enabled\":true,\"threshold\":3.68}}";
+            "{\"sexual\":{\"is_enabled\":false,\"threshold\":3.55},\"violence\":{\"is_enabled\":false,\"threshold\":3.55},\"harassment\":{\"is_enabled\":false,\"threshold\":3.55},\"self_harm\":{\"is_enabled\":false,\"threshold\":3.55},\"profanity\":{\"is_enabled\":false,\"threshold\":3.55},\"religion_or_politics\":{\"is_enabled\":false,\"threshold\":3.55},\"medical_and_legal_information\":{\"is_enabled\":false,\"threshold\":3.55}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ContentConfig>(wire);
         var serialized = TestJson.Serialize(instance);

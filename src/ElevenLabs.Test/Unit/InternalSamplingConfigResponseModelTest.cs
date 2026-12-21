@@ -20,7 +20,7 @@ public class InternalSamplingConfigResponseModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"focus\":0.71,\"similarity\":0.36,\"stability\":0.28}";
+        const string wire = "{\"focus\":0.04,\"similarity\":0.01,\"stability\":0.21}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.InternalSamplingConfigResponseModel>(
             wire

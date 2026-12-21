@@ -53,6 +53,9 @@ public record ConversationHistoryEvaluationCriteriaResultCommonModel : IJsonOnDe
     [JsonPropertyName("criteria_id")]
     public required string CriteriaId { get; set; }
 
+    [JsonPropertyName("name")]
+    public string? Name { get; set; }
+
     [JsonPropertyName("result")]
     public required EvaluationSuccessResult Result { get; set; }
 
@@ -106,6 +109,7 @@ public record ConversationHistoryEvaluationCriteriaResultCommonModel : IJsonOnDe
         // a valid expression.
         return true
             && ValueEquality.AreEqual(CriteriaId, other.CriteriaId)
+            && ValueEquality.AreEqual(Name, other.Name)
             && ValueEquality.AreEqual(Result, other.Result)
             && ValueEquality.AreEqual(Rationale, other.Rationale)
             && ValueEquality.AreEqual(ScoringMode, other.ScoringMode)
@@ -121,6 +125,7 @@ public record ConversationHistoryEvaluationCriteriaResultCommonModel : IJsonOnDe
         {
             var hash = 17;
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(CriteriaId);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Name);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Result);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Rationale);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ScoringMode);

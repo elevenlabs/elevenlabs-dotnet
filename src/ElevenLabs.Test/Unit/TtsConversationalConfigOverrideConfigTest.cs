@@ -21,7 +21,7 @@ public class TtsConversationalConfigOverrideConfigTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"model_id\":true,\"voice_id\":true,\"supported_voices\":false,\"stability\":true,\"speed\":true,\"similarity_boost\":true,\"clone_strength\":false,\"gain_db\":false,\"pronunciation_dictionary_locators\":false}";
+            "{\"model_id\":true,\"voice_id\":false,\"supported_voices\":true,\"stability\":true,\"speed\":true,\"similarity_boost\":false,\"clone_strength\":false,\"gain_db\":false,\"pronunciation_dictionary_locators\":false}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.TtsConversationalConfigOverrideConfig>(wire);

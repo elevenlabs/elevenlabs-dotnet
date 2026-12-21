@@ -21,7 +21,7 @@ public class DubbingMetadataPageResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"dubs\":[{\"dubbing_id\":\"dubbing_id\",\"name\":\"name\",\"status\":\"preparing\",\"source_language\":\"source_language\",\"target_languages\":[\"target_languages\"],\"editable\":true,\"created_at\":\"2023-08-02T07:39:50.163Z\",\"media_metadata\":{\"content_type\":\"content_type\",\"duration\":2.92},\"error\":\"error\"}],\"next_cursor\":\"next_cursor\",\"has_more\":false}";
+            "{\"dubs\":[{\"dubbing_id\":\"dubbing_id\",\"name\":\"name\",\"status\":\"preparing\",\"source_language\":\"source_language\",\"target_languages\":[\"target_languages\"],\"editable\":false,\"created_at\":\"2023-08-02T07:39:50.163Z\",\"media_metadata\":{\"content_type\":\"content_type\",\"duration\":6.84},\"error\":\"error\"}],\"next_cursor\":\"next_cursor\",\"has_more\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DubbingMetadataPageResponseModel>(
             wire

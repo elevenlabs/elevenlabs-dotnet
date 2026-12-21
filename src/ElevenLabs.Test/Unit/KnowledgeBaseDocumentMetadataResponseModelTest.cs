@@ -21,7 +21,7 @@ public class KnowledgeBaseDocumentMetadataResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"created_at_unix_secs\":10,\"last_updated_at_unix_secs\":4,\"size_bytes\":9}";
+            "{\"created_at_unix_secs\":6,\"last_updated_at_unix_secs\":3,\"size_bytes\":7}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.KnowledgeBaseDocumentMetadataResponseModel>(

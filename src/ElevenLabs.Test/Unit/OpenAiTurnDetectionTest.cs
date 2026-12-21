@@ -21,7 +21,7 @@ public class OpenAiTurnDetectionTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"type\":\"semantic_vad\",\"eagerness\":\"low\",\"create_response\":true,\"interrupt_response\":true,\"threshold\":6.4,\"prefix_padding_ms\":3,\"silence_duration_ms\":3,\"turn_timeout\":-1}";
+            "{\"type\":\"semantic_vad\",\"eagerness\":\"low\",\"create_response\":true,\"interrupt_response\":true,\"threshold\":2.21,\"prefix_padding_ms\":7,\"silence_duration_ms\":3,\"turn_timeout\":-1}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.OpenAiTurnDetection>(wire);
         var serialized = TestJson.Serialize(instance);

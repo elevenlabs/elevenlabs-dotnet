@@ -178,6 +178,10 @@ public record LibraryVoiceResponse : IJsonOnDeserialized
     [JsonPropertyName("is_bookmarked")]
     public bool? IsBookmarked { get; set; }
 
+    /// <value>Set when a workspace setting stops the requesting workspace from adding this voice. Null does not guarantee that adding it succeeds. custom_rates_disabled_by_workspace: the voice has a custom rate and the workspace has turned off voices with custom rates.</value>
+    [JsonPropertyName("add_blocked_reason")]
+    public LibraryVoiceResponseAddBlockedReason? AddBlockedReason { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -250,6 +254,7 @@ public record LibraryVoiceResponse : IJsonOnDeserialized
             && ValueEquality.AreEqual(ImageUrl, other.ImageUrl)
             && ValueEquality.AreEqual(IsAddedByUser, other.IsAddedByUser)
             && ValueEquality.AreEqual(IsBookmarked, other.IsBookmarked)
+            && ValueEquality.AreEqual(AddBlockedReason, other.AddBlockedReason)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -291,6 +296,7 @@ public record LibraryVoiceResponse : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(ImageUrl);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(IsAddedByUser);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(IsBookmarked);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(AddBlockedReason);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

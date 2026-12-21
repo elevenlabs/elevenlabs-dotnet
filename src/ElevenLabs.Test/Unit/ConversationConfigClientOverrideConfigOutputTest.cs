@@ -21,7 +21,7 @@ public class ConversationConfigClientOverrideConfigOutputTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"asr\":{\"keywords\":false},\"turn\":{\"soft_timeout_config\":{\"message\":false,\"additional_soft_timeout_messages\":false},\"noisy_environment_message\":false},\"tts\":{\"model_id\":true,\"voice_id\":true,\"supported_voices\":false,\"stability\":true,\"speed\":true,\"similarity_boost\":true,\"clone_strength\":false,\"gain_db\":false,\"pronunciation_dictionary_locators\":false},\"conversation\":{\"text_only\":false,\"max_duration_seconds\":true},\"agent\":{\"first_message\":true,\"language\":true,\"max_conversation_duration_message\":true,\"prompt\":{\"prompt\":false,\"llm\":false,\"reasoning_effort\":false,\"tool_ids\":false,\"tool_ids_strict\":true,\"native_mcp_server_ids\":false,\"knowledge_base\":true}}}";
+            "{\"asr\":{\"keywords\":false},\"turn\":{\"soft_timeout_config\":{\"message\":false,\"additional_soft_timeout_messages\":false},\"noisy_environment_message\":true},\"tts\":{\"model_id\":true,\"voice_id\":false,\"supported_voices\":true,\"stability\":true,\"speed\":true,\"similarity_boost\":false,\"clone_strength\":false,\"gain_db\":false,\"pronunciation_dictionary_locators\":false},\"conversation\":{\"text_only\":true,\"max_duration_seconds\":true},\"agent\":{\"first_message\":true,\"language\":true,\"max_conversation_duration_message\":false,\"prompt\":{\"prompt\":false,\"llm\":false,\"reasoning_effort\":false,\"tool_ids\":true,\"tool_ids_strict\":false,\"native_mcp_server_ids\":true,\"knowledge_base\":true}}}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ConversationConfigClientOverrideConfigOutput>(

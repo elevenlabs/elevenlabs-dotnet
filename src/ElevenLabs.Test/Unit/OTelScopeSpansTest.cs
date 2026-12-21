@@ -21,7 +21,7 @@ public class OTelScopeSpansTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"scope\":{\"name\":\"name\",\"version\":\"version\"},\"spans\":[{\"traceId\":\"traceId\",\"spanId\":\"spanId\",\"parentSpanId\":\"parentSpanId\",\"name\":\"name\",\"kind\":2,\"startTimeUnixNano\":\"startTimeUnixNano\",\"endTimeUnixNano\":\"endTimeUnixNano\",\"attributes\":[{\"key\":\"key\",\"value\":{\"key\":\"exercitation a\"}}],\"status\":{\"code\":0,\"message\":\"message\"}}]}";
+            "{\"scope\":{\"name\":\"name\",\"version\":\"version\"},\"spans\":[{\"traceId\":\"traceId\",\"spanId\":\"spanId\",\"parentSpanId\":\"parentSpanId\",\"name\":\"name\",\"kind\":0,\"startTimeUnixNano\":\"startTimeUnixNano\",\"endTimeUnixNano\":\"endTimeUnixNano\",\"attributes\":[{\"key\":\"key\",\"value\":{\"key\":\"reprehende\"}}],\"status\":{\"code\":9,\"message\":\"message\"}}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.OTelScopeSpans>(wire);
         var serialized = TestJson.Serialize(instance);

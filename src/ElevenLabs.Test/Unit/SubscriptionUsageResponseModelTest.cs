@@ -21,7 +21,7 @@ public class SubscriptionUsageResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"rollover_credits_quota\":10,\"subscription_cycle_credits_quota\":7,\"manually_gifted_credits_quota\":0,\"payg_credits_quota\":8,\"rollover_credits_used\":5,\"subscription_cycle_credits_used\":3,\"manually_gifted_credits_used\":9,\"payg_credits_used\":6,\"paid_usage_based_credits_used\":5,\"actual_reported_credits\":10}";
+            "{\"rollover_credits_quota\":6,\"subscription_cycle_credits_quota\":9,\"manually_gifted_credits_quota\":3,\"payg_credits_quota\":3,\"rollover_credits_used\":6,\"subscription_cycle_credits_used\":6,\"manually_gifted_credits_used\":10,\"payg_credits_used\":0,\"paid_usage_based_credits_used\":1,\"actual_reported_credits\":0}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SubscriptionUsageResponseModel>(
             wire

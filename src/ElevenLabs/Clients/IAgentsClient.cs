@@ -50,7 +50,7 @@ namespace ElevenLabs;
 /// </summary>
 public partial interface IAgentsClient
 {
-    public IConversationsClient Conversations { get; }
+    public ElevenLabs.Agents.IConversationsClient Conversations { get; }
     public ElevenLabs.Agents.ISettingsClient Settings { get; }
     public IDashboardClient Dashboard { get; }
     public ITwilioClient Twilio { get; }

@@ -1,4 +1,4 @@
-using ElevenLabs;
+using ElevenLabs.Agents;
 using ElevenLabs.Agents.Conversations;
 using ElevenLabs.Agents.Dashboard;
 using ElevenLabs.Agents.KnowledgeBase;
@@ -41,22 +41,27 @@ using ElevenLabs.Workspace.Groups;
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
 
-namespace ElevenLabs.Agents;
+namespace ElevenLabs;
 
+/// <summary>The conversation's usage, in the same shape as the usage API.</summary>
 [Serializable]
-public record CreateRealtimeConversationGroupRequestModel : IJsonOnDeserialized
+public record ReceptionConversationUsage : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
-    /// <value>Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters.</value>
-    [JsonPropertyName("title")]
-    public required string Title { get; set; }
+    [JsonPropertyName("channels")]
+    public IEnumerable<ResellerChannelUsage> Channels { get; set; } =
+        new List<ResellerChannelUsage>();
 
-    /// <value>Optional description of the conversation group.</value>
-    [JsonPropertyName("description")]
-    public string? Description { get; set; }
+    [JsonPropertyName("llm_tokens")]
+    public IEnumerable<ResellerLlmTokenUsage> LlmTokens { get; set; } =
+        new List<ResellerLlmTokenUsage>();
+
+    /// <value>Where the usage stood against the plan's allowance; null when the conversation drew nothing or ended before this was recorded.</value>
+    [JsonPropertyName("state")]
+    public ReceptionUsageState? State { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
@@ -73,7 +78,7 @@ public record CreateRealtimeConversationGroupRequestModel : IJsonOnDeserialized
     /// it is a transient deserialization sink whose contents are copied into
     /// AdditionalProperties, which IS compared here.
     /// </remarks>
-    public virtual bool Equals(CreateRealtimeConversationGroupRequestModel? other)
+    public virtual bool Equals(ReceptionConversationUsage? other)
     {
         if (other is null)
         {
@@ -95,8 +100,9 @@ public record CreateRealtimeConversationGroupRequestModel : IJsonOnDeserialized
         // large collections. Anchored on `true` so a model with no declared properties still emits
         // a valid expression.
         return true
-            && ValueEquality.AreEqual(Title, other.Title)
-            && ValueEquality.AreEqual(Description, other.Description)
+            && ValueEquality.AreEqual(Channels, other.Channels)
+            && ValueEquality.AreEqual(LlmTokens, other.LlmTokens)
+            && ValueEquality.AreEqual(State, other.State)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -106,8 +112,9 @@ public record CreateRealtimeConversationGroupRequestModel : IJsonOnDeserialized
         unchecked
         {
             var hash = 17;
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Title);
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Description);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Channels);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(LlmTokens);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(State);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

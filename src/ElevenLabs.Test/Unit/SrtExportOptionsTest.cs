@@ -21,7 +21,7 @@ public class SrtExportOptionsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"max_characters_per_line\":9,\"include_speakers\":false,\"include_timestamps\":true,\"format\":\"srt\",\"segment_on_silence_longer_than_s\":0.9,\"max_segment_duration_s\":3.19,\"max_segment_chars\":1}";
+            "{\"max_characters_per_line\":10,\"include_speakers\":false,\"include_timestamps\":true,\"format\":\"srt\",\"segment_on_silence_longer_than_s\":1.1,\"max_segment_duration_s\":1.53,\"max_segment_chars\":1}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SrtExportOptions>(wire);
         var serialized = TestJson.Serialize(instance);

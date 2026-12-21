@@ -58,7 +58,7 @@ public partial class AgentsClient
     internal AgentsClient(global::ElevenLabs.Http.Client httpClient)
     {
         _service = new AgentsService(httpClient);
-        Conversations = new ConversationsClient(httpClient);
+        Conversations = new ElevenLabs.Agents.ConversationsClient(httpClient);
         Settings = new ElevenLabs.Agents.SettingsClient(httpClient);
         Dashboard = new DashboardClient(httpClient);
         Twilio = new TwilioClient(httpClient);
@@ -97,7 +97,7 @@ public partial class AgentsClient
         Realtime = new RealtimeClient(httpClient);
     }
 
-    public IConversationsClient Conversations { get; }
+    public ElevenLabs.Agents.IConversationsClient Conversations { get; }
     public ElevenLabs.Agents.ISettingsClient Settings { get; }
     public IDashboardClient Dashboard { get; }
     public ITwilioClient Twilio { get; }

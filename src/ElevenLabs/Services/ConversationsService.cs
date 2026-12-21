@@ -69,6 +69,10 @@ internal class ConversationsService : BaseService
     private RequestConfig? _getTurnAsyncConfig;
     private RequestConfig? _stopTurnAsyncConfig;
     private RequestConfig? _streamTurnEventsAsyncConfig;
+    private RequestConfig? _listAsync1Config;
+    private RequestConfig? _listAsync2Config;
+    private RequestConfig? _getAsync1Config;
+    private RequestConfig? _getRecordingAsyncConfig;
 
     internal ConversationsService(global::ElevenLabs.Http.Client httpClient)
         : base(httpClient) { }
@@ -210,6 +214,46 @@ internal class ConversationsService : BaseService
     public ConversationsService SetStreamTurnEventsAsyncConfig(RequestConfig config)
     {
         _streamTurnEventsAsyncConfig = config;
+        return this;
+    }
+
+    /// <summary>
+    /// Sets method-level configuration for <c>ListAsync1</c>.
+    /// Method-level config overrides service-level config but is overridden by per-request config.
+    /// </summary>
+    public ConversationsService SetListAsync1Config(RequestConfig config)
+    {
+        _listAsync1Config = config;
+        return this;
+    }
+
+    /// <summary>
+    /// Sets method-level configuration for <c>ListAsync2</c>.
+    /// Method-level config overrides service-level config but is overridden by per-request config.
+    /// </summary>
+    public ConversationsService SetListAsync2Config(RequestConfig config)
+    {
+        _listAsync2Config = config;
+        return this;
+    }
+
+    /// <summary>
+    /// Sets method-level configuration for <c>GetAsync1</c>.
+    /// Method-level config overrides service-level config but is overridden by per-request config.
+    /// </summary>
+    public ConversationsService SetGetAsync1Config(RequestConfig config)
+    {
+        _getAsync1Config = config;
+        return this;
+    }
+
+    /// <summary>
+    /// Sets method-level configuration for <c>GetRecordingAsync</c>.
+    /// Method-level config overrides service-level config but is overridden by per-request config.
+    /// </summary>
+    public ConversationsService SetGetRecordingAsyncConfig(RequestConfig config)
+    {
+        _getRecordingAsyncConfig = config;
         return this;
     }
 
@@ -1186,5 +1230,255 @@ internal class ConversationsService : BaseService
             ),
             cancellationToken
         );
+    }
+
+    /// <summary>Page through the workspace's receptionist conversations, newest first.</summary>
+    /// <param name="xiWorkspaceId">The customer workspace a reseller's API key acts on.</param>
+    /// <param name="agentId">Only this receptionist's conversations</param>
+    /// <param name="cursor">Pagination cursor from previous response</param>
+    /// <param name="pageSize">Number of conversations per page</param>
+    /// <param name="callStartAfterUnix">Only conversations that started after this Unix time</param>
+    /// <param name="callStartBeforeUnix">Only conversations that started before this Unix time</param>
+    /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.ReceptionConversationsPage> ListAsync1(
+        string xiWorkspaceId,
+        string? agentId = null,
+        string? cursor = null,
+        long? pageSize = 30,
+        long? callStartAfterUnix = null,
+        long? callStartBeforeUnix = null,
+        string? xiApiKey = null,
+        RequestConfig? requestConfig = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (xiWorkspaceId is null)
+            throw new ArgumentNullException(nameof(xiWorkspaceId));
+
+        var resolvedConfig = GetResolvedConfig(_listAsync1Config, requestConfig);
+
+        var request = new RequestBuilder(HttpMethod.Get, "v1/reception/conversations")
+            .SetHeader("xi-workspace-id", xiWorkspaceId)
+            .SetOptionalQueryParameter("agent_id", agentId)
+            .SetOptionalQueryParameter("cursor", cursor)
+            .SetOptionalQueryParameter("page_size", pageSize)
+            .SetOptionalQueryParameter("call_start_after_unix", callStartAfterUnix)
+            .SetOptionalQueryParameter("call_start_before_unix", callStartBeforeUnix)
+            .SetOptionalHeader("xi-api-key", xiApiKey)
+            .Build();
+
+        var response = await ExecuteAsync(request, resolvedConfig, cancellationToken)
+            .ConfigureAwait(false);
+
+        // Standard deserialization
+        // Read the body first so a decode failure can report the bytes that caused it.
+        var responseBody = await response
+            .Content
+#if NET5_0_OR_GREATER
+            .ReadAsStringAsync(cancellationToken)
+#else
+        .ReadAsStringAsync()
+#endif
+            .ConfigureAwait(false);
+        global::ElevenLabs.ReceptionConversationsPage result;
+        try
+        {
+            result =
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.ReceptionConversationsPage>(
+                    responseBody,
+                    _jsonSerializerOptions
+                )!;
+        }
+        catch (global::System.Text.Json.JsonException exception)
+        {
+            throw new ElevenLabs.ElevenLabsClientApiException(
+                "Failed to deserialize response",
+                (int)response.StatusCode,
+                responseBody,
+                exception,
+                rawResponse: ElevenLabs.Core.RawResponseFactory.FromHttpResponseMessage(response)
+            );
+        }
+
+        return result;
+    }
+
+    /// <summary>Page through one receptionist's conversations, newest first.</summary>
+    /// <param name="agentId">ID of the receptionist. List them with `GET /v1/reception/customer-facing-agents`.</param>
+    /// <param name="xiWorkspaceId">The customer workspace a reseller's API key acts on.</param>
+    /// <param name="cursor">Pagination cursor from previous response</param>
+    /// <param name="pageSize">Number of conversations per page</param>
+    /// <param name="callStartAfterUnix">Only conversations that started after this Unix time</param>
+    /// <param name="callStartBeforeUnix">Only conversations that started before this Unix time</param>
+    /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.ReceptionConversationsPage> ListAsync2(
+        string agentId,
+        string xiWorkspaceId,
+        string? cursor = null,
+        long? pageSize = 30,
+        long? callStartAfterUnix = null,
+        long? callStartBeforeUnix = null,
+        string? xiApiKey = null,
+        RequestConfig? requestConfig = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (agentId is null)
+            throw new ArgumentNullException(nameof(agentId));
+        if (xiWorkspaceId is null)
+            throw new ArgumentNullException(nameof(xiWorkspaceId));
+
+        var resolvedConfig = GetResolvedConfig(_listAsync2Config, requestConfig);
+
+        var request = new RequestBuilder(
+            HttpMethod.Get,
+            "v1/reception/customer-facing-agents/{agent_id}/conversations"
+        )
+            .SetPathParameter("agent_id", agentId)
+            .SetHeader("xi-workspace-id", xiWorkspaceId)
+            .SetOptionalQueryParameter("cursor", cursor)
+            .SetOptionalQueryParameter("page_size", pageSize)
+            .SetOptionalQueryParameter("call_start_after_unix", callStartAfterUnix)
+            .SetOptionalQueryParameter("call_start_before_unix", callStartBeforeUnix)
+            .SetOptionalHeader("xi-api-key", xiApiKey)
+            .Build();
+
+        var response = await ExecuteAsync(request, resolvedConfig, cancellationToken)
+            .ConfigureAwait(false);
+
+        // Standard deserialization
+        // Read the body first so a decode failure can report the bytes that caused it.
+        var responseBody = await response
+            .Content
+#if NET5_0_OR_GREATER
+            .ReadAsStringAsync(cancellationToken)
+#else
+        .ReadAsStringAsync()
+#endif
+            .ConfigureAwait(false);
+        global::ElevenLabs.ReceptionConversationsPage result;
+        try
+        {
+            result =
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.ReceptionConversationsPage>(
+                    responseBody,
+                    _jsonSerializerOptions
+                )!;
+        }
+        catch (global::System.Text.Json.JsonException exception)
+        {
+            throw new ElevenLabs.ElevenLabsClientApiException(
+                "Failed to deserialize response",
+                (int)response.StatusCode,
+                responseBody,
+                exception,
+                rawResponse: ElevenLabs.Core.RawResponseFactory.FromHttpResponseMessage(response)
+            );
+        }
+
+        return result;
+    }
+
+    /// <summary>Read one conversation with its transcript, and the messages and knowledge gaps it left.</summary>
+    /// <param name="conversationId">ID of the conversation.</param>
+    /// <param name="xiWorkspaceId">The customer workspace a reseller's API key acts on.</param>
+    /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.ReceptionConversationDetail> GetAsync1(
+        string conversationId,
+        string xiWorkspaceId,
+        string? xiApiKey = null,
+        RequestConfig? requestConfig = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (conversationId is null)
+            throw new ArgumentNullException(nameof(conversationId));
+        if (xiWorkspaceId is null)
+            throw new ArgumentNullException(nameof(xiWorkspaceId));
+
+        var resolvedConfig = GetResolvedConfig(_getAsync1Config, requestConfig);
+
+        var request = new RequestBuilder(
+            HttpMethod.Get,
+            "v1/reception/conversations/{conversation_id}"
+        )
+            .SetPathParameter("conversation_id", conversationId)
+            .SetHeader("xi-workspace-id", xiWorkspaceId)
+            .SetOptionalHeader("xi-api-key", xiApiKey)
+            .Build();
+
+        var response = await ExecuteAsync(request, resolvedConfig, cancellationToken)
+            .ConfigureAwait(false);
+
+        // Standard deserialization
+        // Read the body first so a decode failure can report the bytes that caused it.
+        var responseBody = await response
+            .Content
+#if NET5_0_OR_GREATER
+            .ReadAsStringAsync(cancellationToken)
+#else
+        .ReadAsStringAsync()
+#endif
+            .ConfigureAwait(false);
+        global::ElevenLabs.ReceptionConversationDetail result;
+        try
+        {
+            result =
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.ReceptionConversationDetail>(
+                    responseBody,
+                    _jsonSerializerOptions
+                )!;
+        }
+        catch (global::System.Text.Json.JsonException exception)
+        {
+            throw new ElevenLabs.ElevenLabsClientApiException(
+                "Failed to deserialize response",
+                (int)response.StatusCode,
+                responseBody,
+                exception,
+                rawResponse: ElevenLabs.Core.RawResponseFactory.FromHttpResponseMessage(response)
+            );
+        }
+
+        return result;
+    }
+
+    /// <summary>Stream the conversation's recording.</summary>
+    /// <param name="conversationId">ID of the conversation.</param>
+    /// <param name="xiWorkspaceId">The customer workspace a reseller's API key acts on.</param>
+    /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
+    public async global::System.Threading.Tasks.Task<global::System.IO.Stream> GetRecordingAsync(
+        string conversationId,
+        string xiWorkspaceId,
+        string? xiApiKey = null,
+        RequestConfig? requestConfig = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (conversationId is null)
+            throw new ArgumentNullException(nameof(conversationId));
+        if (xiWorkspaceId is null)
+            throw new ArgumentNullException(nameof(xiWorkspaceId));
+
+        var resolvedConfig = GetResolvedConfig(_getRecordingAsyncConfig, requestConfig);
+
+        var request = new RequestBuilder(
+            HttpMethod.Get,
+            "v1/reception/conversations/{conversation_id}/recording"
+        )
+            .SetPathParameter("conversation_id", conversationId)
+            .SetHeader("xi-workspace-id", xiWorkspaceId)
+            .SetOptionalHeader("xi-api-key", xiApiKey)
+            .Build();
+
+        var response = await ExecuteDownloadAsync(request, resolvedConfig, cancellationToken)
+            .ConfigureAwait(false);
+
+        // Open the response body as a live stream
+        global::System.IO.Stream result = await global::ElevenLabs
+            .Core.ResponseBodyStream.OpenAsync(response, cancellationToken)
+            .ConfigureAwait(false);
+
+        return result;
     }
 }

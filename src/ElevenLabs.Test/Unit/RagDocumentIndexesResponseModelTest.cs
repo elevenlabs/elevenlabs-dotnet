@@ -21,7 +21,7 @@ public class RagDocumentIndexesResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"indexes\":[{\"id\":\"id\",\"model\":\"e5_mistral_7b_instruct\",\"status\":\"new\",\"progress_percentage\":1.24,\"document_model_index_usage\":{\"used_bytes\":0}}]}";
+            "{\"indexes\":[{\"id\":\"id\",\"model\":\"e5_mistral_7b_instruct\",\"status\":\"new\",\"progress_percentage\":6.96,\"document_model_index_usage\":{\"used_bytes\":4}}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.RagDocumentIndexesResponseModel>(
             wire

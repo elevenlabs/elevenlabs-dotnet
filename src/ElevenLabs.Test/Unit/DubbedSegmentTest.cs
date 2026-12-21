@@ -21,7 +21,7 @@ public class DubbedSegmentTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"start_time\":7.2,\"end_time\":1.56,\"text\":\"text\",\"subtitles\":[{\"start_time\":8.94,\"end_time\":8.32,\"lines\":[\"lines\"]}],\"audio_stale\":false,\"media_ref\":{\"src\":\"src\",\"content_type\":\"content_type\",\"bucket_name\":\"bucket_name\",\"random_path_slug\":\"random_path_slug\",\"duration_secs\":9.35,\"is_audio\":true,\"url\":\"url\"}}";
+            "{\"start_time\":3.79,\"end_time\":5.6,\"text\":\"text\",\"subtitles\":[{\"start_time\":1.88,\"end_time\":4.03,\"lines\":[\"lines\"]}],\"audio_stale\":true,\"media_ref\":{\"src\":\"src\",\"content_type\":\"content_type\",\"bucket_name\":\"bucket_name\",\"random_path_slug\":\"random_path_slug\",\"duration_secs\":1.5,\"is_audio\":true,\"url\":\"url\"}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DubbedSegment>(wire);
         var serialized = TestJson.Serialize(instance);

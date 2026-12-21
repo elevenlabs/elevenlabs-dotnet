@@ -20,7 +20,7 @@ public class RagDocumentIndexUsageTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"used_bytes\":0}";
+        const string wire = "{\"used_bytes\":4}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.RagDocumentIndexUsage>(wire);
         var serialized = TestJson.Serialize(instance);

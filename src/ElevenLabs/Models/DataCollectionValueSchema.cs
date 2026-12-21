@@ -53,7 +53,7 @@ public record DataCollectionValueSchema : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     [JsonPropertyName("type")]
-    public required OneOf<Type13, IEnumerable<string>> Type { get; set; }
+    public required OneOf<Type14, IEnumerable<string>> Type { get; set; }
 
     /// <value>The description of the property. When set, the LLM will provide the value based on this description. Mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.</value>
     [JsonPropertyName("description")]

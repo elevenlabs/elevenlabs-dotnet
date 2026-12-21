@@ -224,6 +224,13 @@ public partial class AuthConnectionsClient
                                 authConnectionId,
                                 request.XiApiKey,
                                 cancellationToken: cancellationToken
+                            ),
+                        value =>
+                            _service.UpdateAsync(
+                                value,
+                                authConnectionId,
+                                request.XiApiKey,
+                                cancellationToken: cancellationToken
                             )
                     )
             )

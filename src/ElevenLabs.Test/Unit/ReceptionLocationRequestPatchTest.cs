@@ -21,7 +21,7 @@ public class ReceptionLocationRequestPatchTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"name\":\"ea proide\",\"address\":\"consequat\",\"notes\":\"laboris nis\",\"operating_hours\":{\"hours\":{\"key\":[{\"start_hour\":9,\"start_minute\":4,\"end_hour\":17,\"end_minute\":30}]},\"timezone\":\"timezone\"},\"customer_facing_name\":\"Ut elit ut\",\"max_concurrent_appointments\":3,\"is_active\":false}";
+            "{\"name\":\"et veli\",\"address\":\"ad et sed\",\"notes\":\"labore eni\",\"operating_hours\":{\"hours\":{\"key\":[{\"start_hour\":9,\"start_minute\":4,\"end_hour\":17,\"end_minute\":30}]},\"timezone\":\"timezone\"},\"customer_facing_name\":\"culpa officia \",\"max_concurrent_appointments\":3,\"is_active\":true}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Reception.ReceptionLocationRequestPatch>(wire);

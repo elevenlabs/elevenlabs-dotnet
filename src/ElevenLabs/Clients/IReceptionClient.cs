@@ -52,6 +52,7 @@ public partial interface IReceptionClient
 {
     public IReceptionistsClient Receptionists { get; }
     public ElevenLabs.Reception.ITeamClient Team { get; }
+    public ElevenLabs.Reception.IConversationsClient Conversations { get; }
     public ElevenLabs.Reception.IPhoneNumbersClient PhoneNumbers { get; }
     public ElevenLabs.Reception.IAssetsClient Assets { get; }
     public ElevenLabs.Reception.IWorkspacesClient Workspaces { get; }

@@ -20,7 +20,7 @@ public class InterruptionInterruptionEventTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"event_id\":9}";
+        const string wire = "{\"event_id\":7}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.InterruptionInterruptionEvent>(wire);
         var serialized = TestJson.Serialize(instance);

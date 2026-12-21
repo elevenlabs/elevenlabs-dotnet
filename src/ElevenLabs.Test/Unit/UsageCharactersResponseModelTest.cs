@@ -20,7 +20,7 @@ public class UsageCharactersResponseModelTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"time\":[10],\"usage\":{\"key\":[2.47]}}";
+        const string wire = "{\"time\":[4],\"usage\":{\"key\":[6.72]}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.UsageCharactersResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

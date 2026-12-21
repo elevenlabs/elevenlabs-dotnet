@@ -602,7 +602,7 @@ internal class TriageTicketsService : BaseService
         return result;
     }
 
-    /// <summary>Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.</summary>
+    /// <summary>Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.</summary>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
     public async global::System.Threading.Tasks.Task<global::ElevenLabs.AgentIssueResponseModel> UpdateAsync(
         global::ElevenLabs.PatchAgentIssueRequestModel input,

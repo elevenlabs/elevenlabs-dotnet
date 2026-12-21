@@ -43,21 +43,21 @@ using global::System.Text.Json.Serialization;
 
 namespace ElevenLabs.Agents;
 
-/// <summary>Only fields present in the request are applied; `description=None` clears it.</summary>
 [Serializable]
-public record UpdateRealtimeConversationGroupRequestModel : IJsonOnDeserialized
+public record BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost
+    : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
-    /// <value>Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters.</value>
-    [JsonPropertyName("title")]
-    public string? Title { get; set; }
+    /// <value>Version of the agent whose content the branch goes back to.</value>
+    [JsonPropertyName("version_id")]
+    public required string VersionId { get; set; }
 
-    /// <value>New description of the conversation group.</value>
-    [JsonPropertyName("description")]
-    public string? Description { get; set; }
+    /// <value>Tip version of the branch the caller last saw. If the branch has a different tip when the revert runs, nothing changes and the request fails with 409 `branch_tip_changed`: load the branch again and retry.</value>
+    [JsonPropertyName("expected_tip_version_id")]
+    public required string ExpectedTipVersionId { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
@@ -74,7 +74,9 @@ public record UpdateRealtimeConversationGroupRequestModel : IJsonOnDeserialized
     /// it is a transient deserialization sink whose contents are copied into
     /// AdditionalProperties, which IS compared here.
     /// </remarks>
-    public virtual bool Equals(UpdateRealtimeConversationGroupRequestModel? other)
+    public virtual bool Equals(
+        BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost? other
+    )
     {
         if (other is null)
         {
@@ -96,8 +98,8 @@ public record UpdateRealtimeConversationGroupRequestModel : IJsonOnDeserialized
         // large collections. Anchored on `true` so a model with no declared properties still emits
         // a valid expression.
         return true
-            && ValueEquality.AreEqual(Title, other.Title)
-            && ValueEquality.AreEqual(Description, other.Description)
+            && ValueEquality.AreEqual(VersionId, other.VersionId)
+            && ValueEquality.AreEqual(ExpectedTipVersionId, other.ExpectedTipVersionId)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -107,8 +109,8 @@ public record UpdateRealtimeConversationGroupRequestModel : IJsonOnDeserialized
         unchecked
         {
             var hash = 17;
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Title);
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Description);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(VersionId);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(ExpectedTipVersionId);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

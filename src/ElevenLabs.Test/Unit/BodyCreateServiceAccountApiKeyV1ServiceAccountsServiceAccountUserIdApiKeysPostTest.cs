@@ -21,7 +21,7 @@ public class BodyCreateServiceAccountApiKeyV1ServiceAccountsServiceAccountUserId
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"name\":\"name\",\"permissions\":[\"text_to_speech\"],\"character_limit\":2,\"allowed_ips\":[\"allowed_ips\"],\"third_party_disable_allowed\":true,\"tts_concurrency_limit\":6,\"dubbing_concurrency_limit\":1,\"music_concurrency_limit\":10,\"expires_at_unix\":10}";
+            "{\"name\":\"name\",\"permissions\":[\"text_to_speech\"],\"character_limit\":4,\"allowed_ips\":[\"allowed_ips\"],\"third_party_disable_allowed\":true,\"tts_concurrency_limit\":5,\"dubbing_concurrency_limit\":4,\"music_concurrency_limit\":4,\"expires_at_unix\":6}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ServiceAccounts.BodyCreateServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysPost>(

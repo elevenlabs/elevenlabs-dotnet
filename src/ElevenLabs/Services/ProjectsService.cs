@@ -419,9 +419,11 @@ internal class ProjectsService : BaseService
 
     /// <summary>Starts conversion of a Studio project and all of its chapters.</summary>
     /// <param name="projectId">The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.</param>
+    /// <param name="regenerateOutdated">Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.</param>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
     public async global::System.Threading.Tasks.Task<global::ElevenLabs.ConvertProjectResponseModel> ConvertAsync(
         string projectId,
+        bool? regenerateOutdated = false,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
         CancellationToken cancellationToken = default
@@ -434,6 +436,7 @@ internal class ProjectsService : BaseService
 
         var request = new RequestBuilder(HttpMethod.Post, "v1/studio/projects/{project_id}/convert")
             .SetPathParameter("project_id", projectId)
+            .SetOptionalQueryParameter("regenerate_outdated", regenerateOutdated)
             .SetOptionalHeader("xi-api-key", xiApiKey)
             .Build();
 

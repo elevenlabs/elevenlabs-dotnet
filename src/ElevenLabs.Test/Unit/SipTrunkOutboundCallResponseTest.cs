@@ -21,7 +21,7 @@ public class SipTrunkOutboundCallResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"success\":true,\"message\":\"message\",\"conversation_id\":\"conversation_id\",\"sip_call_id\":\"sip_call_id\"}";
+            "{\"success\":false,\"message\":\"message\",\"conversation_id\":\"conversation_id\",\"sip_call_id\":\"sip_call_id\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SipTrunkOutboundCallResponse>(wire);
         var serialized = TestJson.Serialize(instance);

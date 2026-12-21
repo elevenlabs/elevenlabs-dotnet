@@ -21,7 +21,7 @@ public class EagerEndOfTurnTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"eager_end_of_turn\",\"channel_index\":6,\"text\":\"text\",\"turn_probability\":9.85}";
+            "{\"message_type\":\"eager_end_of_turn\",\"channel_index\":7,\"text\":\"text\",\"turn_probability\":1.09}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.EagerEndOfTurn>(wire);
         var serialized = TestJson.Serialize(instance);

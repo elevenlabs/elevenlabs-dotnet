@@ -21,7 +21,7 @@ public class LargeResultHandlingTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"enabled\":false,\"max_text_result_length\":188954,\"max_voice_result_length\":179005}";
+            "{\"enabled\":false,\"max_text_result_length\":172201,\"max_voice_result_length\":47126}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.LargeResultHandling>(wire);
         var serialized = TestJson.Serialize(instance);

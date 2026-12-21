@@ -51,6 +51,7 @@ namespace ElevenLabs.Reception;
 public partial interface IReceptionistsClient
 {
     public ElevenLabs.Reception.Receptionists.IRulesClient Rules { get; }
+    public ElevenLabs.Reception.Receptionists.IConversationsClient Conversations { get; }
     public ElevenLabs.Reception.Receptionists.IProceduresClient Procedures { get; }
     public ITransferRulesClient TransferRules { get; }
 

@@ -21,7 +21,7 @@ public class TestInvocationSummaryResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"id\":\"id\",\"name\":\"name\",\"agent_id\":\"agent_id\",\"branch_id\":\"branch_id\",\"version_id\":\"version_id\",\"ran_against_draft\":true,\"runs_diverged_from_version\":false,\"created_at_unix_secs\":7,\"test_run_count\":8,\"passed_count\":5,\"failed_count\":3,\"pending_count\":2,\"cancelled_count\":3,\"title\":\"title\",\"access_info\":{\"is_creator\":false,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"},\"repeat_count\":1,\"cancelled\":false,\"credits_used\":9,\"total_price\":5}";
+            "{\"id\":\"id\",\"name\":\"name\",\"agent_id\":\"agent_id\",\"branch_id\":\"branch_id\",\"version_id\":\"version_id\",\"ran_against_draft\":false,\"runs_diverged_from_version\":true,\"created_at_unix_secs\":8,\"test_run_count\":5,\"passed_count\":3,\"failed_count\":2,\"pending_count\":3,\"cancelled_count\":1,\"title\":\"title\",\"access_info\":{\"is_creator\":false,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"},\"repeat_count\":1,\"cancelled\":true,\"credits_used\":5,\"total_price\":9.55}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TestInvocationSummaryResponseModel>(
             wire

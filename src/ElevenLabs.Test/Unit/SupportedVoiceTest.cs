@@ -21,7 +21,7 @@ public class SupportedVoiceTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"label\":\"label\",\"voice_id\":\"voice_id\",\"description\":\"description\",\"language\":\"language\",\"model_family\":\"turbo\",\"optimize_streaming_latency\":2,\"stability\":0.8,\"speed\":0.92,\"similarity_boost\":0.8,\"clone_strength\":0.72,\"gain_db\":3.23}";
+            "{\"label\":\"label\",\"voice_id\":\"voice_id\",\"description\":\"description\",\"language\":\"language\",\"model_family\":\"turbo\",\"optimize_streaming_latency\":1,\"stability\":0.78,\"speed\":0.81,\"similarity_boost\":0.63,\"clone_strength\":0.29,\"gain_db\":-10.32}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SupportedVoice>(wire);
         var serialized = TestJson.Serialize(instance);

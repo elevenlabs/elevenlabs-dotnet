@@ -20,7 +20,7 @@ public class WorkspaceUserMemorySettingsTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"retention_days\":2362}";
+        const string wire = "{\"retention_days\":120}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.WorkspaceUserMemorySettings>(wire);
         var serialized = TestJson.Serialize(instance);

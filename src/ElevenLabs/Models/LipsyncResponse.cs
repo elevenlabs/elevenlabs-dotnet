@@ -54,7 +54,7 @@ public record LipsyncResponse : IJsonOnDeserialized
     [JsonPropertyName("lipsync_id")]
     public required string LipsyncId { get; set; }
 
-    /// <value>`processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, or `failed`.</value>
+    /// <value>`preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable), or `failed`.</value>
     [JsonPropertyName("status")]
     public required LipsyncResponseStatus Status { get; set; }
 
@@ -66,15 +66,15 @@ public record LipsyncResponse : IJsonOnDeserialized
     [JsonPropertyName("reference")]
     public string? Reference { get; set; }
 
-    /// <value>Duration of the source video, in seconds; null until the video has been processed.</value>
+    /// <value>Duration of the source video, in seconds; `null` until the video has been processed.</value>
     [JsonPropertyName("duration_s")]
     public double? DurationS { get; set; }
 
-    /// <value>Signed output URLs; null unless `status` is `completed`.</value>
+    /// <value>Signed output URLs; `null` unless `status` is `completed`.</value>
     [JsonPropertyName("outputs")]
     public LipsyncOutputs? Outputs { get; set; }
 
-    /// <value>Why the job failed; null unless `status` is `failed`.</value>
+    /// <value>Why the job failed; `null` unless `status` is `failed` or `rejected`.</value>
     [JsonPropertyName("error")]
     public DubbingErrorResponse? Error { get; set; }
 
@@ -82,11 +82,11 @@ public record LipsyncResponse : IJsonOnDeserialized
     [JsonPropertyName("created_at")]
     public required DateTime CreatedAt { get; set; }
 
-    /// <value>When the job completed or failed; null while it is in progress.</value>
+    /// <value>When the job completed or failed; `null` while it is in progress.</value>
     [JsonPropertyName("completed_at")]
     public DateTime? CompletedAt { get; set; }
 
-    /// <value>When the job and its output are scheduled for deletion; null while it is in progress.</value>
+    /// <value>When the job and its output are scheduled for deletion; from then on the job can no longer be fetched. `null` while it is in progress.</value>
     [JsonPropertyName("expires_at")]
     public DateTime? ExpiresAt { get; set; }
 

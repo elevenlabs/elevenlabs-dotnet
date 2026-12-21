@@ -128,10 +128,12 @@ internal class ChaptersService : BaseService
     /// <summary>Starts conversion of a specific chapter.</summary>
     /// <param name="projectId">The ID of the project to be used. You can use the [List projects](/docs/api-reference/studio/get-projects) endpoint to list all the available projects.</param>
     /// <param name="chapterId">The ID of the chapter to be used. You can use the [List project chapters](/docs/api-reference/studio/get-chapters) endpoint to list all the available chapters.</param>
+    /// <param name="regenerateOutdated">Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.</param>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
     public async global::System.Threading.Tasks.Task<global::ElevenLabs.ConvertChapterResponseModel> ConvertAsync(
         string projectId,
         string chapterId,
+        bool? regenerateOutdated = false,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
         CancellationToken cancellationToken = default
@@ -150,6 +152,7 @@ internal class ChaptersService : BaseService
         )
             .SetPathParameter("project_id", projectId)
             .SetPathParameter("chapter_id", chapterId)
+            .SetOptionalQueryParameter("regenerate_outdated", regenerateOutdated)
             .SetOptionalHeader("xi-api-key", xiApiKey)
             .Build();
 

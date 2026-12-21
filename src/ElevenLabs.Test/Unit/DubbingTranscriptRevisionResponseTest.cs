@@ -20,7 +20,7 @@ public class DubbingTranscriptRevisionResponseTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"revision\":3}";
+        const string wire = "{\"revision\":1}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DubbingTranscriptRevisionResponse>(
             wire

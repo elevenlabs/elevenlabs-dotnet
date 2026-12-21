@@ -20,7 +20,7 @@ public class ResellerWorkspaceSoftDeleteResponseTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"workspace_id\":\"workspace_id\",\"is_deleted\":true}";
+        const string wire = "{\"workspace_id\":\"workspace_id\",\"is_deleted\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerWorkspaceSoftDeleteResponse>(
             wire

@@ -21,7 +21,7 @@ public class ResellerLlmTokenUsageTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"charge_type\":\"llm_input_tokens\",\"model\":\"gpt-4o-mini\",\"quantity\":2.87}";
+            "{\"charge_type\":\"llm_input_tokens\",\"model\":\"gpt-4o-mini\",\"quantity\":9.66}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerLlmTokenUsage>(wire);
         var serialized = TestJson.Serialize(instance);

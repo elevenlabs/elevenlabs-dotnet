@@ -21,7 +21,7 @@ public class ConversationHistoryFeedbackCommonModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"type\":\"thumbs\",\"overall_score\":\"like\",\"likes\":3,\"dislikes\":10,\"rating\":5,\"comment\":\"comment\"}";
+            "{\"type\":\"thumbs\",\"overall_score\":\"like\",\"likes\":10,\"dislikes\":5,\"rating\":2,\"comment\":\"comment\"}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ConversationHistoryFeedbackCommonModel>(wire);

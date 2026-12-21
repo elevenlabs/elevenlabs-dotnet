@@ -103,6 +103,12 @@ public partial interface IBranchesClient
     /// </summary>
     IBranchesClient SetRebaseAsyncConfig(global::ElevenLabs.Config.RequestConfig config);
 
+    /// <summary>
+    /// Sets method-level configuration for <c>RevertAsync</c>.
+    /// Overrides service-level configuration; overridden by per-call <c>RequestOptions</c>.
+    /// </summary>
+    IBranchesClient SetRevertAsyncConfig(global::ElevenLabs.Config.RequestConfig config);
+
     /// <summary>Returns a list of branches an agent has</summary>
     WithRawResponseTask<ListResponseAgentBranchSummary_> ListAsync(
         string agentId,
@@ -169,6 +175,15 @@ public partial interface IBranchesClient
         string agentId,
         string branchId,
         RebaseBranchesRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.</summary>
+    WithRawResponseTask<object> RevertAsync(
+        string agentId,
+        string branchId,
+        RevertBranchesRequest request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );
