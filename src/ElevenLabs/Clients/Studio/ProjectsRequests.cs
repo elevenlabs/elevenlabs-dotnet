@@ -121,6 +121,9 @@ public record DeleteProjectsRequest
 public record ConvertProjectsRequest
 {
     [JsonIgnore]
+    public bool? RegenerateOutdated { get; set; }
+
+    [JsonIgnore]
     public string? XiApiKey { get; set; }
 
     /// <inheritdoc />

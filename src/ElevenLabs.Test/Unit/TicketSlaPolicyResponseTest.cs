@@ -21,7 +21,7 @@ public class TicketSlaPolicyResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"id\":\"id\",\"name\":\"name\",\"description\":\"description\",\"targets\":[{\"metric\":\"first_response\",\"priority\":\"low\",\"duration_secs\":5}],\"archived\":false,\"created_at_unix_secs\":4,\"updated_at_unix_secs\":1}";
+            "{\"id\":\"id\",\"name\":\"name\",\"description\":\"description\",\"targets\":[{\"metric\":\"first_response\",\"priority\":\"low\",\"duration_secs\":0}],\"archived\":true,\"created_at_unix_secs\":6,\"updated_at_unix_secs\":1}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TicketSlaPolicyResponse>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -20,7 +20,7 @@ public class BodyStreamStudioProjectAudioV1StudioProjectsProjectIdSnapshotsProje
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"convert_to_mpeg\":false}";
+        const string wire = "{\"convert_to_mpeg\":true}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Studio.Projects.BodyStreamStudioProjectAudioV1StudioProjectsProjectIdSnapshotsProjectSnapshotIdStreamPost>(

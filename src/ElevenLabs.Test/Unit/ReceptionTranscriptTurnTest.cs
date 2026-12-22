@@ -3,7 +3,7 @@ using NUnit.Framework;
 namespace ElevenLabs.Tests;
 
 /// <summary>
-/// Round-trip coverage for <c>global::ElevenLabs.RealtimeConversationGroupResponseModel</c>.
+/// Round-trip coverage for <c>global::ElevenLabs.ReceptionTranscriptTurn</c>.
 /// </summary>
 /// <remarks>
 /// Asserts the wire document the model was built from comes back out of it unchanged — not merely
@@ -15,22 +15,21 @@ namespace ElevenLabs.Tests;
 /// compared an instance to itself.
 /// </remarks>
 [TestFixture]
-public class RealtimeConversationGroupResponseModelTest
+public class ReceptionTranscriptTurnTest
 {
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"id\":\"id\",\"title\":\"title\",\"description\":\"description\",\"access_info\":{\"is_creator\":false,\"creator_name\":\"creator_name\",\"creator_email\":\"creator_email\",\"role\":\"admin\",\"anonymous_access_level_override\":\"admin\",\"access_source\":\"creator\"},\"sharing\":{\"people_count\":8,\"shared_with_everyone\":false,\"everyone_role\":\"admin\"},\"created_at_unix_secs\":8}";
+            "{\"role\":\"receptionist\",\"message\":\"message\",\"time_in_call_secs\":2}";
 
-        var instance =
-            TestJson.Deserialize<global::ElevenLabs.RealtimeConversationGroupResponseModel>(wire);
+        var instance = TestJson.Deserialize<global::ElevenLabs.ReceptionTranscriptTurn>(wire);
         var serialized = TestJson.Serialize(instance);
 
         JsonAssert.AreEquivalent(
             wire,
             serialized,
-            "global::ElevenLabs.RealtimeConversationGroupResponseModel did not round-trip."
+            "global::ElevenLabs.ReceptionTranscriptTurn did not round-trip."
         );
     }
 }

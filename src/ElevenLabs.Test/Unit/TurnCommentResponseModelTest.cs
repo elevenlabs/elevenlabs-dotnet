@@ -21,7 +21,7 @@ public class TurnCommentResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"turn_index\":2,\"comment\":\"comment\",\"created_at_unix_secs\":9,\"owner_user_id\":\"owner_user_id\"}";
+            "{\"turn_index\":3,\"comment\":\"comment\",\"created_at_unix_secs\":10,\"owner_user_id\":\"owner_user_id\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.TurnCommentResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

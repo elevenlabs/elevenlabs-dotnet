@@ -21,7 +21,7 @@ public class ReceptionUpdateProductRequestPatchTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"pricing_mode\":\"fixed\",\"intake_questions\":[{\"id\":\"intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"label\":\"nostrud\",\"kind\":\"text\",\"options\":[\"culpa\"],\"required\":false,\"is_active\":true}],\"groups\":[{\"label\":\"tempor labore\",\"rank\":10}],\"ungrouped_rank\":10,\"name\":\"eu es\",\"description\":\"dolor min\",\"price\":6.06,\"is_active\":true,\"orderable\":true,\"allowed_fulfillment_types\":[\"pickup\"],\"location_ids\":[\"location_ids\"],\"track_quantity\":true}";
+            "{\"pricing_mode\":\"fixed\",\"intake_questions\":[{\"id\":\"intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"label\":\"in pariatur s\",\"kind\":\"text\",\"options\":[\"sit laborum\"],\"required\":false,\"is_active\":true}],\"groups\":[{\"label\":\"molli\",\"rank\":7}],\"ungrouped_rank\":2,\"name\":\"magna\",\"description\":\"mollit l\",\"price\":7.38,\"is_active\":false,\"orderable\":false,\"allowed_fulfillment_types\":[\"pickup\"],\"location_ids\":[\"location_ids\"],\"track_quantity\":false}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Reception.ReceptionUpdateProductRequestPatch>(

@@ -21,7 +21,7 @@ public class OpenAiFunctionToolTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"type\":\"function\",\"name\":\"name\",\"description\":\"description\",\"parameters\":{\"key\":{}},\"response_timeout_secs\":4}";
+            "{\"type\":\"function\",\"name\":\"name\",\"description\":\"description\",\"parameters\":{\"key\":{}},\"response_timeout_secs\":10}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.OpenAiFunctionTool>(wire);
         var serialized = TestJson.Serialize(instance);

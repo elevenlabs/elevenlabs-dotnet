@@ -47,6 +47,9 @@ namespace ElevenLabs.Studio.Projects;
 public record ConvertChaptersRequest
 {
     [JsonIgnore]
+    public bool? RegenerateOutdated { get; set; }
+
+    [JsonIgnore]
     public string? XiApiKey { get; set; }
 
     /// <inheritdoc />

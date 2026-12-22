@@ -3,7 +3,7 @@ using NUnit.Framework;
 namespace ElevenLabs.Tests;
 
 /// <summary>
-/// Round-trip coverage for <c>global::ElevenLabs.Agents.CreateRealtimeConversationGroupRequestModel</c>.
+/// Round-trip coverage for <c>global::ElevenLabs.Agents.UpdateConversationGroupRequestModel</c>.
 /// </summary>
 /// <remarks>
 /// Asserts the wire document the model was built from comes back out of it unchanged — not merely
@@ -15,7 +15,7 @@ namespace ElevenLabs.Tests;
 /// compared an instance to itself.
 /// </remarks>
 [TestFixture]
-public class CreateRealtimeConversationGroupRequestModelTest
+public class UpdateConversationGroupRequestModelTest
 {
     [Test]
     public void RoundTripsThroughTheWireDocument()
@@ -23,7 +23,7 @@ public class CreateRealtimeConversationGroupRequestModelTest
         const string wire = "{\"title\":\"title\",\"description\":\"description\"}";
 
         var instance =
-            TestJson.Deserialize<global::ElevenLabs.Agents.CreateRealtimeConversationGroupRequestModel>(
+            TestJson.Deserialize<global::ElevenLabs.Agents.UpdateConversationGroupRequestModel>(
                 wire
             );
         var serialized = TestJson.Serialize(instance);
@@ -31,7 +31,7 @@ public class CreateRealtimeConversationGroupRequestModelTest
         JsonAssert.AreEquivalent(
             wire,
             serialized,
-            "global::ElevenLabs.Agents.CreateRealtimeConversationGroupRequestModel did not round-trip."
+            "global::ElevenLabs.Agents.UpdateConversationGroupRequestModel did not round-trip."
         );
     }
 }

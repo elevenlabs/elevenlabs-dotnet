@@ -191,3 +191,19 @@ public record RebaseBranchesRequest
         return JsonUtils.Serialize(this);
     }
 }
+
+[Serializable]
+public record RevertBranchesRequest
+{
+    [JsonIgnore]
+    public string? XiApiKey { get; set; }
+
+    [JsonIgnore]
+    public required global::ElevenLabs.Agents.BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost Body { get; set; }
+
+    /// <inheritdoc />
+    public override string ToString()
+    {
+        return JsonUtils.Serialize(this);
+    }
+}

@@ -20,8 +20,7 @@ public class SpeechEngineConfigTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire =
-            "{\"ws_url\":\"ws_url\",\"request_headers\":{\"key\":\"nisielit commod\"}}";
+        const string wire = "{\"ws_url\":\"ws_url\",\"request_headers\":{\"key\":\"sunt dolo\"}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SpeechEngineConfig>(wire);
         var serialized = TestJson.Serialize(instance);

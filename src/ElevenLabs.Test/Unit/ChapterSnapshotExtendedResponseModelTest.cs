@@ -21,7 +21,7 @@ public class ChapterSnapshotExtendedResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"chapter_snapshot_id\":\"chapter_snapshot_id\",\"project_id\":\"project_id\",\"chapter_id\":\"chapter_id\",\"created_at_unix\":5,\"name\":\"name\",\"character_alignments\":[{\"characters\":[\"characters\"],\"character_start_times_seconds\":[8.39],\"character_end_times_seconds\":[9.93]}]}";
+            "{\"chapter_snapshot_id\":\"chapter_snapshot_id\",\"project_id\":\"project_id\",\"chapter_id\":\"chapter_id\",\"created_at_unix\":0,\"name\":\"name\",\"character_alignments\":[{\"characters\":[\"characters\"],\"character_start_times_seconds\":[1.4],\"character_end_times_seconds\":[0.47]}]}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.ChapterSnapshotExtendedResponseModel>(wire);

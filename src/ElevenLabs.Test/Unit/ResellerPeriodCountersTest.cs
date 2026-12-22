@@ -21,7 +21,7 @@ public class ResellerPeriodCountersTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"credits_used\":1.98,\"overage_credits\":3.58,\"channel_pools\":[{\"channels\":[\"phone\"],\"units_used\":9.69}]}";
+            "{\"credits_used\":7.86,\"overage_credits\":8.65,\"channel_pools\":[{\"channels\":[\"phone\"],\"units_used\":3.34}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerPeriodCounters>(wire);
         var serialized = TestJson.Serialize(instance);

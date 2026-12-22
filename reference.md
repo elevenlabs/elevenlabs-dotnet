@@ -832,6 +832,7 @@ Convert Studio Project
 **Parameters:**
 
 - `projectId` (required)
+- `regenerateOutdated`
 
 ### `GetMutedTracksAsync`
 
@@ -867,6 +868,7 @@ Convert Chapter
 
 - `projectId` (required)
 - `chapterId` (required)
+- `regenerateOutdated`
 
 ### `ListAsync`
 
@@ -2023,6 +2025,54 @@ Stream Conversation Turn Events
 
 - `conversationId` (required)
 - `turnId` (required)
+
+### `ListAsync1`
+
+`GET /v1/reception/conversations`
+
+List Conversations
+
+**Parameters:**
+
+- `agentId`
+- `cursor`
+- `pageSize`
+- `callStartAfterUnix`
+- `callStartBeforeUnix`
+
+### `ListAsync2`
+
+`GET /v1/reception/customer-facing-agents/{agent_id}/conversations`
+
+List Receptionist Conversations
+
+**Parameters:**
+
+- `agentId` (required)
+- `cursor`
+- `pageSize`
+- `callStartAfterUnix`
+- `callStartBeforeUnix`
+
+### `GetAsync1`
+
+`GET /v1/reception/conversations/{conversation_id}`
+
+Get Conversation
+
+**Parameters:**
+
+- `conversationId` (required)
+
+### `GetRecordingAsync`
+
+`GET /v1/reception/conversations/{conversation_id}/recording`
+
+Get Conversation Recording
+
+**Parameters:**
+
+- `conversationId` (required)
 
 ## TwilioService
 
@@ -4003,6 +4053,17 @@ Rebase A Branch Onto Main
 - `agentId` (required)
 - `branchId` (required)
 - `sourceBranchId`
+
+### `RevertAsync`
+
+`POST /v1/convai/agents/{agent_id}/branches/{branch_id}/revert`
+
+Revert A Branch To A Version
+
+**Parameters:**
+
+- `agentId` (required)
+- `branchId` (required)
 
 ## VersionsService
 

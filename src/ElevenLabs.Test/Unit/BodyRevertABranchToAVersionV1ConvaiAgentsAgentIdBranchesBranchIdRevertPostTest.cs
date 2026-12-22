@@ -3,7 +3,7 @@ using NUnit.Framework;
 namespace ElevenLabs.Tests;
 
 /// <summary>
-/// Round-trip coverage for <c>global::ElevenLabs.RealtimeConversationGroupSharingSummary</c>.
+/// Round-trip coverage for <c>global::ElevenLabs.Agents.BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost</c>.
 /// </summary>
 /// <remarks>
 /// Asserts the wire document the model was built from comes back out of it unchanged — not merely
@@ -15,22 +15,24 @@ namespace ElevenLabs.Tests;
 /// compared an instance to itself.
 /// </remarks>
 [TestFixture]
-public class RealtimeConversationGroupSharingSummaryTest
+public class BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPostTest
 {
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"people_count\":8,\"shared_with_everyone\":false,\"everyone_role\":\"admin\"}";
+            "{\"version_id\":\"agtvrsn_0901k4aafjxxfxt93gd841r7tv5t\",\"expected_tip_version_id\":\"agtvrsn_0901k4aafjxxfxt93gd841r7tv5t\"}";
 
         var instance =
-            TestJson.Deserialize<global::ElevenLabs.RealtimeConversationGroupSharingSummary>(wire);
+            TestJson.Deserialize<global::ElevenLabs.Agents.BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost>(
+                wire
+            );
         var serialized = TestJson.Serialize(instance);
 
         JsonAssert.AreEquivalent(
             wire,
             serialized,
-            "global::ElevenLabs.RealtimeConversationGroupSharingSummary did not round-trip."
+            "global::ElevenLabs.Agents.BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost did not round-trip."
         );
     }
 }

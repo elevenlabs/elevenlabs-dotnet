@@ -21,7 +21,7 @@ public class AudioNativeEditContentResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"project_id\":\"project_id\",\"converting\":true,\"publishing\":false,\"html_snippet\":\"html_snippet\"}";
+            "{\"project_id\":\"project_id\",\"converting\":true,\"publishing\":true,\"html_snippet\":\"html_snippet\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AudioNativeEditContentResponseModel>(
             wire

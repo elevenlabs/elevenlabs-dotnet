@@ -60,6 +60,9 @@ public record AuthConnectionDependencies : IJsonOnDeserialized
     [JsonPropertyName("integration_connections")]
     public IEnumerable<DependentIntegrationConnectionIdentifier>? IntegrationConnections { get; set; }
 
+    [JsonPropertyName("environment_variables")]
+    public IEnumerable<DependentEnvironmentVariableIdentifier>? EnvironmentVariables { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 
@@ -100,6 +103,7 @@ public record AuthConnectionDependencies : IJsonOnDeserialized
             && ValueEquality.AreEqual(Tools, other.Tools)
             && ValueEquality.AreEqual(McpServers, other.McpServers)
             && ValueEquality.AreEqual(IntegrationConnections, other.IntegrationConnections)
+            && ValueEquality.AreEqual(EnvironmentVariables, other.EnvironmentVariables)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -112,6 +116,7 @@ public record AuthConnectionDependencies : IJsonOnDeserialized
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Tools);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(McpServers);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(IntegrationConnections);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(EnvironmentVariables);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

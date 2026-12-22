@@ -21,7 +21,7 @@ public class DetectedEntityTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"text\":\"text\",\"entity_type\":\"entity_type\",\"start_char\":2,\"end_char\":4}";
+            "{\"text\":\"text\",\"entity_type\":\"entity_type\",\"start_char\":3,\"end_char\":6}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DetectedEntity>(wire);
         var serialized = TestJson.Serialize(instance);

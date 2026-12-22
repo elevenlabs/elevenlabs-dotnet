@@ -108,7 +108,7 @@ public partial class ElevenLabsClient : IElevenLabsClient
             defaultHeaders.Add(
                 new global::System.Collections.Generic.KeyValuePair<string, string?>(
                     "X-Fern-SDK-Version",
-                    "1.5.0"
+                    "1.6.0"
                 )
             );
         }

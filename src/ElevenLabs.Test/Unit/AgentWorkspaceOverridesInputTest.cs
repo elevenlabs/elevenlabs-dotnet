@@ -21,7 +21,7 @@ public class AgentWorkspaceOverridesInputTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"conversation_initiation_client_data_webhook\":{\"url\":\"url\",\"request_headers\":{\"key\":\"consequat v\"}},\"webhooks\":{\"post_call_webhook_id\":\"post_call_webhook_id\",\"events\":[\"transcript\"],\"transcript_format\":\"json\",\"include_envelope\":true,\"exclude_transcript\":true,\"lite_payload\":true,\"audio_as_url\":true,\"send_audio\":false}}";
+            "{\"conversation_initiation_client_data_webhook\":{\"url\":\"url\",\"request_headers\":{\"key\":\"voluptate ut\"}},\"webhooks\":{\"post_call_webhook_id\":\"post_call_webhook_id\",\"events\":[\"transcript\"],\"transcript_format\":\"json\",\"include_envelope\":true,\"exclude_transcript\":true,\"lite_payload\":true,\"audio_as_url\":false,\"send_audio\":true}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AgentWorkspaceOverridesInput>(wire);
         var serialized = TestJson.Serialize(instance);

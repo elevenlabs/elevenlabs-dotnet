@@ -21,7 +21,7 @@ public class MessagesSearchResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"meta\":{\"total\":8,\"page\":5,\"page_size\":6},\"results\":[{\"conversation_id\":\"conversation_id\",\"agent_id\":\"agent_id\",\"agent_name\":\"agent_name\",\"transcript_index\":1,\"chunk_text\":\"chunk_text\",\"chunk_highlights\":[{\"value\":\"value\",\"is_hit\":true}],\"score\":5.73,\"conversation_start_time_unix_secs\":7}],\"next_cursor\":\"next_cursor\",\"has_more\":false}";
+            "{\"meta\":{\"total\":5,\"page\":6,\"page_size\":7},\"results\":[{\"conversation_id\":\"conversation_id\",\"agent_id\":\"agent_id\",\"agent_name\":\"agent_name\",\"transcript_index\":3,\"chunk_text\":\"chunk_text\",\"chunk_highlights\":[{\"value\":\"value\",\"is_hit\":false}],\"score\":2.78,\"conversation_start_time_unix_secs\":8}],\"next_cursor\":\"next_cursor\",\"has_more\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.MessagesSearchResponse>(wire);
         var serialized = TestJson.Serialize(instance);

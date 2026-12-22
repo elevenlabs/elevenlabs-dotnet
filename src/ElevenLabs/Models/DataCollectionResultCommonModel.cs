@@ -60,7 +60,7 @@ public record DataCollectionResultCommonModel : IJsonOnDeserialized
     public object? Value { get; set; }
 
     [JsonPropertyName("json_schema")]
-    public LiteralJsonSchemaProperty? JsonSchema { get; set; }
+    public DataCollectionJsonSchemaProperty? JsonSchema { get; set; }
 
     [JsonPropertyName("rationale")]
     public required string Rationale { get; set; }

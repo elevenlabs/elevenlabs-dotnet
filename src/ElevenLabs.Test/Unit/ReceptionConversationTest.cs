@@ -3,7 +3,7 @@ using NUnit.Framework;
 namespace ElevenLabs.Tests;
 
 /// <summary>
-/// Round-trip coverage for <c>global::ElevenLabs.Agents.UpdateRealtimeConversationGroupRequestModel</c>.
+/// Round-trip coverage for <c>global::ElevenLabs.ReceptionConversation</c>.
 /// </summary>
 /// <remarks>
 /// Asserts the wire document the model was built from comes back out of it unchanged — not merely
@@ -15,23 +15,21 @@ namespace ElevenLabs.Tests;
 /// compared an instance to itself.
 /// </remarks>
 [TestFixture]
-public class UpdateRealtimeConversationGroupRequestModelTest
+public class ReceptionConversationTest
 {
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"title\":\"title\",\"description\":\"description\"}";
+        const string wire =
+            "{\"conversation_id\":\"conversation_id\",\"workspace_id\":\"workspace_id\",\"agent_id\":\"agent_id\",\"channel\":\"phone\",\"direction\":\"inbound\",\"call_sid\":\"call_sid\",\"status\":\"initiated\",\"start_time_unix_secs\":2,\"call_duration_secs\":3,\"usage\":{\"channels\":[{\"channel\":\"phone\",\"quantity\":2.56}],\"llm_tokens\":[{\"charge_type\":\"llm_input_tokens\",\"model\":\"gpt-4o-mini\",\"quantity\":9.66}],\"state\":\"within_allowance\"},\"analysis\":{\"title\":\"title\",\"summary\":\"summary\",\"intent\":\"intent\",\"priority\":\"emergency\",\"is_spam\":false}}";
 
-        var instance =
-            TestJson.Deserialize<global::ElevenLabs.Agents.UpdateRealtimeConversationGroupRequestModel>(
-                wire
-            );
+        var instance = TestJson.Deserialize<global::ElevenLabs.ReceptionConversation>(wire);
         var serialized = TestJson.Serialize(instance);
 
         JsonAssert.AreEquivalent(
             wire,
             serialized,
-            "global::ElevenLabs.Agents.UpdateRealtimeConversationGroupRequestModel did not round-trip."
+            "global::ElevenLabs.ReceptionConversation did not round-trip."
         );
     }
 }

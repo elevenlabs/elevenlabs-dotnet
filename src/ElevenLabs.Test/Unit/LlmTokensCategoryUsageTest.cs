@@ -20,7 +20,7 @@ public class LlmTokensCategoryUsageTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"tokens\":6,\"price\":1.7}";
+        const string wire = "{\"tokens\":1,\"price\":6.29}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.LlmTokensCategoryUsage>(wire);
         var serialized = TestJson.Serialize(instance);

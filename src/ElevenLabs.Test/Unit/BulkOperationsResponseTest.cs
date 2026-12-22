@@ -21,7 +21,7 @@ public class BulkOperationsResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"bulk_operations\":[{\"batch_id\":\"batch_id\",\"operation\":\"operation\",\"status\":\"pending\",\"error\":{\"code\":\"code\",\"message\":\"message\"},\"counts\":{\"total\":7,\"succeeded\":4,\"failed\":5,\"pending\":0},\"created_at_unix\":10,\"updated_at_unix\":3,\"completed_at_unix\":2}],\"next_cursor\":\"next_cursor\",\"has_more\":true}";
+            "{\"bulk_operations\":[{\"batch_id\":\"batch_id\",\"operation\":\"operation\",\"status\":\"pending\",\"error\":{\"code\":\"code\",\"message\":\"message\"},\"counts\":{\"total\":3,\"succeeded\":5,\"failed\":5,\"pending\":2},\"created_at_unix\":7,\"updated_at_unix\":10,\"completed_at_unix\":2}],\"next_cursor\":\"next_cursor\",\"has_more\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.BulkOperationsResponse>(wire);
         var serialized = TestJson.Serialize(instance);

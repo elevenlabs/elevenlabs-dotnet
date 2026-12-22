@@ -21,7 +21,7 @@ public class RagIndexOverviewResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"total_used_bytes\":10,\"total_max_bytes\":10,\"models\":[{\"model\":\"e5_mistral_7b_instruct\",\"used_bytes\":3}]}";
+            "{\"total_used_bytes\":10,\"total_max_bytes\":9,\"models\":[{\"model\":\"e5_mistral_7b_instruct\",\"used_bytes\":1}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.RagIndexOverviewResponseModel>(wire);
         var serialized = TestJson.Serialize(instance);

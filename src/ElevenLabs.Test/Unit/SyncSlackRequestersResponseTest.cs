@@ -20,7 +20,7 @@ public class SyncSlackRequestersResponseTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"created_count\":0,\"existing_count\":9,\"skipped_count\":4}";
+        const string wire = "{\"created_count\":4,\"existing_count\":0,\"skipped_count\":6}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SyncSlackRequestersResponse>(wire);
         var serialized = TestJson.Serialize(instance);

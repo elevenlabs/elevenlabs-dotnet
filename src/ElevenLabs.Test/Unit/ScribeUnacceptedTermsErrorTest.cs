@@ -21,7 +21,7 @@ public class ScribeUnacceptedTermsErrorTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"unaccepted_terms\",\"error\":\"error\",\"channel_index\":3}";
+            "{\"message_type\":\"unaccepted_terms\",\"error\":\"error\",\"channel_index\":2}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ScribeUnacceptedTermsError>(wire);
         var serialized = TestJson.Serialize(instance);

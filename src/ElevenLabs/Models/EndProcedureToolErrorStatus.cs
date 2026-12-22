@@ -12,6 +12,8 @@ public readonly record struct EndProcedureToolErrorStatus : IStringEnum
 
     public static readonly EndProcedureToolErrorStatus InvalidId = new(Values.InvalidId);
 
+    public static readonly EndProcedureToolErrorStatus NotActive = new(Values.NotActive);
+
     public EndProcedureToolErrorStatus(string value)
     {
         Value = value;
@@ -112,5 +114,7 @@ public readonly record struct EndProcedureToolErrorStatus : IStringEnum
         public const string NotFound = "not_found";
 
         public const string InvalidId = "invalid_id";
+
+        public const string NotActive = "not_active";
     }
 }

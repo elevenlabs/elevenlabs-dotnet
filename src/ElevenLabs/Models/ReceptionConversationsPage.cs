@@ -44,23 +44,21 @@ using global::System.Text.Json.Serialization;
 namespace ElevenLabs;
 
 [Serializable]
-public record RealtimeConversationGroupsResponseModel : IJsonOnDeserialized
+public record ReceptionConversationsPage : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
-    [JsonPropertyName("conversation_groups")]
-    public IEnumerable<RealtimeConversationGroupResponseModel> ConversationGroups { get; set; } =
-        new List<RealtimeConversationGroupResponseModel>();
+    [JsonPropertyName("conversations")]
+    public IEnumerable<ReceptionConversation> Conversations { get; set; } =
+        new List<ReceptionConversation>();
 
-    /// <value>Cursor to pass to the next request to fetch the following page.</value>
     [JsonPropertyName("next_cursor")]
     public string? NextCursor { get; set; }
 
-    /// <value>Whether more conversation groups are available beyond this page.</value>
     [JsonPropertyName("has_more")]
-    public bool? HasMore { get; set; }
+    public required bool HasMore { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
@@ -77,7 +75,7 @@ public record RealtimeConversationGroupsResponseModel : IJsonOnDeserialized
     /// it is a transient deserialization sink whose contents are copied into
     /// AdditionalProperties, which IS compared here.
     /// </remarks>
-    public virtual bool Equals(RealtimeConversationGroupsResponseModel? other)
+    public virtual bool Equals(ReceptionConversationsPage? other)
     {
         if (other is null)
         {
@@ -99,7 +97,7 @@ public record RealtimeConversationGroupsResponseModel : IJsonOnDeserialized
         // large collections. Anchored on `true` so a model with no declared properties still emits
         // a valid expression.
         return true
-            && ValueEquality.AreEqual(ConversationGroups, other.ConversationGroups)
+            && ValueEquality.AreEqual(Conversations, other.Conversations)
             && ValueEquality.AreEqual(NextCursor, other.NextCursor)
             && ValueEquality.AreEqual(HasMore, other.HasMore)
             && AdditionalProperties.Equals(other.AdditionalProperties);
@@ -111,7 +109,7 @@ public record RealtimeConversationGroupsResponseModel : IJsonOnDeserialized
         unchecked
         {
             var hash = 17;
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(ConversationGroups);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Conversations);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(NextCursor);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(HasMore);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();

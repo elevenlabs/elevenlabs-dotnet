@@ -21,7 +21,7 @@ public class KbExternalSyncJobTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"type\":\"google_drive\",\"folder_id\":\"folder_id\",\"integration_connection_id\":\"integration_connection_id\",\"triggered_by\":\"on_demand\",\"status\":\"queued\",\"sync_type\":\"full\",\"items_identified\":7,\"items_processed\":9,\"error_message\":\"error_message\",\"started_at\":8,\"completed_at\":2,\"updated_at\":7,\"id\":\"id\",\"created_at\":4}";
+            "{\"type\":\"google_drive\",\"folder_id\":\"folder_id\",\"integration_connection_id\":\"integration_connection_id\",\"triggered_by\":\"on_demand\",\"status\":\"queued\",\"sync_type\":\"full\",\"items_identified\":5,\"items_processed\":9,\"error_message\":\"error_message\",\"started_at\":10,\"completed_at\":8,\"updated_at\":0,\"id\":\"id\",\"created_at\":10}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.KbExternalSyncJob>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -20,7 +20,7 @@ public class SegmentUpdateResponseTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"version\":7}";
+        const string wire = "{\"version\":6}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SegmentUpdateResponse>(wire);
         var serialized = TestJson.Serialize(instance);

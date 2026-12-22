@@ -43,25 +43,18 @@ using global::System.Text.Json.Serialization;
 
 namespace ElevenLabs;
 
-/// <summary>How widely a group is shared, besides its owner and workspace admins (who always have access).</summary>
 [Serializable]
-public record RealtimeConversationGroupSharingSummary : IJsonOnDeserialized
+public record DependentEnvironmentVariableIdentifier : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
-    /// <value>Distinct people besides the owner with access, whether shared directly or through a workspace group they belong to.</value>
-    [JsonPropertyName("people_count")]
-    public required int PeopleCount { get; set; }
+    [JsonPropertyName("id")]
+    public required string Id { get; set; }
 
-    /// <value>Whether every workspace member has access to the group.</value>
-    [JsonPropertyName("shared_with_everyone")]
-    public bool? SharedWithEveryone { get; set; }
-
-    /// <value>The preset role every workspace member has, when shared with everyone. None for a workspace custom role.</value>
-    [JsonPropertyName("everyone_role")]
-    public RealtimeConversationGroupSharingSummaryEveryoneRole? EveryoneRole { get; set; }
+    [JsonPropertyName("label")]
+    public required string Label { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
@@ -78,7 +71,7 @@ public record RealtimeConversationGroupSharingSummary : IJsonOnDeserialized
     /// it is a transient deserialization sink whose contents are copied into
     /// AdditionalProperties, which IS compared here.
     /// </remarks>
-    public virtual bool Equals(RealtimeConversationGroupSharingSummary? other)
+    public virtual bool Equals(DependentEnvironmentVariableIdentifier? other)
     {
         if (other is null)
         {
@@ -100,9 +93,8 @@ public record RealtimeConversationGroupSharingSummary : IJsonOnDeserialized
         // large collections. Anchored on `true` so a model with no declared properties still emits
         // a valid expression.
         return true
-            && ValueEquality.AreEqual(PeopleCount, other.PeopleCount)
-            && ValueEquality.AreEqual(SharedWithEveryone, other.SharedWithEveryone)
-            && ValueEquality.AreEqual(EveryoneRole, other.EveryoneRole)
+            && ValueEquality.AreEqual(Id, other.Id)
+            && ValueEquality.AreEqual(Label, other.Label)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -112,9 +104,8 @@ public record RealtimeConversationGroupSharingSummary : IJsonOnDeserialized
         unchecked
         {
             var hash = 17;
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(PeopleCount);
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(SharedWithEveryone);
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(EveryoneRole);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Id);
+            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Label);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

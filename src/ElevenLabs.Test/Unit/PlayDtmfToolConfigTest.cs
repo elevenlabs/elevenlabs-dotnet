@@ -21,7 +21,7 @@ public class PlayDtmfToolConfigTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"system_tool_type\":\"play_keypad_touch_tone\",\"use_out_of_band_dtmf\":true,\"suppress_turn_after_dtmf\":true}";
+            "{\"system_tool_type\":\"play_keypad_touch_tone\",\"use_out_of_band_dtmf\":true,\"suppress_turn_after_dtmf\":false}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PlayDtmfToolConfig>(wire);
         var serialized = TestJson.Serialize(instance);

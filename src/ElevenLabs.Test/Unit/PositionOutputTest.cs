@@ -20,7 +20,7 @@ public class PositionOutputTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"x\":0.77,\"y\":5.77}";
+        const string wire = "{\"x\":5.77,\"y\":5.63}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.PositionOutput>(wire);
         var serialized = TestJson.Serialize(instance);

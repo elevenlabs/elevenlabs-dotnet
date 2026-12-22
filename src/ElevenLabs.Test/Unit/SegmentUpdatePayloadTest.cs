@@ -20,7 +20,7 @@ public class SegmentUpdatePayloadTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"start_time\":9.91,\"end_time\":9.18,\"text\":\"text\"}";
+        const string wire = "{\"start_time\":8.62,\"end_time\":5.17,\"text\":\"text\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SegmentUpdatePayload>(wire);
         var serialized = TestJson.Serialize(instance);

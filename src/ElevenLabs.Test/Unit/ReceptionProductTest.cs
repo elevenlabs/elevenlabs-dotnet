@@ -21,7 +21,7 @@ public class ReceptionProductTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"pricing_mode\":\"fixed\",\"intake_questions\":[{\"id\":\"intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"label\":\"nostrud\",\"kind\":\"text\",\"options\":[\"culpa\"],\"required\":false,\"is_active\":true}],\"groups\":[{\"label\":\"tempor labore\",\"rank\":10}],\"ungrouped_rank\":4,\"name\":\"proident ve\",\"description\":\"dolore aute\",\"price\":4.07,\"is_active\":true,\"orderable\":true,\"allowed_fulfillment_types\":[\"pickup\"],\"location_ids\":[\"location_ids\"],\"stock\":{\"key\":8},\"id\":\"product_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"created_at_unix\":3,\"updated_at_unix\":8}";
+            "{\"pricing_mode\":\"fixed\",\"intake_questions\":[{\"id\":\"intakeq_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"label\":\"in pariatur s\",\"kind\":\"text\",\"options\":[\"sit laborum\"],\"required\":false,\"is_active\":true}],\"groups\":[{\"label\":\"molli\",\"rank\":7}],\"ungrouped_rank\":7,\"name\":\"Excepteur a\",\"description\":\"amet velit\",\"price\":4.27,\"is_active\":true,\"orderable\":true,\"allowed_fulfillment_types\":[\"pickup\"],\"location_ids\":[\"location_ids\"],\"stock\":{\"key\":2},\"id\":\"product_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"created_at_unix\":5,\"updated_at_unix\":6}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ReceptionProduct>(wire);
         var serialized = TestJson.Serialize(instance);

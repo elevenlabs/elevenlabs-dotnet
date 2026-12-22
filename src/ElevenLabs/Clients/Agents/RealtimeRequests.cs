@@ -72,7 +72,7 @@ public record CreateConversationGroupRealtimeRequest
     public string? XiApiKey { get; set; }
 
     [JsonIgnore]
-    public required global::ElevenLabs.Agents.CreateRealtimeConversationGroupRequestModel Body { get; set; }
+    public required global::ElevenLabs.Agents.CreateConversationGroupRequestModel Body { get; set; }
 
     /// <inheritdoc />
     public override string ToString()
@@ -101,7 +101,7 @@ public record UpdateConversationGroupRealtimeRequest
     public string? XiApiKey { get; set; }
 
     [JsonIgnore]
-    public required global::ElevenLabs.Agents.UpdateRealtimeConversationGroupRequestModel Body { get; set; }
+    public required global::ElevenLabs.Agents.UpdateConversationGroupRequestModel Body { get; set; }
 
     /// <inheritdoc />
     public override string ToString()

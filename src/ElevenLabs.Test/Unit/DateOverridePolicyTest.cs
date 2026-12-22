@@ -21,7 +21,7 @@ public class DateOverridePolicyTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"start_date\":\"2023-01-18\",\"end_date\":\"2023-05-02\",\"intervals\":[{\"start\":\"00:44\",\"end\":\"05:08\"}],\"name\":\"name\"}";
+            "{\"start_date\":\"2023-01-18\",\"end_date\":\"2023-05-02\",\"intervals\":[{\"start\":\"17:48\",\"end\":\"16:11\"}],\"name\":\"name\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DateOverridePolicy>(wire);
         var serialized = TestJson.Serialize(instance);

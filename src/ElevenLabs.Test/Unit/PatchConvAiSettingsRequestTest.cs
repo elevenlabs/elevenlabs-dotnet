@@ -21,7 +21,7 @@ public class PatchConvAiSettingsRequestTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"conversation_initiation_client_data_webhook\":{\"url\":\"url\",\"request_headers\":{\"key\":\"consequat v\"}},\"webhooks\":{\"post_call_webhook_id\":\"post_call_webhook_id\",\"events\":[\"transcript\"],\"transcript_format\":\"json\",\"include_envelope\":true,\"exclude_transcript\":true,\"lite_payload\":true,\"audio_as_url\":true,\"send_audio\":false},\"can_use_mcp_servers\":false,\"rag_retention_period_days\":10,\"conversation_embedding_retention_days\":286,\"default_livekit_stack\":\"standard\",\"user_memory\":{\"retention_days\":2362}}";
+            "{\"conversation_initiation_client_data_webhook\":{\"url\":\"url\",\"request_headers\":{\"key\":\"voluptate ut\"}},\"webhooks\":{\"post_call_webhook_id\":\"post_call_webhook_id\",\"events\":[\"transcript\"],\"transcript_format\":\"json\",\"include_envelope\":true,\"exclude_transcript\":true,\"lite_payload\":true,\"audio_as_url\":false,\"send_audio\":true},\"can_use_mcp_servers\":false,\"rag_retention_period_days\":10,\"conversation_embedding_retention_days\":45,\"default_livekit_stack\":\"standard\",\"user_memory\":{\"retention_days\":120}}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.Agents.PatchConvAiSettingsRequest>(
             wire

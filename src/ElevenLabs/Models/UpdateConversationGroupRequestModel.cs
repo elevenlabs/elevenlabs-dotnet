@@ -1,4 +1,4 @@
-using ElevenLabs.Agents;
+using ElevenLabs;
 using ElevenLabs.Agents.Conversations;
 using ElevenLabs.Agents.Dashboard;
 using ElevenLabs.Agents.KnowledgeBase;
@@ -41,33 +41,23 @@ using ElevenLabs.Workspace.Groups;
 using global::System.Text.Json;
 using global::System.Text.Json.Serialization;
 
-namespace ElevenLabs;
+namespace ElevenLabs.Agents;
 
+/// <summary>Only fields present in the request are applied; `description=None` clears it.</summary>
 [Serializable]
-public record RealtimeConversationGroupResponseModel : IJsonOnDeserialized
+public record UpdateConversationGroupRequestModel : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
-    [JsonPropertyName("id")]
-    public required string Id { get; set; }
-
+    /// <value>Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters.</value>
     [JsonPropertyName("title")]
-    public required string Title { get; set; }
+    public string? Title { get; set; }
 
+    /// <value>New description of the conversation group.</value>
     [JsonPropertyName("description")]
     public string? Description { get; set; }
-
-    [JsonPropertyName("access_info")]
-    public required ResourceAccessInfo AccessInfo { get; set; }
-
-    /// <value>How widely a group is shared, besides its owner and workspace admins (who always have access).</value>
-    [JsonPropertyName("sharing")]
-    public required RealtimeConversationGroupSharingSummary Sharing { get; set; }
-
-    [JsonPropertyName("created_at_unix_secs")]
-    public required int CreatedAtUnixSecs { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
@@ -84,7 +74,7 @@ public record RealtimeConversationGroupResponseModel : IJsonOnDeserialized
     /// it is a transient deserialization sink whose contents are copied into
     /// AdditionalProperties, which IS compared here.
     /// </remarks>
-    public virtual bool Equals(RealtimeConversationGroupResponseModel? other)
+    public virtual bool Equals(UpdateConversationGroupRequestModel? other)
     {
         if (other is null)
         {
@@ -106,12 +96,8 @@ public record RealtimeConversationGroupResponseModel : IJsonOnDeserialized
         // large collections. Anchored on `true` so a model with no declared properties still emits
         // a valid expression.
         return true
-            && ValueEquality.AreEqual(Id, other.Id)
             && ValueEquality.AreEqual(Title, other.Title)
             && ValueEquality.AreEqual(Description, other.Description)
-            && ValueEquality.AreEqual(AccessInfo, other.AccessInfo)
-            && ValueEquality.AreEqual(Sharing, other.Sharing)
-            && ValueEquality.AreEqual(CreatedAtUnixSecs, other.CreatedAtUnixSecs)
             && AdditionalProperties.Equals(other.AdditionalProperties);
     }
 
@@ -121,12 +107,8 @@ public record RealtimeConversationGroupResponseModel : IJsonOnDeserialized
         unchecked
         {
             var hash = 17;
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Id);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Title);
             hash = (hash * 31) + ValueEquality.GetHashCodeOf(Description);
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(AccessInfo);
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(Sharing);
-            hash = (hash * 31) + ValueEquality.GetHashCodeOf(CreatedAtUnixSecs);
             hash = (hash * 31) + AdditionalProperties.GetHashCode();
             return hash;
         }

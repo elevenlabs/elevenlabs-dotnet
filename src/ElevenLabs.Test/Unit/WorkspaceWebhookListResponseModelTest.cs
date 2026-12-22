@@ -21,7 +21,7 @@ public class WorkspaceWebhookListResponseModelTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"webhooks\":[{\"name\":\"name\",\"webhook_id\":\"webhook_id\",\"webhook_url\":\"webhook_url\",\"is_disabled\":false,\"is_auto_disabled\":true,\"created_at_unix\":10,\"auth_type\":\"hmac\",\"usage\":[{\"usage_type\":\"ConvAI Agent Settings\"}],\"events\":[\"voice_library_removal_notice\"],\"most_recent_failure_error_code\":7,\"most_recent_failure_timestamp\":3}]}";
+            "{\"webhooks\":[{\"name\":\"name\",\"webhook_id\":\"webhook_id\",\"webhook_url\":\"webhook_url\",\"is_disabled\":false,\"is_auto_disabled\":true,\"created_at_unix\":8,\"auth_type\":\"hmac\",\"usage\":[{\"usage_type\":\"ConvAI Agent Settings\"}],\"events\":[\"voice_library_removal_notice\"],\"most_recent_failure_error_code\":0,\"most_recent_failure_timestamp\":8}]}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.WorkspaceWebhookListResponseModel>(
             wire

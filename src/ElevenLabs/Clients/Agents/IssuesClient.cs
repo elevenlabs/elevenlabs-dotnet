@@ -324,7 +324,7 @@ public partial class IssuesClient
             )
         );
 
-    /// <summary>Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.</summary>
+    /// <summary>Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.</summary>
     public WithRawResponseTask<AgentIssueResponseModel> UpdateAsync(
         string issueId,
         UpdateIssuesRequest request,

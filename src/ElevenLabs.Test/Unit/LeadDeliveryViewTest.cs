@@ -21,7 +21,7 @@ public class LeadDeliveryViewTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"status\":\"pending\",\"stage\":\"queued\",\"sent_at_unix\":9,\"delivered_at_unix\":3,\"read_at_unix\":2,\"replied_at_unix\":4,\"failed_at_unix\":1,\"error_message\":\"error_message\"}";
+            "{\"status\":\"pending\",\"stage\":\"queued\",\"sent_at_unix\":1,\"delivered_at_unix\":1,\"read_at_unix\":3,\"replied_at_unix\":3,\"failed_at_unix\":10,\"error_message\":\"error_message\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.LeadDeliveryView>(wire);
         var serialized = TestJson.Serialize(instance);

@@ -21,7 +21,7 @@ public class FileRefreshStatusTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"status\":\"queued\",\"enqueued_at\":2,\"started_at\":4,\"completed_at\":3,\"last_synced_at\":0,\"error_message\":\"error_message\"}";
+            "{\"status\":\"queued\",\"enqueued_at\":10,\"started_at\":6,\"completed_at\":8,\"last_synced_at\":0,\"error_message\":\"error_message\"}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.FileRefreshStatus>(wire);
         var serialized = TestJson.Serialize(instance);

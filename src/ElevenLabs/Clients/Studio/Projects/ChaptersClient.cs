@@ -147,6 +147,7 @@ public partial class ChaptersClient
                     _service.ConvertAsync(
                         projectId,
                         chapterId,
+                        request.RegenerateOutdated,
                         request.XiApiKey,
                         cancellationToken: cancellationToken
                     )

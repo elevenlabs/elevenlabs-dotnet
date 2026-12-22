@@ -21,7 +21,7 @@ public class SubtitlingPartialSubtitleTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"message_type\":\"partial_subtitle\",\"cue_index\":6,\"lines\":[\"lines\"],\"start_ms\":7}";
+            "{\"message_type\":\"partial_subtitle\",\"cue_index\":1,\"lines\":[\"lines\"],\"start_ms\":4}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.SubtitlingPartialSubtitle>(wire);
         var serialized = TestJson.Serialize(instance);

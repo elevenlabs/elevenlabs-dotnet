@@ -21,7 +21,7 @@ public class ResellerEmailBrandingUpdateTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"brand_color\":\"#29419a\",\"button_text_color\":\"#dA0F2C\",\"language\":\"en\"}";
+            "{\"brand_color\":\"#9f1935\",\"button_text_color\":\"#1fc2D7\",\"language\":\"en\"}";
 
         var instance =
             TestJson.Deserialize<global::ElevenLabs.Reception.ResellerEmailBrandingUpdate>(wire);

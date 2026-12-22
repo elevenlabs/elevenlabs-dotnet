@@ -21,7 +21,7 @@ public class AgentRuleTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"title\":\"enim sunt cu\",\"description\":\"minim vo\",\"priority\":\"strict\",\"id\":\"rule_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"created_at_unix\":6,\"updated_at_unix\":6}";
+            "{\"title\":\"aliqua\",\"description\":\"voluptate \",\"priority\":\"strict\",\"id\":\"rule_4801jx8k3m5n7p9q2r4s6t8v0w2y\",\"created_at_unix\":3,\"updated_at_unix\":10}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.AgentRule>(wire);
         var serialized = TestJson.Serialize(instance);

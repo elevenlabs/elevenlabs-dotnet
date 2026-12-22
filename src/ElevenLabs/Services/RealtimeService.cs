@@ -152,7 +152,7 @@ internal class RealtimeService : BaseService
     /// <param name="search">If specified, only conversation groups whose title or description contains this string (case-insensitive) are returned.</param>
     /// <param name="cursor">Used for fetching next page. Cursor is returned in the response.</param>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
-    public async global::System.Threading.Tasks.Task<global::ElevenLabs.RealtimeConversationGroupsResponseModel> ListConversationGroupsAsync(
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.ConversationGroupsResponseModel> ListConversationGroupsAsync(
         long? pageSize = 100,
         string? search = null,
         string? cursor = null,
@@ -183,11 +183,11 @@ internal class RealtimeService : BaseService
         .ReadAsStringAsync()
 #endif
             .ConfigureAwait(false);
-        global::ElevenLabs.RealtimeConversationGroupsResponseModel result;
+        global::ElevenLabs.ConversationGroupsResponseModel result;
         try
         {
             result =
-                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.RealtimeConversationGroupsResponseModel>(
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.ConversationGroupsResponseModel>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;
@@ -208,8 +208,8 @@ internal class RealtimeService : BaseService
 
     /// <summary>Create a realtime conversation group owned by the current user.</summary>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
-    public async global::System.Threading.Tasks.Task<global::ElevenLabs.RealtimeConversationGroupResponseModel> CreateConversationGroupAsync(
-        global::ElevenLabs.Agents.CreateRealtimeConversationGroupRequestModel input,
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.ConversationGroupResponseModel> CreateConversationGroupAsync(
+        global::ElevenLabs.Agents.CreateConversationGroupRequestModel input,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
         CancellationToken cancellationToken = default
@@ -238,11 +238,11 @@ internal class RealtimeService : BaseService
         .ReadAsStringAsync()
 #endif
             .ConfigureAwait(false);
-        global::ElevenLabs.RealtimeConversationGroupResponseModel result;
+        global::ElevenLabs.ConversationGroupResponseModel result;
         try
         {
             result =
-                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.RealtimeConversationGroupResponseModel>(
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.ConversationGroupResponseModel>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;
@@ -264,7 +264,7 @@ internal class RealtimeService : BaseService
     /// <summary>Get a realtime conversation group by id.</summary>
     /// <param name="conversationGroupId">The id of a realtime conversation group.</param>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
-    public async global::System.Threading.Tasks.Task<global::ElevenLabs.RealtimeConversationGroupResponseModel> GetConversationGroupAsync(
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.ConversationGroupResponseModel> GetConversationGroupAsync(
         string conversationGroupId,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
@@ -297,11 +297,11 @@ internal class RealtimeService : BaseService
         .ReadAsStringAsync()
 #endif
             .ConfigureAwait(false);
-        global::ElevenLabs.RealtimeConversationGroupResponseModel result;
+        global::ElevenLabs.ConversationGroupResponseModel result;
         try
         {
             result =
-                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.RealtimeConversationGroupResponseModel>(
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.ConversationGroupResponseModel>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;
@@ -323,8 +323,8 @@ internal class RealtimeService : BaseService
     /// <summary>Rename or re-describe a realtime conversation group.</summary>
     /// <param name="conversationGroupId">The id of a realtime conversation group.</param>
     /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
-    public async global::System.Threading.Tasks.Task<global::ElevenLabs.RealtimeConversationGroupResponseModel> UpdateConversationGroupAsync(
-        global::ElevenLabs.Agents.UpdateRealtimeConversationGroupRequestModel input,
+    public async global::System.Threading.Tasks.Task<global::ElevenLabs.ConversationGroupResponseModel> UpdateConversationGroupAsync(
+        global::ElevenLabs.Agents.UpdateConversationGroupRequestModel input,
         string conversationGroupId,
         string? xiApiKey = null,
         RequestConfig? requestConfig = null,
@@ -360,11 +360,11 @@ internal class RealtimeService : BaseService
         .ReadAsStringAsync()
 #endif
             .ConfigureAwait(false);
-        global::ElevenLabs.RealtimeConversationGroupResponseModel result;
+        global::ElevenLabs.ConversationGroupResponseModel result;
         try
         {
             result =
-                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.RealtimeConversationGroupResponseModel>(
+                global::System.Text.Json.JsonSerializer.Deserialize<global::ElevenLabs.ConversationGroupResponseModel>(
                     responseBody,
                     _jsonSerializerOptions
                 )!;

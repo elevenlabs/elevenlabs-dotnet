@@ -20,7 +20,7 @@ public class ResellerChannelUsageTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"channel\":\"phone\",\"quantity\":9.56}";
+        const string wire = "{\"channel\":\"phone\",\"quantity\":2.56}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ResellerChannelUsage>(wire);
         var serialized = TestJson.Serialize(instance);

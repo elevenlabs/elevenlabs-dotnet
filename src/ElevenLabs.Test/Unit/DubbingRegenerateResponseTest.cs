@@ -21,7 +21,7 @@ public class DubbingRegenerateResponseTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"regenerated_segment_ids\":[\"regenerated_segment_ids\"],\"regenerated_seconds\":2.38,\"charged_seconds\":9.91,\"free_regeneration_seconds_remaining\":7.54}";
+            "{\"regenerated_segment_ids\":[\"regenerated_segment_ids\"],\"regenerated_seconds\":7.7,\"charged_seconds\":5.97,\"free_regeneration_seconds_remaining\":1.53}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.DubbingRegenerateResponse>(wire);
         var serialized = TestJson.Serialize(instance);

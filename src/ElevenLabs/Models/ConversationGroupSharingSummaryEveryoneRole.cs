@@ -5,28 +5,22 @@ using global::System.Text.Json.Serialization;
 namespace ElevenLabs;
 
 [JsonConverter(
-    typeof(RealtimeConversationGroupSharingSummaryEveryoneRole.RealtimeConversationGroupSharingSummaryEveryoneRoleSerializer)
+    typeof(ConversationGroupSharingSummaryEveryoneRole.ConversationGroupSharingSummaryEveryoneRoleSerializer)
 )]
 [Serializable]
-public readonly record struct RealtimeConversationGroupSharingSummaryEveryoneRole : IStringEnum
+public readonly record struct ConversationGroupSharingSummaryEveryoneRole : IStringEnum
 {
-    public static readonly RealtimeConversationGroupSharingSummaryEveryoneRole Admin = new(
-        Values.Admin
-    );
+    public static readonly ConversationGroupSharingSummaryEveryoneRole Admin = new(Values.Admin);
 
-    public static readonly RealtimeConversationGroupSharingSummaryEveryoneRole Editor = new(
-        Values.Editor
-    );
+    public static readonly ConversationGroupSharingSummaryEveryoneRole Editor = new(Values.Editor);
 
-    public static readonly RealtimeConversationGroupSharingSummaryEveryoneRole Commenter = new(
+    public static readonly ConversationGroupSharingSummaryEveryoneRole Commenter = new(
         Values.Commenter
     );
 
-    public static readonly RealtimeConversationGroupSharingSummaryEveryoneRole Viewer = new(
-        Values.Viewer
-    );
+    public static readonly ConversationGroupSharingSummaryEveryoneRole Viewer = new(Values.Viewer);
 
-    public RealtimeConversationGroupSharingSummaryEveryoneRole(string value)
+    public ConversationGroupSharingSummaryEveryoneRole(string value)
     {
         Value = value;
     }
@@ -39,9 +33,9 @@ public readonly record struct RealtimeConversationGroupSharingSummaryEveryoneRol
     /// <summary>
     /// Create a string enum with the given value.
     /// </summary>
-    public static RealtimeConversationGroupSharingSummaryEveryoneRole FromCustom(string value)
+    public static ConversationGroupSharingSummaryEveryoneRole FromCustom(string value)
     {
-        return new RealtimeConversationGroupSharingSummaryEveryoneRole(value);
+        return new ConversationGroupSharingSummaryEveryoneRole(value);
     }
 
     public bool Equals(string? other)
@@ -58,27 +52,25 @@ public readonly record struct RealtimeConversationGroupSharingSummaryEveryoneRol
     }
 
     public static bool operator ==(
-        RealtimeConversationGroupSharingSummaryEveryoneRole value1,
+        ConversationGroupSharingSummaryEveryoneRole value1,
         string value2
     ) => value1.Value.Equals(value2);
 
     public static bool operator !=(
-        RealtimeConversationGroupSharingSummaryEveryoneRole value1,
+        ConversationGroupSharingSummaryEveryoneRole value1,
         string value2
     ) => !value1.Value.Equals(value2);
 
-    public static explicit operator string(
-        RealtimeConversationGroupSharingSummaryEveryoneRole value
-    ) => value.Value;
+    public static explicit operator string(ConversationGroupSharingSummaryEveryoneRole value) =>
+        value.Value;
 
-    public static explicit operator RealtimeConversationGroupSharingSummaryEveryoneRole(
-        string value
-    ) => new(value);
+    public static explicit operator ConversationGroupSharingSummaryEveryoneRole(string value) =>
+        new(value);
 
-    internal class RealtimeConversationGroupSharingSummaryEveryoneRoleSerializer
-        : JsonConverter<RealtimeConversationGroupSharingSummaryEveryoneRole>
+    internal class ConversationGroupSharingSummaryEveryoneRoleSerializer
+        : JsonConverter<ConversationGroupSharingSummaryEveryoneRole>
     {
-        public override RealtimeConversationGroupSharingSummaryEveryoneRole Read(
+        public override ConversationGroupSharingSummaryEveryoneRole Read(
             ref Utf8JsonReader reader,
             global::System.Type typeToConvert,
             JsonSerializerOptions options
@@ -89,19 +81,19 @@ public readonly record struct RealtimeConversationGroupSharingSummaryEveryoneRol
                 ?? throw new global::System.Exception(
                     "The JSON value could not be read as a string."
                 );
-            return new RealtimeConversationGroupSharingSummaryEveryoneRole(stringValue);
+            return new ConversationGroupSharingSummaryEveryoneRole(stringValue);
         }
 
         public override void Write(
             Utf8JsonWriter writer,
-            RealtimeConversationGroupSharingSummaryEveryoneRole value,
+            ConversationGroupSharingSummaryEveryoneRole value,
             JsonSerializerOptions options
         )
         {
             writer.WriteStringValue(value.Value);
         }
 
-        public override RealtimeConversationGroupSharingSummaryEveryoneRole ReadAsPropertyName(
+        public override ConversationGroupSharingSummaryEveryoneRole ReadAsPropertyName(
             ref Utf8JsonReader reader,
             global::System.Type typeToConvert,
             JsonSerializerOptions options
@@ -112,12 +104,12 @@ public readonly record struct RealtimeConversationGroupSharingSummaryEveryoneRol
                 ?? throw new global::System.Exception(
                     "The JSON property name could not be read as a string."
                 );
-            return new RealtimeConversationGroupSharingSummaryEveryoneRole(stringValue);
+            return new ConversationGroupSharingSummaryEveryoneRole(stringValue);
         }
 
         public override void WriteAsPropertyName(
             Utf8JsonWriter writer,
-            RealtimeConversationGroupSharingSummaryEveryoneRole value,
+            ConversationGroupSharingSummaryEveryoneRole value,
             JsonSerializerOptions options
         )
         {

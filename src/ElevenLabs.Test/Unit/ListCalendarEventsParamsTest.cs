@@ -21,7 +21,7 @@ public class ListCalendarEventsParamsTest
     public void RoundTripsThroughTheWireDocument()
     {
         const string wire =
-            "{\"smb_tool_type\":\"list_calendar_events\",\"include_cancelled\":false}";
+            "{\"smb_tool_type\":\"list_calendar_events\",\"include_cancelled\":true}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.ListCalendarEventsParams>(wire);
         var serialized = TestJson.Serialize(instance);

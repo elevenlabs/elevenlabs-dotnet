@@ -20,7 +20,7 @@ public class VadScoreVadScoreEventTest
     [Test]
     public void RoundTripsThroughTheWireDocument()
     {
-        const string wire = "{\"vad_score\":3.64}";
+        const string wire = "{\"vad_score\":0.58}";
 
         var instance = TestJson.Deserialize<global::ElevenLabs.VadScoreVadScoreEvent>(wire);
         var serialized = TestJson.Serialize(instance);

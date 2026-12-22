@@ -63,6 +63,7 @@ internal class BranchesService : BaseService
     private RequestConfig? _mergeAsyncConfig;
     private RequestConfig? _previewRebaseAsyncConfig;
     private RequestConfig? _rebaseAsyncConfig;
+    private RequestConfig? _revertAsyncConfig;
 
     internal BranchesService(global::ElevenLabs.Http.Client httpClient)
         : base(httpClient) { }
@@ -144,6 +145,16 @@ internal class BranchesService : BaseService
     public BranchesService SetRebaseAsyncConfig(RequestConfig config)
     {
         _rebaseAsyncConfig = config;
+        return this;
+    }
+
+    /// <summary>
+    /// Sets method-level configuration for <c>RevertAsync</c>.
+    /// Method-level config overrides service-level config but is overridden by per-request config.
+    /// </summary>
+    public BranchesService SetRevertAsyncConfig(RequestConfig config)
+    {
+        _revertAsyncConfig = config;
         return this;
     }
 
@@ -661,6 +672,73 @@ internal class BranchesService : BaseService
             .SetPathParameter("agent_id", agentId)
             .SetPathParameter("branch_id", branchId)
             .SetOptionalQueryParameter("source_branch_id", sourceBranchId)
+            .SetOptionalHeader("xi-api-key", xiApiKey)
+            .SetContentAsJson(input, _jsonSerializerOptions)
+            .Build();
+
+        var response = await ExecuteAsync(request, resolvedConfig, cancellationToken)
+            .ConfigureAwait(false);
+
+        // Standard deserialization
+        // Read the body first so a decode failure can report the bytes that caused it.
+        var responseBody = await response
+            .Content
+#if NET5_0_OR_GREATER
+            .ReadAsStringAsync(cancellationToken)
+#else
+        .ReadAsStringAsync()
+#endif
+            .ConfigureAwait(false);
+        object result;
+        try
+        {
+            result = global::System.Text.Json.JsonSerializer.Deserialize<object>(
+                responseBody,
+                _jsonSerializerOptions
+            )!;
+        }
+        catch (global::System.Text.Json.JsonException exception)
+        {
+            throw new ElevenLabs.ElevenLabsClientApiException(
+                "Failed to deserialize response",
+                (int)response.StatusCode,
+                responseBody,
+                exception,
+                rawResponse: ElevenLabs.Core.RawResponseFactory.FromHttpResponseMessage(response)
+            );
+        }
+
+        return result;
+    }
+
+    /// <summary>Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.</summary>
+    /// <param name="agentId">The id of an agent. This is returned on agent creation.</param>
+    /// <param name="branchId">Unique identifier for the branch.</param>
+    /// <param name="xiApiKey">Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.</param>
+    public async global::System.Threading.Tasks.Task<object> RevertAsync(
+        global::ElevenLabs.Agents.BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost input,
+        string agentId,
+        string branchId,
+        string? xiApiKey = null,
+        RequestConfig? requestConfig = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (input is null)
+            throw new ArgumentNullException(nameof(input));
+        if (agentId is null)
+            throw new ArgumentNullException(nameof(agentId));
+        if (branchId is null)
+            throw new ArgumentNullException(nameof(branchId));
+
+        var resolvedConfig = GetResolvedConfig(_revertAsyncConfig, requestConfig);
+
+        var request = new RequestBuilder(
+            HttpMethod.Post,
+            "v1/convai/agents/{agent_id}/branches/{branch_id}/revert"
+        )
+            .SetPathParameter("agent_id", agentId)
+            .SetPathParameter("branch_id", branchId)
             .SetOptionalHeader("xi-api-key", xiApiKey)
             .SetContentAsJson(input, _jsonSerializerOptions)
             .Build();

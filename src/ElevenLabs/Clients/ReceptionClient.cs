@@ -57,6 +57,7 @@ public partial class ReceptionClient
     {
         Receptionists = new ReceptionistsClient(httpClient);
         Team = new ElevenLabs.Reception.TeamClient(httpClient);
+        Conversations = new ElevenLabs.Reception.ConversationsClient(httpClient);
         PhoneNumbers = new ElevenLabs.Reception.PhoneNumbersClient(httpClient);
         Assets = new ElevenLabs.Reception.AssetsClient(httpClient);
         Workspaces = new ElevenLabs.Reception.WorkspacesClient(httpClient);
@@ -78,6 +79,7 @@ public partial class ReceptionClient
 
     public IReceptionistsClient Receptionists { get; }
     public ElevenLabs.Reception.ITeamClient Team { get; }
+    public ElevenLabs.Reception.IConversationsClient Conversations { get; }
     public ElevenLabs.Reception.IPhoneNumbersClient PhoneNumbers { get; }
     public ElevenLabs.Reception.IAssetsClient Assets { get; }
     public ElevenLabs.Reception.IWorkspacesClient Workspaces { get; }

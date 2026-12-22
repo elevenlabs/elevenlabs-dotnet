@@ -53,7 +53,7 @@ public record LiteralJsonSchemaProperty : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     [JsonPropertyName("type")]
-    public required OneOf<Type11, IEnumerable<string>> Type { get; set; }
+    public required OneOf<Type12, IEnumerable<string>> Type { get; set; }
 
     /// <value>The description of the property. When set, the LLM will provide the value based on this description. Mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.</value>
     [JsonPropertyName("description")]

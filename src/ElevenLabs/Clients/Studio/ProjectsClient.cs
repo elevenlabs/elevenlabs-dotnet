@@ -256,6 +256,7 @@ public partial class ProjectsClient
                 () =>
                     _service.ConvertAsync(
                         projectId,
+                        request.RegenerateOutdated,
                         request.XiApiKey,
                         cancellationToken: cancellationToken
                     )
