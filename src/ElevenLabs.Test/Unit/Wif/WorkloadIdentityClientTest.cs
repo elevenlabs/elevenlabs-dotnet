@@ -160,6 +160,22 @@ public class WorkloadIdentityClientTest : WifTestSupport
     }
 
     [Test]
+    public void ACallersHttpClientWithADefaultApiKeyIsRefused()
+    {
+        var withKey = new HttpClient();
+        withKey.DefaultRequestHeaders.Add("xi-api-key", "default-key");
+        var e = ExpectWif(WorkloadIdentityErrorCategory.ConfigInvalid, () => _ = Client(StaticCredentials(), withKey));
+        Assert.That(
+            e.Message,
+            Is.EqualTo(
+                "ElevenLabs WIF config_invalid: the HttpClient sends a default xi-api-key; remove it to use workload identity credentials"
+            )
+        );
+        Assert.That(e.Message, Does.Not.Contain("default-key"));
+        Assert.That(_server.Count, Is.EqualTo(0));
+    }
+
+    [Test]
     public void APlainHttpBaseUrlOffLoopbackIsRefused()
     {
         var e = ExpectWif(

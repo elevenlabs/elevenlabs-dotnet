@@ -112,6 +112,17 @@ public class Client
         );
         if (_workloadIdentity != null)
         {
+            // HttpClient adds its default headers back on every send, so one carrying an API key can't be used.
+            if (
+                options?.HttpClient.DefaultRequestHeaders.Contains(
+                    global::ElevenLabs.Wif.WorkloadIdentityAuth.ApiKeyHeader
+                ) == true
+            )
+            {
+                throw global::ElevenLabs.Wif.WorkloadIdentityException.ConfigInvalid(
+                    "the HttpClient sends a default xi-api-key; remove it to use workload identity credentials"
+                );
+            }
             headers = global::ElevenLabs.Wif.WorkloadIdentityAuth.WithoutApiKey(headers);
             HandshakeCredentials = _workloadIdentity.HandshakeCredentialsAsync;
             _httpClient = new HttpClient(
