@@ -1084,6 +1084,40 @@ public class WorkloadIdentityInternalTest : WifTestSupport
         );
     }
 
+    // --- Find
+
+    [Test]
+    public void FindVisitsNestedAggregatesOnce()
+    {
+        Exception nested = new InvalidOperationException("not WIF");
+        for (var i = 0; i < 26; i++)
+        {
+            nested = new AggregateException(nested);
+        }
+        var timer = global::System.Diagnostics.Stopwatch.StartNew();
+        Assert.That(WorkloadIdentityException.Find(nested), Is.Null);
+        Assert.That(timer.Elapsed, Is.LessThan(TimeSpan.FromMilliseconds(500)));
+    }
+
+    [Test]
+    public void FindStillReachesEveryBranch()
+    {
+        var wif = WorkloadIdentityException.ExchangeUnavailable("x");
+        Assert.That(WorkloadIdentityException.Find(wif), Is.SameAs(wif));
+        Assert.That(WorkloadIdentityException.Find(new InvalidOperationException("outer", wif)), Is.SameAs(wif));
+        Assert.That(
+            WorkloadIdentityException.Find(new AggregateException(new InvalidOperationException("first"), wif)),
+            Is.SameAs(wif)
+        );
+        Assert.That(
+            WorkloadIdentityException.Find(
+                new AggregateException(new AggregateException(new InvalidOperationException("wrapped", wif)))
+            ),
+            Is.SameAs(wif)
+        );
+        Assert.That(WorkloadIdentityException.Find(null), Is.Null);
+    }
+
     // --- auth_error over WebSocket
 
     [Test]

@@ -67,6 +67,8 @@ public class WorkloadIdentityException : ElevenLabsClientException
                         return found;
                     }
                 }
+                // InnerException is InnerExceptions[0], already searched: going on would search it twice.
+                return null;
             }
         }
         return null;
