@@ -35,12 +35,12 @@ internal sealed class WorkloadIdentityAuth
 
     private WorkloadIdentityAuth(
         WorkloadIdentityCredentials credentials,
-        HttpMessageHandler transport,
+        HttpMessageInvoker transport,
         ILogger logger
     )
     {
         _credentials = credentials;
-        _transport = new HttpMessageInvoker(transport, disposeHandler: false);
+        _transport = transport;
         _logger = logger;
     }
 
@@ -56,7 +56,7 @@ internal sealed class WorkloadIdentityAuth
     internal static WorkloadIdentityAuth? Resolve(
         string? apiKey,
         WorkloadIdentityCredentials? credentials,
-        HttpMessageHandler transport,
+        HttpMessageInvoker transport,
         ILogger logger,
         string? optionsApiKey = null
     )

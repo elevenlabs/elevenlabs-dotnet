@@ -134,7 +134,7 @@ internal sealed class Exchanger
         }
         using var request = new HttpRequestMessage(HttpMethod.Post, _url)
         {
-            Content = new FormUrlEncodedContent(form),
+            Content = new OneShotContent(form),
         };
         var sentAt = WifClock.Now();
         int status;
@@ -167,6 +167,11 @@ internal sealed class Exchanger
             catch (WorkloadIdentityException)
             {
                 throw;
+            }
+            catch (Exception e) when (OneShotContent.WasReplayed(e))
+            {
+                // A caller's client followed a 307/308 and tried to send the body again; it never left.
+                throw WorkloadIdentityException.ExchangeUnavailable("the exchange was redirected");
             }
             catch (Exception e)
             {
@@ -421,5 +426,55 @@ internal sealed class Exchanger
         {
             return null;
         }
+    }
+}
+
+/// <summary>
+/// The exchange form, writable once: a caller's client that follows a 307/308 would resend the subject token to
+/// the redirect target, and fails here instead, before any of the body goes out.
+/// </summary>
+internal sealed class OneShotContent : HttpContent
+{
+    private readonly byte[] _body;
+    private int _sent;
+
+    internal OneShotContent(IEnumerable<KeyValuePair<string, string>> form)
+    {
+        using var encoded = new FormUrlEncodedContent(form);
+        _body = encoded.ReadAsByteArrayAsync().GetAwaiter().GetResult();
+        Headers.ContentType = encoded.Headers.ContentType;
+    }
+
+    protected override Task SerializeToStreamAsync(Stream stream, System.Net.TransportContext? context)
+    {
+        if (Interlocked.Exchange(ref _sent, 1) != 0)
+        {
+            throw new ReplayedException();
+        }
+        return stream.WriteAsync(_body, 0, _body.Length);
+    }
+
+    protected override bool TryComputeLength(out long length)
+    {
+        length = _body.Length;
+        return true;
+    }
+
+    internal static bool WasReplayed(Exception? e)
+    {
+        for (; e != null; e = e.InnerException)
+        {
+            if (e is ReplayedException)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private sealed class ReplayedException : InvalidOperationException
+    {
+        internal ReplayedException()
+            : base("the exchange body was sent again") { }
     }
 }

@@ -60,7 +60,12 @@ public class WorkloadIdentityClientTest : WifTestSupport
     private HttpClient Bound(HttpMessageHandler? inner = null, string? baseUrl = null)
     {
         inner ??= new HttpClientHandler();
-        var auth = WorkloadIdentityAuth.Resolve(null, StaticCredentials(), inner, Logger())!;
+        var auth = WorkloadIdentityAuth.Resolve(
+            null,
+            StaticCredentials(),
+            new HttpMessageInvoker(inner, disposeHandler: false),
+            Logger()
+        )!;
         auth.Bind(new Uri(baseUrl ?? _server.Url));
         return new HttpClient(new WorkloadIdentityHandler(auth, inner, true));
     }
@@ -519,6 +524,22 @@ public class WorkloadIdentityClientTest : WifTestSupport
         );
         Assert.That(e.Message, Is.EqualTo("ElevenLabs WIF exchange_unavailable: the exchange was redirected"));
         Assert.That(ApiCalls.Where(c => c.Path == "/v1/user"), Is.Empty);
+    }
+
+    [TestCase(307)]
+    [TestCase(308)]
+    public async Task ACrossOriginBodyKeepingRedirectNeverReceivesTheSourceToken(int status)
+    {
+        using var other = new LoopbackServer { Handler = _ => Reply.Token("stolen", 3600) };
+        _exchangeAnswers.Enqueue(new Reply { Status = status }.With("Location", other.Url + "v1/oidc/token"));
+        var e = await ExpectWif(
+            WorkloadIdentityErrorCategory.ExchangeUnavailable,
+            () => Client(StaticCredentials()).User.GetAsync(new GetUserRequest())
+        );
+        Assert.That(e.Message, Is.EqualTo("ElevenLabs WIF exchange_unavailable: the exchange was redirected"));
+        Assert.That(Exchanges, Has.Count.EqualTo(1), "a redirect is not retried");
+        Assert.That(other.All.Where(r => (r.Body ?? "").Contains(SourceToken)), Is.Empty);
+        Assert.That(ApiCalls, Is.Empty);
     }
 
     [Test]

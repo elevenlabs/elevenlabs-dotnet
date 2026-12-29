@@ -102,11 +102,12 @@ public class Client
                     )
             ).Value,
             options?.WorkloadIdentity,
-            // The exchange goes through the caller's HttpClient, below the SDK's retries (it has its own). With
-            // the SDK's default client it uses its own, which never follows a redirect.
+            // The exchange calls the caller's HttpClient directly: below the SDK's retries (it has its own), and
+            // past the generated transport, which buffers request bodies and so would let a followed 307/308
+            // resend the subject token. With the SDK's default client it uses its own, which never redirects.
             options == null || global::ElevenLabs.Wif.DefaultHttpClients.IsDefault(options.HttpClient)
-                ? global::ElevenLabs.Wif.SourceHttp.InternetHandler
-                : transport is DelegatingHandler { InnerHandler: { } inner } ? inner : transport,
+                ? new HttpMessageInvoker(global::ElevenLabs.Wif.SourceHttp.InternetHandler, disposeHandler: false)
+                : options.HttpClient,
             global::ElevenLabs.Wif.WorkloadIdentityAuth.LoggerFrom(options?.LoggerFactory),
             options?.ApiKey
         );
