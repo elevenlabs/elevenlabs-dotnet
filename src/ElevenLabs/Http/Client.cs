@@ -80,19 +80,61 @@ public class Client
         >>? defaultHeaders = null
     )
     {
-        _httpClient =
-            handler == null
-                ? new HttpClient(CreateDefaultTransport())
-                : new HttpClient(handler, disposeHandler);
-        _httpClient.BaseAddress = config?.Environment?.Uri ?? Environment.Production.Uri;
-        _defaultHeaders = global::System.Linq.Enumerable.ToArray(
+        // Hand-written (see .fernignore): workload identity federation. ClientOptions reaches this
+        // constructor only through the default headers, as an internal marker header.
+        var (options, headers) = global::ElevenLabs.Wif.ClientOptionsMarker.Take(
             defaultHeaders
                 ?? global::System.Array.Empty<global::System.Collections.Generic.KeyValuePair<
                     string,
                     string?
                 >>()
         );
+        var transport = handler ?? CreateDefaultTransport();
+        _workloadIdentity = global::ElevenLabs.Wif.WorkloadIdentityAuth.Resolve(
+            global::System.Linq.Enumerable.FirstOrDefault(
+                headers,
+                h =>
+                    h.Value != null
+                    && string.Equals(
+                        h.Key,
+                        global::ElevenLabs.Wif.WorkloadIdentityAuth.ApiKeyHeader,
+                        StringComparison.OrdinalIgnoreCase
+                    )
+            ).Value,
+            options?.WorkloadIdentity,
+            // The exchange goes through the caller's HttpClient, below the SDK's retries (it has its own). With
+            // the SDK's default client it uses its own, which never follows a redirect.
+            options == null || global::ElevenLabs.Wif.DefaultHttpClients.IsDefault(options.HttpClient)
+                ? global::ElevenLabs.Wif.SourceHttp.InternetHandler
+                : transport is DelegatingHandler { InnerHandler: { } inner } ? inner : transport,
+            global::ElevenLabs.Wif.WorkloadIdentityAuth.LoggerFrom(options?.LoggerFactory)
+        );
+        if (_workloadIdentity != null)
+        {
+            headers = global::ElevenLabs.Wif.WorkloadIdentityAuth.WithoutApiKey(headers);
+            HandshakeCredentials = _workloadIdentity.HandshakeCredentialsAsync;
+            _httpClient = new HttpClient(
+                new global::ElevenLabs.Wif.WorkloadIdentityHandler(
+                    _workloadIdentity,
+                    transport,
+                    handler == null || disposeHandler
+                )
+            );
+        }
+        else
+        {
+            headers = global::ElevenLabs.Wif.WorkloadIdentityAuth.WithEnvironmentApiKey(headers);
+            _httpClient =
+                handler == null ? new HttpClient(transport) : new HttpClient(handler, disposeHandler);
+        }
+        _httpClient.BaseAddress = config?.Environment?.Uri ?? Environment.Production.Uri;
+        _defaultHeaders = headers;
     }
+
+    /// <summary>Workload identity federation, when the client uses it instead of an API key.</summary>
+    private readonly global::ElevenLabs.Wif.WorkloadIdentityAuth? _workloadIdentity;
+
+    internal global::ElevenLabs.Wif.WorkloadIdentityAuth? WorkloadIdentity => _workloadIdentity;
 
     /// <summary>
     /// Applies the client-level default headers to an outgoing request as a supplement: a header
@@ -130,6 +172,8 @@ public class Client
 
     public void SetBaseAddress(Uri uri)
     {
+        // Hand-written: WIF moves with the base URL, and refuses plain http off loopback.
+        _workloadIdentity?.Bind(uri);
         _httpClient.BaseAddress = uri;
     }
 

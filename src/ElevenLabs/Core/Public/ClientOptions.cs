@@ -30,19 +30,34 @@ public partial class ClientOptions
 #else
         set;
 #endif
-    } = DefaultHttpClientFactory.Create();
+    } = global::ElevenLabs.Wif.DefaultHttpClients.Mark(DefaultHttpClientFactory.Create());
 
     /// <summary>
     /// Additional headers to be sent with HTTP requests.
     /// Headers with matching keys will be overwritten by headers set on the request.
     /// </summary>
-    public IEnumerable<KeyValuePair<string, string?>> AdditionalHeaders { get;
+    public IEnumerable<KeyValuePair<string, string?>> AdditionalHeaders
+    {
+        // Hand-written (see .fernignore): with WorkloadIdentity, LoggerFactory or a caller's HttpClient set, the
+        // client constructor reads them through an internal marker header that it removes before sending anything.
+        get =>
+            WorkloadIdentity == null
+            && LoggerFactory == null
+            && global::ElevenLabs.Wif.DefaultHttpClients.IsDefault(HttpClient)
+                ? _additionalHeaders
+                : _additionalHeaders.Concat(
+                    [global::ElevenLabs.Wif.ClientOptionsMarker.For(this, ref _markerId)]
+                );
 #if NET5_0_OR_GREATER
-        init;
+        init
 #else
-        set;
+        set
 #endif
-    } = [];
+        => _additionalHeaders = value ?? [];
+    }
+
+    private IEnumerable<KeyValuePair<string, string?>> _additionalHeaders = [];
+    private string? _markerId;
 
     /// <summary>
     /// The max number of retries to attempt.
@@ -89,8 +104,10 @@ public partial class ClientOptions
             MaxRetries = MaxRetries,
             Timeout = Timeout,
             Headers = new Headers(new Dictionary<string, HeaderValue>(Headers)),
-            AdditionalHeaders = AdditionalHeaders,
+            AdditionalHeaders = _additionalHeaders,
             ApiKey = ApiKey,
+            WorkloadIdentity = WorkloadIdentity,
+            LoggerFactory = LoggerFactory,
         };
     }
 }

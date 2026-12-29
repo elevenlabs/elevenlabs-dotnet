@@ -111,6 +111,9 @@ internal partial class WebSocketConnection
                     client.Options.KeepAliveInterval = KeepAliveInterval;
                     if (HandshakeHeaders != null)
                     {
+                        // Hand-written (see .fernignore): workload identity federation reads the
+                        // handshake URL from this, and watches the connection for auth_error.
+                        _wifHandshake = global::ElevenLabs.Wif.WifHandshake.Begin(uri);
                         foreach (var header in await HandshakeHeaders(token).ConfigureAwait(false))
                         {
                             client.Options.SetRequestHeader(header.Key, header.Value);
@@ -149,6 +152,9 @@ internal partial class WebSocketConnection
     }
 
     public Uri Url { get; set; }
+
+    /// <summary>The latest handshake, for workload identity federation (hand-written).</summary>
+    private global::ElevenLabs.Wif.WifHandshake? _wifHandshake;
 
     /// <summary>
     /// Resolves the headers sent on the opening handshake. Invoked before every connection attempt,
@@ -713,6 +719,7 @@ internal partial class WebSocketConnection
                     {
                         case WebSocketMessageType.Text:
                             _lastReceivedMsg = DateTime.UtcNow;
+                            _wifHandshake?.Watch(ms);
                             await DispatchIsolated(OnTextMessageReceived, ms, receiveCts.Token)
                                 .ConfigureAwait(false);
                             break;
