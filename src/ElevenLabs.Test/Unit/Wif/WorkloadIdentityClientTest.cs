@@ -139,6 +139,27 @@ public class WorkloadIdentityClientTest : WifTestSupport
     }
 
     [Test]
+    public void AnOptionsApiKeyEqualToTheEnvKeyStillConflictsWithWorkloadIdentity()
+    {
+        // The generated constructor reads the real process environment; the base class restores it.
+        global::System.Environment.SetEnvironmentVariable("ELEVENLABS_API_KEY", "env-key");
+        EnvVars["ELEVENLABS_API_KEY"] = "env-key";
+        ExpectWif(
+            WorkloadIdentityErrorCategory.ConfigInvalid,
+            () =>
+                _ = new ElevenLabsClient(
+                    clientOptions: new ClientOptions
+                    {
+                        BaseUrl = _server.Url,
+                        ApiKey = "env-key",
+                        WorkloadIdentity = StaticCredentials(),
+                    }
+                )
+        );
+        Assert.That(_server.Count, Is.EqualTo(0));
+    }
+
+    [Test]
     public void APlainHttpBaseUrlOffLoopbackIsRefused()
     {
         var e = ExpectWif(

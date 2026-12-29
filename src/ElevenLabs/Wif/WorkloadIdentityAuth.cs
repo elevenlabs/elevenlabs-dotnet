@@ -50,17 +50,22 @@ internal sealed class WorkloadIdentityAuth
     /// <summary>
     /// Applies the credential precedence: an API key or WIF credentials passed to the client, then
     /// ELEVENLABS_API_KEY, then the config file ELEVENLABS_WIF_CONFIG names. Returns null for API key mode.
-    /// <paramref name="apiKey"/> is the key the client resolved, which may come from ELEVENLABS_API_KEY.
+    /// <paramref name="apiKey"/> is the key the client resolved, which may come from ELEVENLABS_API_KEY;
+    /// <paramref name="optionsApiKey"/> is ClientOptions.ApiKey, which is always passed explicitly.
     /// </summary>
     internal static WorkloadIdentityAuth? Resolve(
         string? apiKey,
         WorkloadIdentityCredentials? credentials,
         HttpMessageHandler transport,
-        ILogger logger
+        ILogger logger,
+        string? optionsApiKey = null
     )
     {
         var envKey = Env.Get(ApiKeyEnv);
-        var apiKeyPassed = !string.IsNullOrEmpty(apiKey) && apiKey != envKey;
+        // The generated constructor folds ELEVENLABS_API_KEY into apiKey, so a constructor argument equal to it
+        // can't be told apart; ClientOptions.ApiKey can.
+        var apiKeyPassed =
+            !string.IsNullOrEmpty(optionsApiKey) || (!string.IsNullOrEmpty(apiKey) && apiKey != envKey);
         if (credentials != null)
         {
             if (apiKeyPassed)

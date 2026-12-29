@@ -107,7 +107,8 @@ public class Client
             options == null || global::ElevenLabs.Wif.DefaultHttpClients.IsDefault(options.HttpClient)
                 ? global::ElevenLabs.Wif.SourceHttp.InternetHandler
                 : transport is DelegatingHandler { InnerHandler: { } inner } ? inner : transport,
-            global::ElevenLabs.Wif.WorkloadIdentityAuth.LoggerFrom(options?.LoggerFactory)
+            global::ElevenLabs.Wif.WorkloadIdentityAuth.LoggerFrom(options?.LoggerFactory),
+            options?.ApiKey
         );
         if (_workloadIdentity != null)
         {
