@@ -216,34 +216,51 @@ internal sealed class Exchanger
             );
         }
         const string where = "callback source";
-        // Disposed only once the callback has finished: after a timeout it may still be running with the token.
+        // Disposed only once the callback has finished and any cancellation has been dispatched: after a timeout
+        // the callback may still be running with the token.
         var cancel = new CancellationTokenSource();
+        var cancelDispatched = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         var fetch = Task.Run(() => _source.FetchAsync(cancel.Token));
-        _ = fetch.ContinueWith(
-            t =>
-            {
-                _ = t.Exception;
-                cancel.Dispose();
-            },
-            CancellationToken.None,
-            TaskContinuationOptions.ExecuteSynchronously,
-            TaskScheduler.Default
-        );
+        _ = Task.WhenAll(
+                fetch.ContinueWith(
+                    t => _ = t.Exception,
+                    CancellationToken.None,
+                    TaskContinuationOptions.ExecuteSynchronously,
+                    TaskScheduler.Default
+                ),
+                cancelDispatched.Task
+            )
+            .ContinueWith(
+                _ => cancel.Dispose(),
+                CancellationToken.None,
+                TaskContinuationOptions.ExecuteSynchronously,
+                TaskScheduler.Default
+            );
         var deadline = Task.Delay(CallbackTimeout);
         if (await Task.WhenAny(fetch, deadline).ConfigureAwait(false) != fetch)
         {
-            try
+            // Cancel runs the callback's cancellation handlers synchronously; one that blocks or throws must not
+            // hold up or break the shared refresh.
+            _ = Task.Run(() =>
             {
-                cancel.Cancel();
-            }
-            catch (ObjectDisposedException)
-            {
-                // The callback finished just after the deadline.
-            }
+                try
+                {
+                    cancel.Cancel();
+                }
+                catch (Exception)
+                {
+                    // A handler's own failure; the attempt already failed.
+                }
+                finally
+                {
+                    cancelDispatched.TrySetResult(true);
+                }
+            });
             throw WorkloadIdentityException.SourceUnavailable(
                 where + " did not answer within " + FormatSeconds(CallbackTimeout) + " s"
             );
         }
+        cancelDispatched.TrySetResult(true);
         string? token;
         try
         {

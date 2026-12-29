@@ -173,6 +173,52 @@ public class WorkloadIdentityInternalTest : WifTestSupport
     }
 
     [Test]
+    public async Task ABlockingCancellationHandlerDoesNotHoldUpTheDeadline()
+    {
+        using var release = new ManualResetEventSlim();
+        var started = DateTime.UtcNow;
+        await ExpectWif(
+            WorkloadIdentityErrorCategory.SourceTokenUnavailable,
+            () =>
+                ShortTimeoutExchanger(
+                        TokenSource.Callback(async token =>
+                        {
+                            token.Register(() => release.Wait(10_000));
+                            await Task.Delay(10_000);
+                            return SourceJws;
+                        })
+                    )
+                    .FetchSourceTokenAsync()
+        );
+        var elapsed = DateTime.UtcNow - started;
+        release.Set();
+        Assert.That(elapsed, Is.LessThan(TimeSpan.FromSeconds(2)));
+    }
+
+    [Test]
+    public async Task AThrowingCancellationHandlerStaysASourceFailure()
+    {
+        try
+        {
+            await ShortTimeoutExchanger(
+                    TokenSource.Callback(async token =>
+                    {
+                        token.Register(() => throw new InvalidOperationException("handler bug"));
+                        await Task.Delay(10_000);
+                        return SourceJws;
+                    })
+                )
+                .FetchSourceTokenAsync();
+            Assert.Fail("expected a failure");
+        }
+        catch (Exception e)
+        {
+            Assert.That(e, Is.TypeOf<WorkloadIdentityException>(), e.ToString());
+            Assert.That(((WorkloadIdentityException)e).Category, Is.EqualTo(WorkloadIdentityErrorCategory.SourceTokenUnavailable));
+        }
+    }
+
+    [Test]
     public async Task ACallbackIsCancelledAtTheDeadline()
     {
         var cancelled = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
