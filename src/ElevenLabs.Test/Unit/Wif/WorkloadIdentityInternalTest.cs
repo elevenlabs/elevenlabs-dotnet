@@ -506,6 +506,22 @@ public class WorkloadIdentityInternalTest : WifTestSupport
     }
 
     [Test]
+    public async Task ASourceAnswerIsCappedAsItIsReadNotAfterBuffering()
+    {
+        // Over the 64 KB cap, and never finished: buffering the whole answer would wait out the 5 s timeout.
+        _sources = _ => new Reply
+        {
+            Body = new string('a', SourceHttp.MaxSourceAnswerBytes + 4096),
+            StallAfterBody = TimeSpan.FromSeconds(30),
+        };
+        EnvVars["GCE_METADATA_HOST"] = HostPort;
+        var started = DateTime.UtcNow;
+        var e = await ExpectWif(WorkloadIdentityErrorCategory.SourceTokenUnavailable, () => Fetch(TokenSource.Gcp("aud")));
+        Assert.That(e.Message, Does.Not.Contain("timed out"));
+        Assert.That(DateTime.UtcNow - started, Is.LessThan(TimeSpan.FromSeconds(3)));
+    }
+
+    [Test]
     public async Task AGceMetadataHostWithAPortIsUsed()
     {
         _sources = r =>

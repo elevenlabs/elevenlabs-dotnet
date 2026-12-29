@@ -308,9 +308,13 @@ internal static class SourceHttp
         string what
     )
     {
+        // Headers first, so the 64 KB cap applies as the body is read; one deadline covers both steps.
+        using var timeout = new CancellationTokenSource(SourceRequestTimeout);
         try
         {
-            using var response = await client.SendAsync(request).ConfigureAwait(false);
+            using var response = await client
+                .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timeout.Token)
+                .ConfigureAwait(false);
             if ((int)response.StatusCode != 200)
             {
                 throw WorkloadIdentityException.SourceUnavailable(
@@ -319,7 +323,7 @@ internal static class SourceHttp
             }
             using var body = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
             return await Files
-                .ReadAtMostAsync(body, MaxSourceAnswerBytes, CancellationToken.None)
+                .ReadAtMostAsync(body, MaxSourceAnswerBytes, timeout.Token)
                 .ConfigureAwait(false);
         }
         catch (WorkloadIdentityException)
