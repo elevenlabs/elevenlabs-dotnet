@@ -156,6 +156,73 @@ Available environments:
 - `ElevenLabsClientEnvironment.ProductionIndia`
 - `ElevenLabsClientEnvironment.ProductionSingapore`
 
+## Workload identity federation
+
+Instead of storing an API key, a workload running on GitHub Actions, Google Cloud, Azure, AWS or
+any platform that issues OIDC ID tokens can exchange its own ID token for a short-lived ElevenLabs
+token. Set up a workload identity pool and assign it to a service account in the ElevenLabs
+dashboard, then save the JSON config the dashboard shows for the pool:
+
+```json
+{
+  "type": "elevenlabs_workload_identity_federation",
+  "version": 1,
+  "pool": "urn:elevenlabs-xi:workload_identity_federation:<pool id>",
+  "resource": "urn:elevenlabs-xi:api_key:<api key id>",
+  "token_source": { "type": "github_actions" }
+}
+```
+
+Point `ELEVENLABS_WIF_CONFIG` at it, or pass the credentials explicitly:
+
+```csharp
+using ElevenLabs;
+using ElevenLabs.Wif;
+
+// Reads the file named by ELEVENLABS_WIF_CONFIG when neither an API key nor ELEVENLABS_API_KEY is set
+var client = new ElevenLabsClient();
+
+// Or explicitly, from a file or with your own token source
+var fromFile = new ElevenLabsClient(
+    clientOptions: new ClientOptions
+    {
+        WorkloadIdentity = WorkloadIdentityCredentials.FromFile("wif.json"),
+    }
+);
+var fromCallback = new ElevenLabsClient(
+    clientOptions: new ClientOptions
+    {
+        WorkloadIdentity = new WorkloadIdentityCredentials(
+            "urn:elevenlabs-xi:workload_identity_federation:<pool id>",
+            "urn:elevenlabs-xi:api_key:<api key id>",
+            TokenSource.Callback(cancellationToken => FetchMyIdTokenAsync(cancellationToken))
+        ),
+    }
+);
+```
+
+For the supported token types, refer to the official docs.
+
+The client picks its credential in this order: an API key or `WorkloadIdentity` passed to the
+client (passing both is an error), then `ELEVENLABS_API_KEY`, then `ELEVENLABS_WIF_CONFIG`. Tokens
+are refreshed before they expire, and requests and WebSocket handshakes send them as
+`Authorization: Bearer`. Failures throw `WorkloadIdentityException`, an `ElevenLabsClientException`:
+the client constructor throws it for a bad config, and a request throws it when WIF fails. Use
+`WorkloadIdentityException.Find(e)` to get it from any exception (a WebSocket connect, for example),
+and branch on its `Category` (`ConfigInvalid`, `SourceTokenUnavailable`, `ExchangeRejected`,
+`ExchangeUnavailable`, `TokenRejected`), not on the message.
+
+- Requests to the token endpoint go through your `HttpClient` if you pass one (its proxy, TLS and
+  handlers apply); if it follows a redirect, the exchange fails. Without one, redirects are never
+  followed. The cloud sources' own requests use the default proxy settings, except metadata
+  endpoints, which are always called directly.
+- A callback `TokenSource` has 10 seconds per call; after that its cancellation token fires and it
+  is retried.
+- If the realtime server rejects a WebSocket's token with `auth_error`, the client drops the token,
+  so the next connection exchanges a new one.
+- Warnings go through `ClientOptions.LoggerFactory`, which is silent by default.
+- The Speech Engine server still verifies incoming connections with an API key.
+
 ## Exception Handling
 
 When the API returns a non-success status code (4xx or 5xx response), a subclass of

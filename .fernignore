@@ -85,3 +85,14 @@ src/ElevenLabs.Test/Unit/FlowsCreateAndWaitTest.cs
 src/ElevenLabs/MusicDetailed/
 src/ElevenLabs/ElevenLabsClient.MusicDetailed.cs
 src/ElevenLabs.Test/Unit/MusicDetailedTest.cs
+
+# Hand-written workload identity federation (WIF). Three generated files are frozen to hook it in: Client.cs
+# (resolves the credential, strips xi-api-key and wraps the transport), ClientOptions.cs (WorkloadIdentity and
+# LoggerFactory reach Client.cs as an internal marker header, removed before sending; the default HttpClient
+# is marked so the exchange can tell it from a caller's) and WebSocketConnection.cs (handshake URL and
+# auth_error watcher). Wif/ClientOptions.WorkloadIdentity.cs adds the two properties to the partial ClientOptions.
+src/ElevenLabs/Wif/
+src/ElevenLabs/Http/Client.cs
+src/ElevenLabs/Core/Public/ClientOptions.cs
+src/ElevenLabs/Core/WebSockets/WebSocketConnection.cs
+src/ElevenLabs.Test/Unit/Wif/
