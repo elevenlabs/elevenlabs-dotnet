@@ -138,6 +138,41 @@ public class WorkloadIdentityInternalTest : WifTestSupport
     }
 
     [Test]
+    public async Task ACallbackMayStillUseItsTokenAfterTheDeadline()
+    {
+        var used = new TaskCompletionSource<Exception?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        await ExpectWif(
+            WorkloadIdentityErrorCategory.SourceTokenUnavailable,
+            () =>
+                ShortTimeoutExchanger(
+                        TokenSource.Callback(async token =>
+                        {
+                            try
+                            {
+                                await Task.Delay(10_000, token);
+                            }
+                            catch (OperationCanceledException) { }
+                            await Task.Delay(200); // well after the exchanger gave up on this attempt
+                            try
+                            {
+                                _ = token.WaitHandle;
+                                token.ThrowIfCancellationRequested();
+                                used.TrySetResult(null);
+                            }
+                            catch (Exception e)
+                            {
+                                used.TrySetResult(e);
+                            }
+                            return SourceJws;
+                        })
+                    )
+                    .FetchSourceTokenAsync()
+        );
+        var outcome = await used.Task;
+        Assert.That(outcome, Is.InstanceOf<OperationCanceledException>(), outcome?.ToString());
+    }
+
+    [Test]
     public async Task ACallbackIsCancelledAtTheDeadline()
     {
         var cancelled = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);

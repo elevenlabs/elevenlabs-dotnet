@@ -211,26 +211,30 @@ internal sealed class Exchanger
             );
         }
         const string where = "callback source";
-        using var cancel = new CancellationTokenSource();
-        Task<string> fetch;
-        try
-        {
-            fetch = Task.Run(() => _source.FetchAsync(cancel.Token));
-        }
-        catch (Exception)
-        {
-            throw WorkloadIdentityException.SourceUnavailable(where + " returned an error");
-        }
+        // Disposed only once the callback has finished: after a timeout it may still be running with the token.
+        var cancel = new CancellationTokenSource();
+        var fetch = Task.Run(() => _source.FetchAsync(cancel.Token));
+        _ = fetch.ContinueWith(
+            t =>
+            {
+                _ = t.Exception;
+                cancel.Dispose();
+            },
+            CancellationToken.None,
+            TaskContinuationOptions.ExecuteSynchronously,
+            TaskScheduler.Default
+        );
         var deadline = Task.Delay(CallbackTimeout);
         if (await Task.WhenAny(fetch, deadline).ConfigureAwait(false) != fetch)
         {
-            cancel.Cancel();
-            _ = fetch.ContinueWith(
-                t => _ = t.Exception,
-                CancellationToken.None,
-                TaskContinuationOptions.OnlyOnFaulted,
-                TaskScheduler.Default
-            );
+            try
+            {
+                cancel.Cancel();
+            }
+            catch (ObjectDisposedException)
+            {
+                // The callback finished just after the deadline.
+            }
             throw WorkloadIdentityException.SourceUnavailable(
                 where + " did not answer within " + FormatSeconds(CallbackTimeout) + " s"
             );
