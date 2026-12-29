@@ -30,6 +30,9 @@ public sealed class Reply
     public Dictionary<string, string> Headers = new(StringComparer.OrdinalIgnoreCase);
     public TimeSpan Delay;
 
+    /// <summary>Sends the body chunked, then keeps the response open this long before ending it.</summary>
+    public TimeSpan StallAfterBody;
+
     /// <summary>Accepts a WebSocket upgrade, sends this text message and closes.</summary>
     public string? WebSocketMessage;
 
@@ -176,6 +179,15 @@ public sealed class LoopbackServer : IDisposable
                 }
             }
             var bytes = Encoding.UTF8.GetBytes(reply.Body);
+            if (reply.StallAfterBody > TimeSpan.Zero)
+            {
+                response.SendChunked = true;
+                await response.OutputStream.WriteAsync(bytes, 0, bytes.Length).ConfigureAwait(false);
+                await response.OutputStream.FlushAsync().ConfigureAwait(false);
+                await Task.Delay(reply.StallAfterBody, _stop.Token).ConfigureAwait(false);
+                response.Close();
+                return;
+            }
             response.ContentLength64 = bytes.Length;
             await response.OutputStream.WriteAsync(bytes, 0, bytes.Length).ConfigureAwait(false);
             response.Close();

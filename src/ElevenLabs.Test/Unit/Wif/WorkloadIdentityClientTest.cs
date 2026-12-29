@@ -526,6 +526,26 @@ public class WorkloadIdentityClientTest : WifTestSupport
         Assert.That(ApiCalls.Where(c => c.Path == "/v1/user"), Is.Empty);
     }
 
+    [Test]
+    public async Task TheExchangeBodyLimitAppliesBeforeACallersClientBuffers()
+    {
+        // Over the 1 MB limit, and never finished: buffering the whole body would wait out the timeout.
+        _exchangeAnswers.Enqueue(
+            new Reply
+            {
+                Body = new string('x', Exchanger.MaxExchangeBody + 4096),
+                StallAfterBody = TimeSpan.FromSeconds(30),
+            }
+        );
+        var started = DateTime.UtcNow;
+        var e = await ExpectWif(
+            WorkloadIdentityErrorCategory.ExchangeUnavailable,
+            () => Client(StaticCredentials()).User.GetAsync(new GetUserRequest())
+        );
+        Assert.That(e.Message, Is.EqualTo("ElevenLabs WIF exchange_unavailable: malformed 200 response"));
+        Assert.That(DateTime.UtcNow - started, Is.LessThan(TimeSpan.FromSeconds(5)));
+    }
+
     [TestCase(307)]
     [TestCase(308)]
     public async Task ACrossOriginBodyKeepingRedirectNeverReceivesTheSourceToken(int status)

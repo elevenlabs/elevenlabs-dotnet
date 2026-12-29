@@ -144,9 +144,12 @@ internal sealed class Exchanger
         {
             try
             {
-                using var response = await _transport
-                    .SendAsync(request, timeout.Token)
-                    .ConfigureAwait(false);
+                // An HttpClient would download the whole body before returning; the limit below must apply first.
+                using var response = await (
+                    _transport is HttpClient client
+                        ? client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timeout.Token)
+                        : _transport.SendAsync(request, timeout.Token)
+                ).ConfigureAwait(false);
                 // A caller's client may follow redirects, which can't be turned off: refuse an answer from
                 // anywhere but the exchange endpoint.
                 if (response.RequestMessage?.RequestUri is { } answered && answered != _url)
