@@ -569,6 +569,36 @@ public class WorkloadIdentityClientTest : WifTestSupport
     }
 
     [Test]
+    public void ConcurrentReadersOfFreshOptionsAllGetARegisteredMarker()
+    {
+        const int threads = 8;
+        var unresolved = 0;
+        for (var round = 0; round < 300; round++)
+        {
+            var options = new ClientOptions { WorkloadIdentity = StaticCredentials() };
+            using var barrier = new Barrier(threads);
+            var workers = Enumerable
+                .Range(0, threads)
+                .Select(_ =>
+                    Task.Factory.StartNew(
+                        () =>
+                        {
+                            barrier.SignalAndWait();
+                            if (!ReferenceEquals(ClientOptionsMarker.Take(options.AdditionalHeaders).Options, options))
+                            {
+                                Interlocked.Increment(ref unresolved);
+                            }
+                        },
+                        TaskCreationOptions.LongRunning
+                    )
+                )
+                .ToArray();
+            Task.WaitAll(workers);
+        }
+        Assert.That(unresolved, Is.EqualTo(0));
+    }
+
+    [Test]
     public void OnlyACallersHttpClientAddsTheMarkerHeader()
     {
         Assert.That(new ClientOptions().AdditionalHeaders, Is.Empty);

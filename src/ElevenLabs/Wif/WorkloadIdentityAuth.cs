@@ -412,16 +412,27 @@ internal static class ClientOptionsMarker
 
     internal static KeyValuePair<string, string?> For(ClientOptions options, ref string? id)
     {
-        if (id == null)
+        var current = Volatile.Read(ref id);
+        if (current == null)
         {
-            id = Guid.NewGuid().ToString("N");
             foreach (var dead in Registry.Where(e => !e.Value.TryGetTarget(out _)).ToList())
             {
                 Registry.TryRemove(dead.Key, out _);
             }
-            Registry[id] = new WeakReference<ClientOptions>(options);
+            // Registered before it is published, so no reader ever sees an id the registry lacks.
+            var fresh = Guid.NewGuid().ToString("N");
+            Registry[fresh] = new WeakReference<ClientOptions>(options);
+            current = Interlocked.CompareExchange(ref id, fresh, null);
+            if (current == null)
+            {
+                current = fresh;
+            }
+            else
+            {
+                Registry.TryRemove(fresh, out _); // another thread published first
+            }
         }
-        return new KeyValuePair<string, string?>(Header, id);
+        return new KeyValuePair<string, string?>(Header, current);
     }
 
     /// <summary>The options a marker names, and the headers without any marker.</summary>
